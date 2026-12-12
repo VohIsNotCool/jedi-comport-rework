@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI HoloNet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0E16}
+a{color:#E2BC72;text-decoration:none}a:hover{color:#F3D79E}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0A0E16; color: #E8E4DA; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<div style="border-bottom: 1px solid #1C2433; background: #070A10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px">
+<nav aria-label="Network" style="display: flex; gap: 20px">
+<a href="#" style="color: {{accent}}; font-weight: 600">HoloNet</a>
+<a href="Comport.dc.html" style="color: #A3ABB9">Comport</a>
+<a href="#" style="color: #A3ABB9">RPMod</a>
+</nav>
+<div style="display: flex; gap: 20px; align-items: center; color: #A3ABB9">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em">GST 473.21</span>
+<a href="#" style="color: #A3ABB9">Log in</a>
+</div>
+</div>
+</div>
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(10,14,22,0.92); border-bottom: 1px solid #1C2433">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="#" style="display: flex; align-items: center; gap: 12px; color: #F2EEE4">
+<svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="{{accent}}" stroke-width="1.4" aria-hidden="true"><circle cx="16" cy="16" r="14"></circle><circle cx="16" cy="16" r="9" stroke-opacity="0.5"></circle><path d="M16 3v26M11 9l5-4 5 4"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.05">
+<span style="font-family: Cinzel, serif; font-weight: 700; font-size: 22px; letter-spacing: 0.14em">JEDI</span>
+<span style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3ABB9">HoloNet</span>
+</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto; justify-content: center; font-size: 14px; font-weight: 500">
+<a href="#" style="color: #F2EEE4; padding: 10px 14px; border-radius: 8px; background: #141B28">HoloNews</a>
+<a href="#" style="color: #C9CFDA; padding: 10px 14px; border-radius: 8px">Temple</a>
+<a href="#" style="color: #C9CFDA; padding: 10px 14px; border-radius: 8px">Archives</a>
+<a href="#" style="color: #C9CFDA; padding: 10px 14px; border-radius: 8px">Residents</a>
+<a href="#" style="color: #C9CFDA; padding: 10px 14px; border-radius: 8px">Data</a>
+<a href="#" style="color: #C9CFDA; padding: 10px 14px; border-radius: 8px">About</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<button type="button" aria-label="Search the HoloNet" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #263044; background: transparent; color: #C9CFDA; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+</button>
+<a href="Comport.dc.html" style="background: {{accent}}; color: #15110A; font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 10px">Join the Order</a>
+</div>
+</div>
+</header>
+
+<section style="position: relative; overflow: hidden; border-bottom: 1px solid #1C2433; background: radial-gradient(1px 1px at 12% 22%, #ffffff55 50%, transparent 51%), radial-gradient(1px 1px at 68% 14%, #ffffff44 50%, transparent 51%), radial-gradient(1.5px 1.5px at 82% 62%, #ffffff55 50%, transparent 51%), radial-gradient(1px 1px at 34% 78%, #ffffff33 50%, transparent 51%), radial-gradient(1px 1px at 52% 40%, #ffffff33 50%, transparent 51%), radial-gradient(1px 1px at 92% 30%, #ffffff44 50%, transparent 51%), #0A0E16">
+<svg width="760" height="760" viewBox="0 0 760 760" fill="none" aria-hidden="true" style="position: absolute; right: -180px; top: -120px; opacity: 0.55">
+<circle cx="380" cy="380" r="370" stroke="{{holo}}" stroke-opacity="0.18"></circle>
+<circle cx="380" cy="380" r="290" stroke="{{holo}}" stroke-opacity="0.14" stroke-dasharray="2 10"></circle>
+<circle cx="380" cy="380" r="210" stroke="{{accent}}" stroke-opacity="0.22"></circle>
+<circle cx="380" cy="380" r="130" stroke="{{holo}}" stroke-opacity="0.12"></circle>
+<path d="M380 0v760M0 380h760" stroke="{{holo}}" stroke-opacity="0.06"></path>
+</svg>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: {{holo}}">Star Wars role-play · Since 250 ABY and onward</p>
+<h1 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: clamp(40px, 6vw, 72px); line-height: 1.04; letter-spacing: 0.01em; color: #F5F1E6">Walk the path<br>of the Jedi.</h1>
+<p style="margin: 24px 0 0; max-width: 560px; font-size: 18px; color: #B9C0CC">JEDI is a living Jedi Order. Create your own character, train from Padawan to Master under real mentors, attend classes, and shape a galaxy-wide storyline that has been unfolding for years.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Comport.dc.html" style="background: {{accent}}; color: #15110A; font-weight: 600; padding: 14px 22px; border-radius: 10px">Begin your training</a>
+<a href="#servers" style="border: 1px solid #2E3950; color: #E8E4DA; font-weight: 500; padding: 14px 22px; border-radius: 10px; display: flex; gap: 10px; align-items: center">
+<span>Connect to the Temple</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3ABB9">:29070</span>
+</a>
+</div>
+</div>
+<aside aria-label="Happening today" style="flex: 1 1 340px; min-width: 0; background: rgba(18,24,37,0.85); border: 1px solid #263044; border-radius: 16px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
+<span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A3ABB9">Today on the holocalendar</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{holo}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{holo}}"></span>473.21</span>
+</div>
+<p style="margin: 0; font-size: 13px; color: {{accent}}; font-weight: 500">A Soldier's Duty · Part II</p>
+<h2 style="margin: 4px 0 10px; font-family: Cinzel, serif; font-weight: 600; font-size: 26px; line-height: 1.2; color: #F5F1E6">Hostile Negotiations</h2>
+<p style="margin: 0 0 20px; color: #B9C0CC; font-size: 15px">JEDI diplomats are sent to negotiate a hostage transfer as tensions erupt inside the Republic's borders.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-top: 1px solid #263044; border-bottom: 1px solid #263044; font-size: 13px">
+<div><div style="color: #8E97A7">Start</div><div style="font-family: 'JetBrains Mono', monospace; color: #E8E4DA">1500 GST</div></div>
+<div><div style="color: #8E97A7">Length</div><div style="color: #E8E4DA">3 hours</div></div>
+<div><div style="color: #8E97A7">Server</div><div style="color: #E8E4DA">Galaxy</div></div>
+</div>
+<a href="Comport.dc.html" style="display: inline-flex; margin-top: 16px; font-size: 14px; font-weight: 500; gap: 6px; align-items: center">Read the briefing on the Comport <span aria-hidden="true">→</span></a>
+</aside>
+</div>
+</section>
+
+<section id="servers" aria-labelledby="servers-h" style="border-bottom: 1px solid #1C2433; background: #0C111B">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<h2 id="servers-h" style="margin: 0; flex: 1 1 160px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #A3ABB9; font-weight: 600">Game servers<br><span style="text-transform: none; letter-spacing: 0; font-weight: 400; color: #8E97A7">Jedi Academy + RPMod</span></h2>
+<sc-for list="{{servers}}" as="s" hint-placeholder-count="4">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #121825; border: 1px solid #1F2838; border-radius: 12px; padding: 12px 12px 12px 16px">
+<div style="min-width: 0">
+<div style="font-family: Cinzel, serif; font-weight: 600; font-size: 15px; color: #F2EEE4">{{s.name}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3ABB9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{s.addr}}</div>
+</div>
+<button type="button" onClick="{{s.copy}}" aria-label="Copy server address" style="flex: none; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2E3950; background: transparent; color: {{s.btnColor}}; font: 500 12px Inter, sans-serif; cursor: pointer">{{s.btnLabel}}</button>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="news-h" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<div>
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: {{holo}}">Galactic HoloNews</p>
+<h2 id="news-h" style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #F5F1E6">Dispatches from the Rim</h2>
+</div>
+<nav aria-label="News categories" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<a href="#" style="padding: 8px 14px; border-radius: 999px; background: #E8E4DA; color: #0A0E16; font-weight: 600">All</a>
+<a href="#" style="padding: 8px 14px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">Galactic</a>
+<a href="#" style="padding: 8px 14px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">Jedi</a>
+<a href="#" style="padding: 8px 14px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">Regional</a>
+<a href="#" style="padding: 8px 14px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">Business</a>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<article style="flex: 999 1 560px; min-width: 0; background: #111724; border: 1px solid #1F2838; border-radius: 18px; overflow: hidden">
+<div style="height: 300px; background: #162033; border-bottom: 1px solid #1F2838; display: flex; align-items: center; justify-content: center; color: #6F7A8E; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">[ Article image ]</div>
+<div style="padding: 28px">
+<div style="display: flex; gap: 12px; align-items: center; font-size: 13px; margin-bottom: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; color: {{holo}}">473.21</span>
+<span style="color: #4A5468">/</span>
+<span style="color: {{accent}}; font-weight: 500">Galactic</span>
+<span style="color: #4A5468">/</span>
+<span style="color: #A3ABB9">Chalacta</span>
+</div>
+<h3 style="margin: 0 0 12px; font-family: Cinzel, serif; font-weight: 600; font-size: 28px; line-height: 1.25; color: #F5F1E6"><a href="#" style="color: inherit">Chalacta "Volunteer Front" pledges to protect the Mid Rim, denouncing the Republic's government</a></h3>
+<p style="margin: 0; color: #B9C0CC">An armed citizens' militia has seized decommissioned warships at Chalacta and vows to defend its airspace from pirate raids, while its masked leader accuses the Republic of abandoning the Rim.</p>
+<a href="#" style="display: inline-flex; gap: 6px; margin-top: 20px; font-weight: 500; font-size: 14px">Continue reading <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column">
+<sc-for list="{{news}}" as="n" hint-placeholder-count="4">
+<article style="padding: 20px 0; border-bottom: 1px solid #1F2838; display: flex; gap: 16px">
+<div style="flex: none; width: 88px; height: 72px; border-radius: 10px; background: #162033; border: 1px solid #1F2838"></div>
+<div style="min-width: 0">
+<div style="font-size: 12px; margin-bottom: 4px"><span style="font-family: 'JetBrains Mono', monospace; color: {{holo}}">{{n.date}}</span><span style="color: #8E97A7"> · {{n.cat}}</span></div>
+<h3 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600"><a href="#" style="color: #EDE9DF">{{n.title}}</a></h3>
+</div>
+</article>
+</sc-for>
+<a href="#" style="margin-top: 20px; font-size: 14px; font-weight: 500">HoloNews archives, back to 2006 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+
+<section aria-label="Calendar and archives" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 88px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 999 1 560px; min-width: 0; background: #111724; border: 1px solid #1F2838; border-radius: 18px; padding: 28px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px">
+<h2 style="margin: 0; font-family: Cinzel, serif; font-weight: 600; font-size: 26px; color: #F5F1E6">Classes &amp; events</h2>
+<a href="#" style="font-size: 14px; font-weight: 500">Full calendar <span aria-hidden="true">→</span></a>
+</div>
+<p style="margin: 0 0 16px; color: #8E97A7; font-size: 14px">Times shown in Galactic Standard Time.</p>
+<sc-for list="{{events}}" as="e" hint-placeholder-count="4">
+<div style="display: flex; gap: 20px; padding: 18px 0; border-top: 1px solid #1F2838; align-items: flex-start">
+<div style="flex: none; width: 72px; text-align: center; padding: 8px 0; border-radius: 10px; border: 1px solid {{e.ring}}; background: {{e.bg}}">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3ABB9">473</div>
+<div style="font-family: Cinzel, serif; font-size: 24px; font-weight: 700; line-height: 1.1; color: #F5F1E6">{{e.day}}</div>
+</div>
+<div style="min-width: 0; flex: 1">
+<div style="font-size: 12px; color: {{accent}}; font-weight: 500; margin-bottom: 2px">{{e.series}}</div>
+<h3 style="margin: 0 0 4px; font-size: 17px; font-weight: 600; color: #EDE9DF">{{e.title}}</h3>
+<p style="margin: 0; font-size: 14px; color: #A3ABB9">{{e.meta}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #111724; border: 1px solid #1F2838; border-radius: 18px; padding: 28px">
+<h2 style="margin: 0 0 4px; font-family: Cinzel, serif; font-weight: 600; font-size: 26px; color: #F5F1E6">Temple Archives</h2>
+<p style="margin: 0 0 16px; color: #8E97A7; font-size: 14px">Recently updated records</p>
+<sc-for list="{{archives}}" as="a" hint-placeholder-count="5">
+<a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #1F2838; color: #EDE9DF">
+<span style="min-width: 0"><span style="display: block; font-weight: 600">{{a.title}}</span><span style="font-size: 13px; color: #8E97A7">{{a.cat}}</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{holo}}; flex: none">{{a.date}}</span>
+</a>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 13px">
+<a href="#" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">History</a>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">Persons</a>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">Galaxy</a>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #263044; color: #C9CFDA">Documents</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="path-h" style="background: #0C111B; border-top: 1px solid #1C2433; border-bottom: 1px solid #1C2433">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+<div style="max-width: 680px; margin-bottom: 48px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: {{holo}}">The JEDI experience</p>
+<h2 id="path-h" style="margin: 0 0 16px; font-family: Cinzel, serif; font-weight: 600; font-size: 40px; line-height: 1.15; color: #F5F1E6">It is hard to become a Jedi. Harder still to live as one.</h2>
+<p style="margin: 0; color: #B9C0CC; font-size: 17px">A strict role-play environment, built for people who want to take the journey seriously, and still have fun doing it.</p>
+</div>
+<ol style="list-style: none; margin: 0 0 56px; padding: 0; display: flex; flex-wrap: wrap; gap: 0; border: 1px solid #1F2838; border-radius: 18px; overflow: hidden">
+<sc-for list="{{ranks}}" as="r" hint-placeholder-count="4">
+<li style="flex: 1 1 240px; min-width: 0; padding: 28px; border-right: 1px solid #1F2838; background: #111724">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; margin-bottom: 14px">{{r.n}}</div>
+<h3 style="margin: 0 0 8px; font-family: Cinzel, serif; font-size: 20px; font-weight: 600; color: #F5F1E6">{{r.title}}</h3>
+<p style="margin: 0; color: #A3ABB9; font-size: 15px">{{r.body}}</p>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 300px; min-width: 0">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.5" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg>
+<h3 style="margin: 12px 0 6px; font-size: 18px; font-weight: 600; color: #F2EEE4">A private journal</h3>
+<p style="margin: 0; color: #A3ABB9; font-size: 15px">Every Jedi gets one on entry. Record missions, inner growth, or stories that live only in your character's mind.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"></path></svg>
+<h3 style="margin: 12px 0 6px; font-size: 18px; font-weight: 600; color: #F2EEE4">Storylines &amp; missions</h3>
+<p style="margin: 0; color: #A3ABB9; font-size: 15px">From three-mission arcs to multi-year eras. Write, direct and play stories that change the canon.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4M8 11l2 2 4-4"></path></svg>
+<h3 style="margin: 12px 0 6px; font-size: 18px; font-weight: 600; color: #F2EEE4">Powered by RPMod</h3>
+<p style="margin: 0; color: #A3ABB9; font-size: 15px">Our own Jedi Academy mod: NPC dialogue, conditional events and free-form role-play on every server.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 480px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-family: Cinzel, serif; font-weight: 600; font-size: 34px; line-height: 1.2; color: #F5F1E6">The Council is expecting you.</h2>
+<p style="margin: 0; color: #B9C0CC">Read the Rules &amp; Tips forum, create your character, and step into the Temple.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Comport.dc.html" style="background: {{accent}}; color: #15110A; font-weight: 600; padding: 14px 22px; border-radius: 10px">Read Rules &amp; Tips</a>
+<a href="#" style="border: 1px solid #2E3950; color: #E8E4DA; font-weight: 500; padding: 14px 22px; border-radius: 10px">About JEDI</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #1C2433; background: #070A10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 32px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 2 1 260px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; color: #F2EEE4">
+<svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="{{accent}}" stroke-width="1.4" aria-hidden="true"><circle cx="16" cy="16" r="14"></circle><circle cx="16" cy="16" r="9" stroke-opacity="0.5"></circle><path d="M16 3v26M11 9l5-4 5 4"></path></svg>
+<span style="font-family: Cinzel, serif; font-weight: 700; letter-spacing: 0.14em">JEDI</span>
+</div>
+<p style="margin: 12px 0 0; color: #8E97A7; font-size: 14px; max-width: 320px">The JEDI Order HoloNet. A Star Wars role-playing community for Jedi Knight: Jedi Academy.</p>
+</div>
+<nav aria-label="Footer: HoloNet" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span style="color: #F2EEE4; font-weight: 600; margin-bottom: 4px">HoloNet</span>
+<a href="#" style="color: #A3ABB9">HoloNews</a><a href="#" style="color: #A3ABB9">Temple</a><a href="#" style="color: #A3ABB9">Archives</a><a href="#" style="color: #A3ABB9">Residents</a>
+</nav>
+<nav aria-label="Footer: Community" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span style="color: #F2EEE4; font-weight: 600; margin-bottom: 4px">Community</span>
+<a href="Comport.dc.html" style="color: #A3ABB9">Comport</a><a href="#" style="color: #A3ABB9">RPMod</a><a href="#" style="color: #A3ABB9">Events calendar</a><a href="#" style="color: #A3ABB9">RSS feed</a>
+</nav>
+<nav aria-label="Footer: About" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span style="color: #F2EEE4; font-weight: 600; margin-bottom: 4px">About</span>
+<a href="#" style="color: #A3ABB9">About JEDI</a><a href="#" style="color: #A3ABB9">Promoting JEDI</a><a href="#" style="color: #A3ABB9">Legal notice</a><a href="#" style="color: #A3ABB9">Privacy policy</a>
+</nav>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px 32px; border-top: 1px solid #161D2A; font-size: 12px; color: #7D8698">Star Wars is a trademark of Lucasfilm Ltd. JEDI is a fan community and is not affiliated with Lucasfilm or Disney.</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E2BC72","options":["#E2BC72","#7FC4E8","#9ED39A","#C9A0F0"],"section":"Theme"},"holo":{"editor":"color","default":"#7CCBE6","options":["#7CCBE6","#E2BC72","#A8B4C8"],"section":"Theme"},"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { copied: null }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#E2BC72';
+    const holo = this.props.holo ?? '#7CCBE6';
+    const raw = [
+      { name: 'Temple', addr: 'temple.jediholo.net:29070' },
+      { name: 'Grounds', addr: 'grounds.jediholo.net:29071' },
+      { name: 'Region', addr: 'region.jediholo.net:29072' },
+      { name: 'Galaxy', addr: 'galaxy.jediholo.net:29073' }
+    ];
+    const servers = raw.map((s) => {
+      const done = this.state.copied === s.addr;
+      return { ...s, btnLabel: done ? 'Copied' : 'Copy', btnColor: done ? holo : '#E8E4DA',
+        copy: () => { try { navigator.clipboard.writeText(s.addr); } catch (e) {} this.setState({ copied: s.addr }); } };
+    });
+    const events = [
+      { day: '21', series: "A Soldier's Duty · Part II", title: 'Hostile Negotiations', meta: '1500 GST · 3 hours · Galaxy', today: true },
+      { day: '27', series: 'JEDI Halloween Event', title: 'The Spooky Box', meta: '1930 GST · 4 hours · Temple' },
+      { day: '30', series: "A Soldier's Duty · Part III", title: 'Inspecting the Troops', meta: '1600 GST · 3 hours · Galaxy' }
+    ].map((e) => ({ ...e, ring: e.today ? holo : '#263044', bg: e.today ? 'rgba(124,203,230,0.08)' : 'transparent' }));
+    return {
+      accent, holo, servers, events,
+      news: [
+        { date: '473.18', cat: 'Galactic', title: '"We have been abandoned": protests turn violent in the Rim' },
+        { date: '473.16', cat: 'Regional', title: 'Hutt-backed pirates declare a "campaign of tribute" against the Outer Rim' },
+        { date: '473.15', cat: 'Galactic', title: 'Maarka: fire at research facility raises concerns amid communication blackout' },
+        { date: '473.14', cat: 'Galactic', title: "Military unrest as 'Rettna Disaster' commander found not guilty" }
+      ],
+      archives: [
+        { title: 'Present Day', cat: 'History', date: '473.18' },
+        { title: 'Eshko', cat: 'Persons', date: '473.18' },
+        { title: 'Zipporah Exodia', cat: 'Persons', date: '473.05' },
+        { title: 'Amalia Feyn', cat: 'Persons', date: '473.04' },
+        { title: 'Duneeden Temple', cat: 'Jedi', date: '472.06' }
+      ],
+      ranks: [
+        { n: 'I', title: 'Padawan Learner', body: 'Apprenticed to a Jedi Knight or Master who guides your training.' },
+        { n: 'II', title: 'Jedi Knight', body: 'Pass the trials and serve the galaxy, the Force and the Order.' },
+        { n: 'III', title: 'Jedi Master', body: 'The highest formal recognition a Jedi can achieve.' },
+        { n: 'IV', title: 'The Council', body: 'Knights and Masters who lead a Temple, or the whole Order.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

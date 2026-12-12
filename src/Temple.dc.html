@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI HoloNet Temple</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0;background:#2A2742}
+a{color:var(--j-link);text-decoration:none}a:hover{color:var(--j-linkhover)}
+input,textarea{color-scheme:dark}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+.jedi-root{background:linear-gradient(180deg,rgba(46,40,92,0.30) 0%,rgba(30,26,58,0.55) 55%,rgba(20,18,38,0.85) 100%),url(/_blob/373b8499e7473b429868e25ee68eafe0) center top/cover no-repeat fixed,#3A3760}.jh-hero{background:repeating-linear-gradient(0deg,rgba(6,12,18,0.16) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(12,23,32,0.10) 0%,rgba(12,23,32,0) 38%,var(--j-screen) 100%),url(/_blob/c5ff1fc96dc12848c6261247b0789d54) center 42%/cover no-repeat,#4B4A7E}
+/*jd-mobile*/
+@media (max-width: 760px){
+.jedi-root{padding:0 0 20px !important}
+.jd-wrap{flex-direction:column !important;align-items:stretch !important}
+.jd-rail{flex-direction:row !important;justify-content:center;flex-wrap:wrap;gap:6px !important;padding:8px 10px !important;margin:0 !important;background:linear-gradient(180deg,#E9ECF0,#BCC3CC);border-bottom:1px solid #7F8892}
+.jd-rail>a,.jd-rail>button{width:auto !important;height:40px !important;padding:0 12px 0 5px;gap:8px;border-radius:10px !important;border-right:1px solid #8C949E !important;box-shadow:none !important;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#1D252D !important;text-transform:uppercase}
+.jd-rail>a>span,.jd-rail>button>span{width:30px !important;height:30px !important}
+.jd-rail>a::after,.jd-rail>button::after{content:attr(data-label)}
+.jd-bezel{border-radius:0 !important;padding:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-bezel-top{display:none !important}
+.jd-screen{border-radius:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-mainnav{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;padding:10px 12px !important}
+.jd-mainnav a{padding:8px 4px !important;min-height:40px !important;justify-content:center;font-size:12px !important;letter-spacing:.08em !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%) !important}
+.jd-foot{padding:10px 12px 12px !important}
+.jd-foot nav{gap:2px 4px !important}
+.jd-foot nav a,.jd-foot nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 8px !important}
+.jd-pad{padding-left:14px !important;padding-right:14px !important}
+.jd-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jd-tabs button,.jd-tabs a{flex:none}
+}
+</style>
+</helmet>
+<div data-jtheme="{{jtheme}}" class="jedi-root" style="min-height: 100vh; padding: 40px 16px 56px; box-sizing: border-box; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.6">
+
+<div class="jd-wrap" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-start">
+
+<nav aria-label="Network" class="jd-rail" style="flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 72px; margin-right: -6px; position: relative; z-index: 1">
+<a href="Datapad.dc.html" aria-label="HoloNet" data-label="HoloNet" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-onacc)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg>
+</span>
+</a>
+<a href="DatapadComport.dc.html" aria-label="Comport" data-label="Comport" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9D3DC" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+</span>
+</a>
+<a href="https://rpmod.jediholo.net" target="_blank" rel="noopener" aria-label="RPMod" data-label="RPMod" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #C9D3DC">RP</span>
+</a>
+</nav>
+
+<div class="jd-bezel" style="flex: 1 1 auto; min-width: 0; border-radius: 44px; padding: 14px; background: linear-gradient(180deg, #F2F4F7 0%, #D3D8DE 40%, #B6BDC6 100%); border: 1px solid #7F8892; box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #9AA2AC, 0 30px 60px rgba(10,8,30,0.55)">
+
+<div class="jd-bezel-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 22px 12px">
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #4A525C">JEDI ORDER · HOLONET TERMINAL</span>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #7A838D"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #F7F8FA, #8C949E); border: 1px solid #6E7781"></span>
+</div>
+</div>
+
+<div class="jd-screen" style="border-radius: 32px; overflow: hidden; border: 3px solid #737C87; box-shadow: inset 0 0 0 1px #0A1118; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0px, rgba(255,255,255,{{scan}}) 1px, transparent 1px, transparent 3px), var(--j-screen)">
+
+<div class="jh-hero" style="position: relative; min-height: 220px; border-bottom: 1px solid var(--j-line4); display: flex; flex-direction: column; box-sizing: border-box">
+<div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 18px 0">
+<span aria-hidden="true"></span>
+<div style="margin-left: auto; max-width: 100%"><dc-import name="AccountBar" accent="{{accent}}" theme="{{jtheme}}" on-theme="{{onTheme}}" on-session="{{onSession}}" force-open="{{forceLogin}}" force-mode="{{loginMode}}" on-close="{{closeLogin}}" hint-size="240px,44px"></dc-import></div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 32px; box-sizing: border-box">
+<a href="Datapad.dc.html" style="display: block; width: 100%; max-width: 520px">
+<img src="/_blob/5e9c48817c3c7f2d7fabf3f9e0e6ec2a" alt="JEDI HoloNet: The JEDI Holonet" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 0 14px rgba(127,211,242,0.45))">
+</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 18px 16px">
+<div style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14)">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">HOLONET // SECTION</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #7FE0B0; box-shadow: 0 0 6px #7FE0B0"></span>Temple</div>
+</div>
+<div role="status" style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14); text-align: right; margin-left: auto">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">GALACTIC STANDARD</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">473.21 ABY · 1442/33 GST</div>
+</div>
+</div>
+</div>
+
+<nav aria-label="Main" class="jd-mainnav" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--j-bar); border-bottom: 1px solid var(--j-line4)">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" aria-current="{{n.current}}" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding: 10px 26px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+
+<div class="jd-pad" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 1px solid var(--j-line5)">
+<span style="padding: 12px 0; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-muted)"><a href="Datapad.dc.html">HoloNet</a> › <button type="button" onClick="{{goOverview}}" style="padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-link); font: inherit">Temple</button> › <span style="color: var(--j-text)">{{tabLabel}}</span></span>
+<div role="tablist" aria-label="Temple sections" class="jd-tabs" style="display: flex; flex-wrap: wrap; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 46px; padding: 0 16px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div class="jd-pad" style="padding: 28px 28px 32px">
+
+<sc-if value="{{tOverview}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 36px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 999 1 460px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">I · THE JEDI EXPERIENCE</p>
+<h1 style="margin: 0 0 12px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: 0.04em; color: var(--j-hi)">A place of learning and peace.</h1>
+<p style="margin: 0 0 16px; font-size: 17px; color: var(--j-text2)">The JEDI Temple recreates an immersive Jedi role-play, from Initiates discovering their Force-sensitivity to Knights and Masters studying the deeper mysteries of the Force.</p>
+<p style="margin: 0 0 10px; color: var(--j-muted)">Regular classes cover the core curriculum. Knights and Masters also run spontaneous classes, and every Padawan Learner grows under the guidance of a mentor until they are ready for knighthood.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+<sc-for list="{{curriculum}}" as="c" hint-placeholder-count="6">
+<span style="padding: 6px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-panel); font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.04em; color: var(--j-hi)">{{c}}</span>
+</sc-for>
+</div>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; padding: 18px; border-radius: 4px 20px 4px 20px; border: 1px solid var(--j-line2); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: {{accent}}; margin-bottom: 8px">QUICK START</div>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--j-text2)">
+<li>Read the <button type="button" onClick="{{goRules}}" style="padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-link); font: inherit">server rules</button>.</li>
+<li>Install RPMod from the Data section.</li>
+<li>Connect to the <button type="button" onClick="{{goServers}}" style="padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-link); font: inherit">Duneeden Temple</button>.</li>
+<li><button type="button" onClick="{{goJoining}}" style="padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-link); font: inherit">Apply to join</button> through the Council Secretary Droid.</li>
+</ol>
+<button type="button" onClick="{{goJoining}}" style="margin-top: 16px; width: 100%; min-height: 46px; border: 0; border-radius: 4px 14px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Begin your path</button>
+</aside>
+</section>
+
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Rank progression</h2>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">SELECT A RANK</span>
+</div>
+<div style="padding: 20px; overflow-x: auto">
+<div style="display: flex; align-items: stretch; gap: 0; min-width: 880px">
+<sc-for list="{{ladder}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; flex: 1 1 0">
+<sc-if value="{{r.hasArrow}}" hint-placeholder-val="{{false}}">
+<div style="flex: 0 0 74px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 2px" aria-hidden="true">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 10px; line-height: 1.2; text-align: center; color: var(--j-muted)">{{r.via}}</span>
+<span style="width: 100%; height: 2px; background: linear-gradient(90deg, var(--j-line2), {{accent}})"></span>
+</div>
+</sc-if>
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="flex: 1 1 auto; min-width: 104px; min-height: 84px; padding: 10px 8px; border-radius: 4px 14px 4px 4px; border: 1px solid {{r.border}}; background: {{r.bg}}; cursor: pointer; text-align: center; color: var(--j-hi); box-shadow: {{r.glow}}">
+<span style="display: block; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: {{r.tagColor}}">{{r.tag}}</span>
+<span style="display: block; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.04em">{{r.name}}</span>
+</button>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: flex-end; min-width: 880px; margin-top: 10px">
+<button type="button" onClick="{{pickAdept}}" aria-pressed="{{adeptOn}}" style="margin-right: 120px; min-height: 52px; padding: 6px 18px; border-radius: 4px 14px 4px 4px; border: 1px dashed {{adeptBorder}}; background: {{adeptBg}}; cursor: pointer; color: var(--j-hi)">
+<span style="display: block; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-gold)">::JEDI:: · PROBATIONARY</span>
+<span style="display: block; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 15px">Adept ⇄ Knight</span>
+</button>
+</div>
+<div style="margin-top: 18px; padding: 16px 18px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-inset); display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline">
+<div style="flex: 0 0 auto">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{accent}}">{{rankSel.tag}}</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: var(--j-hi)">{{rankSel.name}}</div>
+</div>
+<p style="flex: 1 1 360px; margin: 0; color: var(--j-text2)">{{rankSel.desc}}</p>
+</div>
+<div style="margin-top: 18px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--j-muted); margin-bottom: 8px">POSITIONS · TAGGED :::JEDI::: · ADDED TO A RANK, NOT RANKS THEMSELVES</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px">
+<sc-for list="{{positions}}" as="p" hint-placeholder-count="4">
+<div style="padding: 12px 14px; border-radius: 4px 12px 4px 4px; border: 1px solid {{p.color}}; background: var(--j-panel3)">
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: {{p.color}}">{{p.name}}</div>
+<div style="font-size: 13px; color: var(--j-muted)">{{p.desc}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 999 1 460px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">II · THE JEDI ERA</p>
+<h2 style="margin: 0 0 12px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2; color: var(--j-hi)">Our own chapter of the galaxy.</h2>
+<p style="margin: 0 0 12px; color: var(--j-text2)">JEDI runs its own storyline, set centuries after the films and the Legacy era. That distance gives the community room to write its own canon, and to play it out in Missions.</p>
+<p style="margin: 0 0 12px; color: var(--j-text2)">A Mission usually pairs a Master and Padawan in an infiltration, rescue, combat or negotiation, with other members playing the non-Jedi roles. RPMod adds music, effects, on-screen notices, NPCs and vehicles for a cinematic feel.</p>
+<p style="margin: 0; color: var(--j-muted)">Smaller missions run alongside the main arc, built from member ideas or internal events such as Knighting Trials.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; padding: 18px; border-radius: 4px 20px 4px 20px; border: 1px solid {{accent}}; background: repeating-linear-gradient(0deg, rgba(127,211,242,0.05) 0 1px, transparent 1px 3px), var(--j-holobg); box-shadow: 0 0 22px rgba(92,200,238,0.12)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: {{accent}}">GALACTIC CALENDAR CONVERTER</div>
+<p style="margin: 6px 0 12px; font-size: 13px; color: var(--j-muted)">One real month is one galactic standard year. Each year has four cycles of four weeks. Dates are written Year.Day ABY.</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen)">
+<button type="button" onClick="{{prevMonth}}" aria-label="Previous month" style="width: 40px; height: 40px; border: 0; border-radius: 4px; background: var(--j-panel2); color: var(--j-text2); font-size: 18px; cursor: pointer">‹</button>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 16px; color: var(--j-hi)">{{realMonth}}</span>
+<button type="button" onClick="{{nextMonth}}" aria-label="Next month" style="width: 40px; height: 40px; border: 0; border-radius: 4px; background: var(--j-panel2); color: var(--j-text2); font-size: 18px; cursor: pointer">›</button>
+</div>
+<label style="display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 13px; color: var(--j-muted)">Day <input type="range" min="1" max="{{maxDay}}" value="{{day}}" onChange="{{setDay}}" style="flex: 1; accent-color: {{accent}}"><span style="width: 24px; font-family: 'Share Tech Mono', monospace; color: var(--j-hi)">{{day}}</span></label>
+<div style="margin-top: 14px; text-align: center">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 40px; line-height: 1.1; letter-spacing: 0.04em; color: var(--j-hi); text-shadow: 0 0 16px rgba(127,211,242,0.4)">{{gsDate}}</div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{accent}}">ABY · CYCLE {{cycle}} OF 4{{todayTxt}}</div>
+</div>
+</div>
+</section>
+
+<section>
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">III · THE JEDI ENVIRONMENT</p>
+<h2 style="margin: 0 0 16px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2; color: var(--j-hi)">Where the Order meets.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
+<sc-for list="{{environment}}" as="e" hint-placeholder-count="4">
+<div style="padding: 18px; border-radius: 4px 18px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel); display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{accent}}">{{e.kicker}}</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 19px; color: var(--j-hi)">{{e.name}}</div>
+<p style="margin: 0; font-size: 14px; color: var(--j-text3)">{{e.desc}}</p>
+<sc-if value="{{e.hasLink}}" hint-placeholder-val="{{true}}"><a href="{{e.href}}" style="margin-top: auto; font-family: 'Share Tech Mono', monospace; font-size: 13px">{{e.cta}} »</a></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tServers}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: var(--j-hi)">Game servers</h1>
+<p style="margin: 2px 0 0; color: var(--j-muted)">Star Wars Jedi Knight: Jedi Academy with RPMod. Role-play is mandatory on every server.</p>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted2)">STATUS FROM THE RPMOD TRACKER</span>
+</div>
+<div style="padding: 12px 16px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-gold); background: rgba(240,195,106,0.07); color: var(--j-comtext); font-size: 14px">Before connecting: read the <button type="button" onClick="{{goRules}}" style="padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-gold); font: inherit; text-decoration: underline">rules</button> and install RPMod and the game add-ons from the Data section.</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
+<sc-for list="{{servers}}" as="s" hint-placeholder-count="4">
+<article style="background: var(--j-panel); border: 1px solid {{s.border}}; border-radius: 4px 20px 4px 4px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--j-line)">
+<div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{s.kColor}}">{{s.kicker}}</div>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px; color: var(--j-hi)">{{s.name}}</h2>
+</div>
+<span style="display: flex; align-items: center; gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{s.dot}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{s.dot}}"></span>{{s.players}}</span>
+</div>
+<div style="padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<p style="margin: 0; color: var(--j-text2); font-size: 14px">{{s.desc}}</p>
+<div style="display: flex; gap: 8px; align-items: center; padding: 8px 8px 8px 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset)">
+<span style="flex: 1; min-width: 0; font-family: 'Share Tech Mono', monospace; font-size: 14px; color: var(--j-hi); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">/connect {{s.addr}}</span>
+<button type="button" onClick="{{s.copy}}" aria-label="Copy connect command for {{s.name}}" style="flex: none; min-height: 34px; padding: 0 12px; border-radius: 4px; border: 0; background: {{s.btnBg}}; color: var(--j-onacc); font: 600 12px 'Share Tech Mono', monospace; cursor: pointer">{{s.btn}}</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: 13px">
+<span style="color: var(--j-muted2)">Current map</span><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-text2); text-align: right">{{s.map}}</span>
+<span style="color: var(--j-muted2)">Hosting</span><span style="color: var(--j-text2); text-align: right">OVH · Soh Raun</span>
+<span style="color: var(--j-muted2)">Location</span><span style="color: var(--j-text2); text-align: right">France</span>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tRules}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Rules sections" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel3)">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted); margin-bottom: 4px">SECTIONS</span>
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="7">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="text-align: left; min-height: 38px; padding: 0 10px; border-radius: 4px; border: 0; background: {{r.bg}}; color: {{r.fg}}; font: 600 14px 'Chakra Petch', sans-serif; letter-spacing: 0.04em; cursor: pointer">{{r.n}} · {{r.title}}</button>
+</sc-for>
+<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--j-line3); font-size: 13px; color: var(--j-muted)">By joining the JEDI Temple you accept these rules and the consequences of breaking them.</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 14px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">SECTION {{rule.n}} OF {{ruleCount}}</div>
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.04em; color: #1D252D">{{rule.title}}</h1>
+</div>
+<ol style="margin: 0; padding: 18px 20px 18px 44px; display: flex; flex-direction: column; gap: 10px; color: var(--j-text2)">
+<sc-for list="{{rule.items}}" as="i" hint-placeholder-count="4"><li style="padding-left: 4px">{{i}}</li></sc-for>
+</ol>
+<sc-if value="{{rule.isTags}}" hint-placeholder-val="{{false}}">
+<div style="margin: 0 20px 20px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-deep); overflow: hidden">
+<div style="padding: 8px 14px; border-bottom: 1px solid var(--j-line); font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted)">IN-GAME CHAT · HOW IT LOOKS</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 14px">
+<div><span style="color: var(--j-gold)">=Sivren=Veyr=::JEDI::</span>: <span style="color: var(--j-action); font-style: italic">::Picks up his lightsaber::</span></div>
+<div><span style="color: var(--j-gold)">=Sivren=Veyr=::JEDI::</span>: <span style="color: var(--j-info)">*Huh*?</span></div>
+<div><span style="color: var(--j-gold)">=Sivren=Veyr=::JEDI::</span>: <span style="color: var(--j-ooc)">((Everyone please switch to clan chat.))</span></div>
+<div><span style="color: var(--j-gold)">=Sivren=Veyr=::JEDI::</span>: <span style="color: var(--j-violet2)">::Translated Huttese:: &lt;&lt;Hello&gt;&gt;</span></div>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 0 20px 18px">
+<button type="button" onClick="{{prevRule}}" disabled="{{ruleFirst}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; opacity: {{prevOp}}">‹ Previous</button>
+<button type="button" onClick="{{nextRule}}" disabled="{{ruleLast}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; opacity: {{nextOp}}">Next ›</button>
+</div>
+</section>
+</main>
+</div>
+</sc-if>
+
+<sc-if value="{{tJoining}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 460px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">JOINING JEDI</p>
+<h1 style="margin: 0 0 12px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; color: var(--j-hi)">Do you dream of becoming a Jedi?</h1>
+<p style="margin: 0 0 12px; font-size: 17px; color: var(--j-text2)">The Order looks for people willing to study the Force and face its difficulties. Its first priority is helping students grow under the guidance of the Force. It asks for commitment, a serious mindset and respect for its traditions.</p>
+<p style="margin: 0; color: var(--j-muted)">The path is arduous and not everyone completes the trials ahead. Role-play is mandatory, but no prior experience is needed.</p>
+</div>
+<ol style="flex: 1 1 320px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display: flex; gap: 14px; padding: 14px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid {{accent}}; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: {{accent}}">{{s.n}}</span>
+<span><span style="display: block; font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: var(--j-hi)">{{s.title}}</span><span style="font-size: 14px; color: var(--j-text3)">{{s.desc}}</span></span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 12px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Creating your character</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0">
+<sc-for list="{{charRules}}" as="c" hint-placeholder-count="4">
+<div style="padding: 16px 20px; border-right: 1px solid var(--j-line3); border-bottom: 1px solid var(--j-line3)">
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: {{accent}}">{{c.title}}</div>
+<p style="margin: 4px 0 0; font-size: 14px; color: var(--j-text2)">{{c.desc}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{showTracker}}" hint-placeholder-val="{{false}}">
+<section aria-live="polite" style="background: var(--j-panel); border: 1px solid {{trk.color}}; border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 16px 20px; border-bottom: 1px solid var(--j-line); background: linear-gradient(90deg, {{trk.tint}}, transparent 70%)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: {{trk.color}}">YOUR APPLICATION · {{trk.id}} · {{trk.name}}</div>
+<h2 style="margin: 4px 0 4px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; color: var(--j-hi)">{{trk.title}}</h2>
+<p style="margin: 0; color: var(--j-text2)">{{trk.text}}</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 16px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px">
+<sc-for list="{{trk.steps}}" as="t" hint-placeholder-count="4">
+<li style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid {{t.border}}; background: {{t.bg}}">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid {{t.color}}; display: flex; align-items: center; justify-content: center; font: 700 12px 'Chakra Petch', sans-serif; color: {{t.color}}">{{t.mark}}</span>
+<span><span style="display: block; font: 700 14px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{t.label}}</span><span style="font-size: 12px; color: var(--j-muted)">{{t.sub}}</span></span>
+</li>
+</sc-for>
+</ol>
+<sc-for list="{{trk.messages}}" as="m" hint-placeholder-count="0">
+<div style="margin: 0 20px 12px; padding: 10px 12px; border-radius: 4px 12px 4px 12px; border: 1px solid var(--j-gold); background: repeating-linear-gradient(0deg, rgba(240,195,106,0.05) 0 1px, transparent 1px 3px), var(--j-comlinkbg)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--j-gold)">TRANSMISSION · {{m.at}} · {{m.by}}</div>
+<div style="margin-top: 4px; color: var(--j-comtext); font-size: 14px; white-space: pre-wrap">{{m.text}}</div>
+</div>
+</sc-for>
+<sc-if value="{{trk.accepted}}" hint-placeholder-val="{{false}}">
+<div style="margin: 0 20px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
+<div style="padding: 12px 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-ok); background: rgba(127,224,176,0.08)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--j-ok)">RPMOD ACCOUNT · CREATED &amp; LINKED</div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 20px; color: var(--j-hi)">{{trk.acct}}</div>
+<div style="font-size: 13px; color: var(--j-text2)">First-login code <span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{trk.code}}</span>. RPMod asks you to set your own password the first time you log in.</div>
+</div>
+<div style="padding: 12px 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-inset); display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--j-muted)">NEXT STEPS</div>
+<a href="Residents.dc.html">See yourself on the Residents page »</a>
+<a href="Journals.dc.html">Start your journal »</a>
+<a href="ClassLedger.dc.html">Sign up for your first class »</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{trk.canEdit}}" hint-placeholder-val="{{false}}"><div style="padding: 0 20px 16px"><button type="button" onClick="{{editApp}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px 12px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Edit and resubmit</button></div></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{showBuilder}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 4px 14px 4px 4px; border: 1px solid {{acctBorder}}; background: var(--j-inset)">
+<div style="min-width: 0">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{acctColor}}">{{acctKicker}}</div>
+<div style="font-size: 14px; color: var(--j-text2)">{{acctText}}</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-if value="{{signedOut}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{openRegister}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 4px 12px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Create account</button>
+<button type="button" onClick="{{openLoginBar}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Log in</button>
+</sc-if>
+<sc-if value="{{isMember}}" hint-placeholder-val="{{false}}"><a href="Applications.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--j-line2); font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Review applications »</a></sc-if>
+</div>
+</div>
+<section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 999 1 460px; min-width: 0; background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: {{accent}}">APPLICATION BUILDER</div>
+<h2 style="margin: 2px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: var(--j-hi)">Your message to the Council Secretary Droid</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px">
+<sc-for list="{{appFields}}" as="f" hint-placeholder-count="5">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">{{f.label}}<input type="{{f.type}}" value="{{f.val}}" onChange="{{f.edit}}" placeholder="{{f.ph}}" disabled="{{f.dis}}" style="opacity: {{f.op}}; height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Biography · third person, tell their story<textarea rows="6" value="{{bio}}" onChange="{{setBio}}" placeholder="Born on … to …" style="box-sizing: border-box; padding: 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif; resize: vertical"></textarea></label>
+<div style="display: flex; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{bioColor}}"><span>{{bioWords}} WORDS</span><span>{{bioHint}}</span></div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 16px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted); margin-bottom: 8px">CHECKLIST</div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: 14px">
+<span style="flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 4px; border: 1px solid {{c.color}}; background: {{c.bg}}; color: var(--j-onacc); font-size: 12px; line-height: 16px; text-align: center">{{c.mark}}</span>
+<span style="color: {{c.fg}}">{{c.text}}</span>
+</div>
+</sc-for>
+</div>
+<sc-for list="{{appWarnings}}" as="w" hint-placeholder-count="0">
+<div style="padding: 10px 12px; border-radius: 4px; border: 1px solid var(--j-gold); background: rgba(240,195,106,0.07); font-size: 13px; color: var(--j-comtext)">{{w}}</div>
+</sc-for>
+<button type="button" onClick="{{sendApp}}" disabled="{{appNotReady}}" style="min-height: 50px; border: 0; border-radius: 4px 14px 4px 4px; background: {{sendBg}}; color: var(--j-onacc); font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">{{sendLabel}}</button>
+<p style="margin: 0; font-size: 12px; color: var(--j-muted2)">{{sendNote}}</p>
+<sc-if value="{{sendErr}}" hint-placeholder-val="{{false}}"><div role="alert" style="font-size: 13px; color: var(--j-warn)">{{sendErr}}</div></sc-if>
+</div>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+<div class="jd-foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 4px; font-size: 12px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.06em">
+<a href="Datapad.dc.html" style="color: #2F4A5E">HOLONEWS</a><a href="DatapadComport.dc.html" style="color: #2F4A5E">COMPORT</a><a href="Data.dc.html" style="color: #2F4A5E">DATA</a><a href="About.dc.html" onClick="{{footAbout}}" style="color: #2F4A5E">ABOUT JEDI</a><a href="ClassLedger.dc.html" style="color: #2F4A5E">EVENTS CALENDAR</a><a href="About.dc.html" onClick="{{footLegal}}" style="color: #2F4A5E">LEGAL &amp; PRIVACY</a>
+</nav>
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5CC8EE","options":["#5CC8EE","#7FE0B0","#F0C36A","#B9A6F2"],"section":"Theme"},"scanlines":{"editor":"boolean","default":true,"section":"Theme"},"startTab":{"editor":"enum","options":["overview","servers","rules","joining"],"default":"overview","section":"Prototype"},"$preview":{"width":1440,"height":2600}}'>
+const LADDER = [
+  { id: 'hopeful', name: 'Hopeful', tag: 'APPLICANT', via: '', desc: 'An applicant waiting for the Council\'s decision. Hopefuls don\'t age during review, and their conduct at the Temple and on the Comport is part of the evaluation.' },
+  { id: 'initiate', name: 'Initiate', tag: '::JEDI::', via: 'Council accepts', desc: 'A student in initial training, usually a youngling who is just discovering their Force-sensitivity.' },
+  { id: 'padawan', name: 'Padawan', tag: '::JEDI::', via: 'Initiate trials', desc: 'A student who has completed initial training and passed the initiate trials, or an apprentice who has lost or left their master.' },
+  { id: 'learner', name: 'Padawan Learner', tag: '::JEDI::', via: 'Taken as apprentice', desc: 'A student apprenticed to a Jedi Knight or Master, who guides them through the rest of their training.' },
+  { id: 'knight', name: 'Knight', tag: '::JEDI::', via: 'Jedi trials', desc: 'Has passed the Jedi trials and is recognised as a full member of the Order. Knights are not bound to a master, may take apprentices of their own, and make up most of the Order.' },
+  { id: 'master', name: 'Master', tag: '::JEDI::', via: 'Apprentice · service · trials', desc: 'The highest formal recognition in the Order: earned by training an apprentice to knighthood, by honourable service and/or by modified trials. Masters are few and often guide Knights and students.' }
+];
+const ADEPT = { id: 'adept', name: 'Adept', tag: '::JEDI:: · PROBATIONARY', desc: 'A probationary rank for Knights, and for returning members who wish to regain the rank of Knight.' };
+const POSITIONS = [
+  { name: 'Mentor', color: 'var(--j-ok)', desc: 'A Knight or Master who has taken an apprentice.' },
+  { name: 'Head of Department', color: 'var(--j-info)', desc: 'Manages a field of teaching and coordinates its department.' },
+  { name: 'Councilor', color: 'var(--j-gold)', desc: 'Sits on the administrative body of a specific Temple.' },
+  { name: 'High Councilor', color: 'var(--j-gold2)', desc: 'Sits on the administrative body of the whole Jedi Order.' }
+];
+const CURRICULUM = ['Saber Arts', 'Force Theory & Practice', 'Ethics, Morals & Diplomacy', 'History', 'Meditation & Philosophy'];
+const ENV = [
+  { kicker: 'GAME & MOD', name: 'Jedi Academy + RPMod', desc: 'JEDI plays on Star Wars Jedi Knight: Jedi Academy with RPMod, our own role-play modification with private accounts, NPCs and mission tools.', cta: 'Get RPMod', href: '#', hasLink: true },
+  { kicker: 'SERVERS', name: 'The Temple & beyond', desc: 'The Duneeden Temple hosts continuous, strictly enforced role-play. Other servers carry story arcs, missions and trips.', cta: 'Server list', href: '#servers', hasLink: false },
+  { kicker: 'WEBSITE', name: 'The HoloNet', desc: 'Server and rules information, the residents roster, downloads, the Temple archives and galactic news.', cta: 'Latest HoloNews', href: 'Datapad.dc.html', hasLink: true },
+  { kicker: 'FORUM', name: 'The Comport', desc: 'In-character discussion, member journals, announcements, event planning, Council records and private messages to the Council.', cta: 'Open the Comport', href: 'DatapadComport.dc.html', hasLink: true }
+];
+const SERVERS = [
+  { name: 'JEDI Duneeden Temple', kicker: 'MAIN TEMPLE · CONTINUOUS RP', addr: 'temple.jediholo.net:29070', map: 'duneeden_temple', p: 1, desc: 'The main JEDI Temple: a place of learning and peace, with continuous role-play.', main: true },
+  { name: 'JEDI Temple Grounds', kicker: 'NEAR THE TEMPLE', addr: 'grounds.jediholo.net:29071', map: 'duneeden_outpost', p: 0, desc: 'Areas near the main Temple, also used for extended role-play tied to a story arc or event.' },
+  { name: 'JEDI Region', kicker: 'REGIONAL RP', addr: 'region.jediholo.net:29072', map: 'jedi_shuttle', p: 1, desc: '[Purpose to confirm: listed on the HoloNet sidebar but not on the old Servers page.]' },
+  { name: 'JEDI Galaxy', kicker: 'MISSIONS & TRIPS', addr: 'galaxy.jediholo.net:29073', map: 'jedi_lunarbase', p: 3, desc: 'Missions, events, trips and other role-play away from the Temple.' }
+];
+const RULES = [
+  { title: 'About JEDI', items: ['JEDI is a role-playing clan. Role-play is mandatory on the server unless an Administrator or Councilor says otherwise.', 'The setting is the Star Wars universe, in the JEDI Era more than 250 galactic standard years after the Battle of Yavin.', 'Unambiguously canon references are treated as real in JEDI\'s setting. As canon changes for earlier periods, JEDI\'s references are updated and retconned over time.', 'Learn about JEDI, the Temple and the Era through the Temple and Archives sections as soon as you can.'] },
+  { title: 'Respect', items: ['Respect is imperative at all times, in and out of character, toward everyone: members or not, friends or not, from Initiates to the High Council.', 'Respect is earned and given. It cannot be demanded.', 'If a JEDI member, server administrator or Councilor tells you that you are disrupting role-play, comply immediately.'] },
+  { title: 'Your character', items: ['Characters must be realistic and fit the Star Wars setting: name, background, origins, species and appearance.', 'You may only play one character at a time.', 'Character creation guidance lives in the Rules & Tips forum on the Comport.'] },
+  { title: 'Realism', items: ['Talk across servers only by comlink (/comm) or a telepathic medium.', 'Avoid constant running and jumping outside sparring or special circumstances.', 'Player names are out of character. Characters must introduce themselves to people they don\'t know.', 'Don\'t announce going AFK: retire to a dark corner or suitable place such as the dormitories, or switch to Spectator.', 'Disconnect somewhere empty, not in front of others.', 'Keep OOC chat to a minimum since it\'s global. Use /tell for one-to-one OOC talk.', 'Before acting, ask what your character would do.'] },
+  { title: 'Special chat tags', isTags: true, items: ['Actions: wrap in double colons, ::like this::.', 'Audible non-word sounds: wrap in asterisks, *like this*.', 'Public OOC chat: wrap in double parentheses, ((like this)).', 'Translated speech: wrap in double angle brackets, <<like this>>, and mention the language your character is speaking. Characters who don\'t speak Basic need a translation device.'] },
+  { title: 'Server administration', items: ['Trusted members hold administrator access to support training realism and deal with rule breakers.', 'Follow administrator instructions without question.', 'If you believe an instruction breaks Council rules or access is being abused, comply anyway. Note the time, date and situation, then submit it to the Jedi Council for review.', 'A kick is a time-out, not a warning. Warnings are given in text. After a kick you will usually be asked to (re)read the rules.', 'Repeat offences after claiming to have read the rules can lead to a temporary or permanent ban, which may be appealed to the Council.', 'Deliberately evading a ban (new IP, another connection) will lead to JEDI contacting your Internet Service Provider.'] },
+  { title: 'RPMod', items: ['JEDI runs its own exclusive server mod, RPMod, credited to Jedi Councilor Soh Raun, built on Open Jedi Project code and changes to the base game.', 'It is developed in free time, with no fixed release schedule.', 'Private RPMod accounts store your character settings and enhancements. Registration details are on the RPMod site.'] }
+];
+const STEPS = [
+  { n: 1, title: 'Prepare your character', desc: 'Finish your character\'s background first: species, age, homeworld and a story.' },
+  { n: 2, title: 'Create an account & apply', desc: 'Create a site account with your character\'s name, then send your application below. It goes to the Council Secretary Droid.' },
+  { n: 3, title: 'Become a Hopeful', desc: 'Only the Jedi Council chooses who becomes a Jedi. It can take some time. Keep visiting and taking part.' }
+];
+const CHAR = [
+  { title: 'Start young', desc: 'Characters usually begin between about 5 and 10 years old, new to the galaxy with little life experience. Older characters are allowed, but starting young is strongly advised.' },
+  { title: 'A clean slate', desc: 'Past family ties are severed when a youngling joins the Order.' },
+  { title: 'Fit the timeline', desc: 'Your story is set more than 250 years after the Battle of Yavin. Alderaan, for example, can\'t be a homeworld: it was destroyed long before.' },
+  { title: 'Be original', desc: 'Research your species and pick a fitting name. Avoid famous characters, both as relatives and as name ideas.' }
+];
+const ACC_KEY = 'jedi.accounts.v1';
+const APP_KEY = 'jedi.apps.v1';
+const readList = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const writeList = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const tabHandoff = () => { try { const v = localStorage.getItem('jedi.temple.tab'); if (v) localStorage.removeItem('jedi.temple.tab'); return v; } catch (e) { return null; } };
+const STATUS_UI = {
+  review: ['Under review', 'Your application is with the Council. Knights and Masters are reading it now; the Council makes the final decision. Keep visiting the Temple: your conduct there is part of the evaluation.', 'var(--j-info)', 'rgba(156,189,227,0.12)'],
+  changes: ['Changes requested', 'The Council would like a few changes before deciding. Read their message, then edit and resubmit.', 'var(--j-gold)', 'rgba(240,195,106,0.12)'],
+  accepted: ['Welcome to the Order', 'The Council accepted you as an Initiate. Your RPMod account is ready and linked to this site account, and your file is on the Residents page.', 'var(--j-ok)', 'rgba(127,224,176,0.12)'],
+  declined: ['Not accepted', 'The Council decided not to accept this application. Their message explains why.', 'var(--j-warn)', 'rgba(242,160,123,0.12)']
+};
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const TABS = [['overview', 'Overview'], ['servers', 'Servers'], ['rules', 'Rules'], ['joining', 'Joining JEDI']];
+const SSO_KEY = 'jedi.sso.v1';
+const SSO_LEVEL = { admin: 5, council: 4, master: 3, knight: 2, padawan: 1, initiate: 1, hopeful: 0 };
+const ssoRead = () => { try { const s = JSON.parse(localStorage.getItem(SSO_KEY) || 'null'); return s && s.name ? s : null; } catch (e) { return null; } };
+const ssoLevel = (s) => s ? (SSO_LEVEL[s.role] || 0) : 0;
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const themeAccent = (a, t) => t === 'light' ? 'color-mix(in srgb, ' + a + ' 46%, #10181E)' : a;
+class Component extends DCLogic {
+  ssoSet(s) { if (JSON.stringify(s) !== JSON.stringify(this.state.session)) this.setState({ session: s, apps: readList(APP_KEY), editingApp: false }); }
+  constructor(props) {
+    super(props);
+    this.state = { theme: themeRead(), session: ssoRead(), loginOpen: false, loginMode: 'login', editingApp: false, sendErr: '', apps: readList(APP_KEY), tab: tabHandoff() || props.startTab || 'overview', rank: 'knight', mOff: 0, day: 21, copied: null, rule: 0, app: { name: '', species: '', age: '', homeworld: '', tz: '' }, bio: '', sent: false };
+  }
+  renderVals() {
+    const A = themeAccent(this.props.accent ?? '#5CC8EE', this.state.theme);
+    const scan = (this.props.scanlines ?? true) ? '0.028' : '0';
+    const S = this.state; const set = (o) => this.setState(o);
+    const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
+    const goTab = (t) => () => { set({ tab: t }); top(); };
+
+    const navItems = [['HoloNews', 'Datapad.dc.html'], ['Temple', '#'], ['Archives', 'Archives.dc.html'], ['Residents', 'Residents.dc.html'], ['Data', 'Data.dc.html'], ['About', 'About.dc.html']];
+    const nav = navItems.map(([l, href]) => ({ label: l, href, current: l === 'Temple' ? 'page' : 'false', bg: l === 'Temple' ? A : 'linear-gradient(180deg, #E9ECF0, #B9C0C9)', fg: l === 'Temple' ? 'var(--j-onacc)' : '#1D252D' }));
+    const tabs = TABS.map(([id, label]) => ({ label, on: S.tab === id, fg: S.tab === id ? 'var(--j-hi)' : 'var(--j-muted)', line: S.tab === id ? A : 'transparent', pick: goTab(id) }));
+
+    const ladder = LADDER.map((r, i) => { const on = S.rank === r.id;
+      return { ...r, hasArrow: i > 0, on, border: on ? A : 'var(--j-line2)', bg: on ? 'rgba(92,200,238,0.14)' : 'var(--j-panel3)', glow: on ? '0 0 16px rgba(92,200,238,0.25)' : 'none', tagColor: i === 0 ? 'var(--j-muted)' : 'var(--j-gold)', pick: () => set({ rank: r.id }) }; });
+    const rankSel = S.rank === 'adept' ? ADEPT : LADDER.find((r) => r.id === S.rank);
+    const adeptOn = S.rank === 'adept';
+
+    const base = new Date(2026, 9 + S.mOff, 1);
+    const maxDay = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    const day = Math.min(S.day, maxDay);
+    const year = 473 + S.mOff;
+    const isToday = S.mOff === 0 && day === 21;
+
+    const servers = SERVERS.map((s) => { const done = S.copied === s.addr;
+      return { ...s, players: s.p + '/64 ONLINE', dot: s.p > 0 ? 'var(--j-ok)' : 'var(--j-muted2)', border: s.main ? A : 'var(--j-line)', kColor: s.main ? A : 'var(--j-muted)',
+        btn: done ? 'COPIED ✓' : 'COPY', btnBg: done ? 'var(--j-ok)' : A,
+        copy: () => { try { navigator.clipboard.writeText('/connect ' + s.addr); } catch (e) {} set({ copied: s.addr }); } }; });
+
+    const ri = Math.min(S.rule, RULES.length - 1); const R = RULES[ri];
+    const rules = RULES.map((r, i) => ({ n: i + 1, title: r.title, on: i === ri, bg: i === ri ? A : 'transparent', fg: i === ri ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => set({ rule: i }) }));
+
+    const me = S.session; const myLvl = ssoLevel(me);
+    const apps = S.apps; const mine = me ? apps.filter((a) => a.account === me.name).slice(-1)[0] : null;
+    const isApplicant = !!me && (me.role === 'hopeful' || me.role === 'initiate' || !!mine);
+    const app = S.app;
+    const field = (k, label, ph, type) => { const lock = k === 'name' && !!me; return { label: lock ? label + ' · from your account' : label, ph, type: type || 'text', val: lock ? me.name : app[k], dis: lock, op: lock ? '0.75' : '1', edit: (ev) => set({ app: { ...S.app, [k]: ev.target.value }, sendErr: '' }) }; };
+    const appFields = [field('name', 'Character name', 'e.g. Tavi Renn'), field('species', 'Species', 'e.g. Togruta'), field('age', 'Age', 'e.g. 8', 'number'), field('homeworld', 'Homeworld', 'e.g. Shili'), field('tz', 'Your timezone', 'e.g. CET (UTC+1)')];
+    const words = S.bio.trim() ? S.bio.trim().split(/\s+/).length : 0;
+    const age = parseInt(app.age, 10);
+    const thirdPerson = !/\b(I|I'm|my|me)\b/.test(S.bio);
+    const checks = [
+      ['Species, age and homeworld', !!(app.species.trim() && app.age && app.homeworld.trim())],
+      ['Biography, not too short (80+ words)', words >= 80],
+      ['Written in third person', words > 0 && thirdPerson],
+      ['Timezone included', !!app.tz.trim()],
+      ['Character name chosen', !!(me ? me.name : app.name.trim())]
+    ].map(([text, ok]) => ({ text, mark: ok ? '✓' : '', color: ok ? 'var(--j-ok)' : 'var(--j-muted5)', bg: ok ? 'var(--j-ok)' : 'transparent', fg: ok ? 'var(--j-text)' : 'var(--j-muted)', ok }));
+    const ready = checks.every((c) => c.ok);
+    const showTracker = !!mine && !S.editingApp && (mine.status !== 'changes' || true);
+    const showBuilder = !mine || S.editingApp;
+    const canSend = !!me && me.role === 'hopeful' && ready && (!mine || mine.status === 'changes');
+    const trkSteps = mine ? (() => { const st = mine.status; const votes = Object.keys(mine.votes || {}).length;
+      const step = (label, sub, state) => ({ label, sub, mark: state === 'done' ? '✓' : state === 'bad' ? '✕' : state === 'now' ? '•' : '', color: state === 'done' ? 'var(--j-ok)' : state === 'bad' ? 'var(--j-warn)' : state === 'now' ? A : 'var(--j-muted5)', border: state === 'now' ? A : 'var(--j-line)', bg: state === 'now' ? 'rgba(92,200,238,0.08)' : 'var(--j-panel3)' });
+      return [step('Submitted', mine.submitted + ' · linked to ' + mine.account, 'done'),
+        step('Knights review', votes ? votes + (votes === 1 ? ' Jedi has' : ' Jedi have') + ' weighed in' : 'Waiting for the first readers', st === 'review' ? 'now' : 'done'),
+        step('Council decision', st === 'review' ? 'Not yet' : st === 'changes' ? 'Changes requested' : st === 'accepted' ? 'Accepted ' + (mine.decidedAt || '') : 'Declined', st === 'review' ? 'todo' : st === 'declined' ? 'bad' : st === 'changes' ? 'now' : 'done'),
+        step('Welcome', st === 'accepted' ? 'RPMod account + Residents file' : 'Account and roster place', st === 'accepted' ? 'done' : 'todo')]; })() : [];
+    const SU = mine ? STATUS_UI[mine.status] || STATUS_UI.review : STATUS_UI.review;
+    const trk = { id: mine ? mine.id : '', name: mine ? mine.account : '', title: SU[0], text: SU[1], color: SU[2], tint: SU[3], steps: trkSteps,
+      messages: mine ? (mine.messages || []).map((m) => ({ ...m })) : [], accepted: !!mine && mine.status === 'accepted', acct: mine && mine.rpmod ? mine.rpmod.acct : '', code: mine && mine.rpmod ? mine.rpmod.code : '',
+      canEdit: !!mine && mine.status === 'changes' && !!me && me.name === mine.account };
+    const acctKicker = !me ? 'STEP 1 · YOUR SITE ACCOUNT' : isApplicant ? 'APPLYING AS ' + me.name.toUpperCase() : 'SIGNED IN AS A MEMBER';
+    const acctText = !me ? 'Your application is linked to the account you use everywhere: the Comport, your journal and, once accepted, RPMod. Create it with your character\'s name.' : isApplicant ? 'This application is linked to your site account. You\'ll see the Council\'s replies here and in your account menu.' : 'Applications come from new accounts. Knights and the Council review them on the Comport.';
+    const sendApp = () => {
+      if (!me) { set({ loginOpen: true, loginMode: 'register' }); top(); return; }
+      if (me.role !== 'hopeful') { set({ sendErr: 'Only new (Hopeful) accounts can apply.' }); return; }
+      if (!ready) return;
+      const all = readList(APP_KEY); const prev = all.find((a) => a.account === me.name && (a.status === 'changes'));
+      const fields = { name: me.name, species: app.species.trim(), age: app.age, homeworld: app.homeworld.trim(), tz: app.tz.trim(), bio: S.bio.trim() };
+      let next;
+      if (prev) next = all.map((a) => a.id === prev.id ? { ...a, ...fields, status: 'review', resubmitted: '473.21', history: [...(a.history || []), { at: '473.21', by: me.name, text: 'Resubmitted with changes' }] } : a);
+      else { const id = 'A' + String(all.length + 1).padStart(3, '0');
+        next = all.concat([{ id, account: me.name, ...fields, submitted: '473.21', status: 'review', votes: {}, messages: [], history: [{ at: '473.21', by: me.name, text: 'Application submitted · sent to the Council Secretary Droid' }] }]); }
+      writeList(APP_KEY, next);
+      const accs = readList(ACC_KEY).map((a) => a.name === me.name ? { ...a, appId: (next.find((x) => x.account === me.name) || {}).id } : a); writeList(ACC_KEY, accs);
+      set({ apps: next, editingApp: false, sendErr: '' });
+    };
+    const appWarnings = [];
+    if (age > 10) appWarnings.push('Older characters are allowed, but the Temple strongly prefers starting as a youngling (about 5–10).');
+    if (/alderaan/i.test(app.homeworld)) appWarnings.push('Alderaan was destroyed long before the JEDI Era, so it can\'t be your homeworld.');
+    if (/skywalker|solo|kenobi|organa|windu|yoda/i.test(app.name)) appWarnings.push('Avoid famous characters\' names and relations. Pick something original for your species.');
+
+    return {
+      footLegal: () => { try { localStorage.setItem('jedi.about.tab', 'legal'); } catch (e) {} }, footAbout: () => { try { localStorage.setItem('jedi.about.tab', 'about'); } catch (e) {} }, footRules: () => { try { localStorage.setItem('jedi.temple.tab', 'rules'); } catch (e) {} },
+      jtheme: this.state.theme, onTheme: (t) => { if (t !== this.state.theme) this.setState({ theme: t }); },
+      onSession: (s) => this.ssoSet(s), forceLogin: !!this.state.loginOpen, closeLogin: () => this.setState({ loginOpen: false, loginMode: 'login' }), openLoginBar: () => { this.setState({ loginOpen: true, loginMode: 'login' }); top(); },
+            accent: A, scan, nav, tabs, tabLabel: TABS.find((t) => t[0] === S.tab)[1],
+      tOverview: S.tab === 'overview', tServers: S.tab === 'servers', tRules: S.tab === 'rules', tJoining: S.tab === 'joining',
+      goOverview: goTab('overview'), goServers: goTab('servers'), goRules: goTab('rules'), goJoining: goTab('joining'),
+      curriculum: CURRICULUM, ladder, rankSel, positions: POSITIONS, pickAdept: () => set({ rank: 'adept' }), adeptOn,
+      adeptBorder: adeptOn ? A : 'var(--j-gold)', adeptBg: adeptOn ? 'rgba(92,200,238,0.14)' : 'var(--j-panel3)',
+      realMonth: MONTHS[base.getMonth()] + ' ' + base.getFullYear(), maxDay: String(maxDay), day: String(day),
+      setDay: (ev) => set({ day: parseInt(ev.target.value, 10) || 1 }), prevMonth: () => set({ mOff: S.mOff - 1 }), nextMonth: () => set({ mOff: S.mOff + 1 }),
+      gsDate: year + '.' + String(day).padStart(2, '0'), cycle: String(Math.min(4, Math.ceil(day / 7))), todayTxt: isToday ? ' · TODAY' : '',
+      environment: ENV.map((e) => ({ ...e, hasLink: e.hasLink })),
+      servers,
+      rules, rule: { ...R, n: ri + 1, isTags: !!R.isTags }, ruleCount: RULES.length,
+      prevRule: () => set({ rule: Math.max(0, ri - 1) }), nextRule: () => set({ rule: Math.min(RULES.length - 1, ri + 1) }),
+      ruleFirst: ri === 0, ruleLast: ri === RULES.length - 1, prevOp: ri === 0 ? '0.4' : '1', nextOp: ri === RULES.length - 1 ? '0.4' : '1',
+      steps: STEPS, charRules: CHAR, appFields, bio: S.bio, setBio: (ev) => set({ bio: ev.target.value, sent: false }),
+      bioWords: String(words), bioHint: words >= 80 ? 'GOOD LENGTH' : 'AIM FOR 80+ WORDS', bioColor: words >= 80 ? 'var(--j-ok)' : 'var(--j-muted)',
+      checks, appWarnings, appNotReady: !!me && !canSend, sendBg: (!me || canSend) ? A : 'var(--j-muted7)',
+      sendApp, appName: me ? me.name : (app.name.trim() || 'Your character'),
+      loginMode: S.loginMode, openRegister: () => { set({ loginOpen: true, loginMode: 'register' }); top(); }, signedOut: !me, isMember: !!me && !isApplicant,
+      acctKicker, acctText, acctColor: !me ? A : isApplicant ? 'var(--j-violet)' : 'var(--j-ok)', acctBorder: !me ? A : 'var(--j-line2)',
+      showTracker: !!mine && !S.editingApp, showBuilder, trk, sendErr: S.sendErr,
+      editApp: () => { if (!mine) return; set({ editingApp: true, app: { name: mine.account, species: mine.species || '', age: String(mine.age || ''), homeworld: mine.homeworld || '', tz: mine.tz || '' }, bio: mine.bio || '' }); },
+      sendLabel: !me ? 'Create an account to send' : mine && mine.status === 'changes' ? 'Resubmit to the Council' : 'Send to the Council',
+      sendNote: !me ? 'Applications are linked to a site account, so the Council can reply and, if accepted, set up your RPMod account.' : isApplicant ? 'Goes to the Council Secretary Droid. Knights and Masters read it and vote; the Council decides.' : 'You\'re signed in as a member, so you can\'t send an application from this account.'
+    };
+  }
+}
+</script>
+</body>
+</html>

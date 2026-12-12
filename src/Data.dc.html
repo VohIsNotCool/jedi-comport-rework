@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI HoloNet Data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0;background:#2A2742}
+a{color:var(--j-link);text-decoration:none}a:hover{color:var(--j-linkhover)}
+input,textarea{color-scheme:dark}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+.jedi-root{background:linear-gradient(180deg,rgba(46,40,92,0.30) 0%,rgba(30,26,58,0.55) 55%,rgba(20,18,38,0.85) 100%),url(/_blob/373b8499e7473b429868e25ee68eafe0) center top/cover no-repeat fixed,#3A3760}.jh-hero{background:repeating-linear-gradient(0deg,rgba(6,12,18,0.16) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(12,23,32,0.10) 0%,rgba(12,23,32,0) 38%,var(--j-screen) 100%),url(/_blob/c5ff1fc96dc12848c6261247b0789d54) center 42%/cover no-repeat,#4B4A7E}
+/*jd-mobile*/
+@media (max-width: 760px){
+.jedi-root{padding:0 0 20px !important}
+.jd-wrap{flex-direction:column !important;align-items:stretch !important}
+.jd-rail{flex-direction:row !important;justify-content:center;flex-wrap:wrap;gap:6px !important;padding:8px 10px !important;margin:0 !important;background:linear-gradient(180deg,#E9ECF0,#BCC3CC);border-bottom:1px solid #7F8892}
+.jd-rail>a,.jd-rail>button{width:auto !important;height:40px !important;padding:0 12px 0 5px;gap:8px;border-radius:10px !important;border-right:1px solid #8C949E !important;box-shadow:none !important;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#1D252D !important;text-transform:uppercase}
+.jd-rail>a>span,.jd-rail>button>span{width:30px !important;height:30px !important}
+.jd-rail>a::after,.jd-rail>button::after{content:attr(data-label)}
+.jd-bezel{border-radius:0 !important;padding:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-bezel-top{display:none !important}
+.jd-screen{border-radius:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-mainnav{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;padding:10px 12px !important}
+.jd-mainnav a{padding:8px 4px !important;min-height:40px !important;justify-content:center;font-size:12px !important;letter-spacing:.08em !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%) !important}
+.jd-foot{padding:10px 12px 12px !important}
+.jd-foot nav{gap:2px 4px !important}
+.jd-foot nav a,.jd-foot nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 8px !important}
+.jd-pad{padding-left:14px !important;padding-right:14px !important}
+.jd-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jd-tabs button,.jd-tabs a{flex:none}
+}
+</style>
+</helmet>
+<div data-jtheme="{{jtheme}}" class="jedi-root" style="min-height: 100vh; padding: 40px 16px 56px; box-sizing: border-box; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.6">
+
+<div class="jd-wrap" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-start">
+
+<nav aria-label="Network" class="jd-rail" style="flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 72px; margin-right: -6px; position: relative; z-index: 1">
+<a href="Datapad.dc.html" aria-label="HoloNet" data-label="HoloNet" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-onacc)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg>
+</span>
+</a>
+<a href="DatapadComport.dc.html" aria-label="Comport" data-label="Comport" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9D3DC" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+</span>
+</a>
+<a href="https://rpmod.jediholo.net" target="_blank" rel="noopener" aria-label="RPMod" data-label="RPMod" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #C9D3DC">RP</span>
+</a>
+</nav>
+
+<div class="jd-bezel" style="flex: 1 1 auto; min-width: 0; border-radius: 44px; padding: 14px; background: linear-gradient(180deg, #F2F4F7 0%, #D3D8DE 40%, #B6BDC6 100%); border: 1px solid #7F8892; box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #9AA2AC, 0 30px 60px rgba(10,8,30,0.55)">
+
+<div class="jd-bezel-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 22px 12px">
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #4A525C">JEDI ORDER · HOLONET TERMINAL</span>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #7A838D"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #F7F8FA, #8C949E); border: 1px solid #6E7781"></span>
+</div>
+</div>
+
+<div class="jd-screen" style="border-radius: 32px; overflow: hidden; border: 3px solid #737C87; box-shadow: inset 0 0 0 1px #0A1118; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0px, rgba(255,255,255,{{scan}}) 1px, transparent 1px, transparent 3px), var(--j-screen)">
+
+<div class="jh-hero" style="position: relative; min-height: 220px; border-bottom: 1px solid var(--j-line4); display: flex; flex-direction: column; box-sizing: border-box">
+<div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 18px 0">
+<span aria-hidden="true"></span>
+<div style="margin-left: auto; max-width: 100%"><dc-import name="AccountBar" accent="{{accent}}" theme="{{jtheme}}" on-theme="{{onTheme}}" on-session="{{onSession}}" force-open="{{forceLogin}}" force-mode="{{loginMode}}" on-close="{{closeLogin}}" hint-size="240px,44px"></dc-import></div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 32px; box-sizing: border-box">
+<a href="Datapad.dc.html" style="display: block; width: 100%; max-width: 520px">
+<img src="/_blob/5e9c48817c3c7f2d7fabf3f9e0e6ec2a" alt="JEDI HoloNet: The JEDI Holonet" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 0 14px rgba(127,211,242,0.45))">
+</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 18px 16px">
+<div style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14)">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">HOLONET // SECTION</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #7FE0B0; box-shadow: 0 0 6px #7FE0B0"></span>Data</div>
+</div>
+<div role="status" style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14); text-align: right; margin-left: auto">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">GALACTIC STANDARD</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">473.21 ABY · 1442/33 GST</div>
+</div>
+</div>
+</div>
+
+<nav aria-label="Main" class="jd-mainnav" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--j-bar); border-bottom: 1px solid var(--j-line4)">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" aria-current="{{n.current}}" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding: 10px 26px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+
+<div class="jd-pad" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 1px solid var(--j-line5)">
+<span style="padding: 12px 0; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-muted)"><a href="Datapad.dc.html">HoloNet</a> › <span style="color: var(--j-text)">Data</span></span>
+<nav aria-label="On this page" class="jd-tabs" style="display: flex; flex-wrap: wrap; gap: 2px">
+<sc-for list="{{jumps}}" as="j" hint-placeholder-count="4"><button type="button" onClick="{{j.go}}" style="min-height: 46px; padding: 0 14px; border: 0; background: transparent; color: var(--j-muted); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; white-space: nowrap">{{j.label}}</button></sc-for>
+</nav>
+</div>
+
+<div class="jd-pad" style="padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 34px">
+
+<section id="data-setup" style="display: flex; flex-direction: column; gap: 16px">
+<div style="max-width: 760px">
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">DATA · FILES AND LANDING REQUIREMENTS</p>
+<h1 style="margin: 0 0 10px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; color: var(--j-hi)">Everything you need before you land.</h1>
+<p style="margin: 0; font-size: 16px; color: var(--j-text2)">The Council keeps this list of resources for your commlink. Follow the steps once, then come back for new packs and landing updates.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 4px 16px 4px 4px; border: 1px solid {{s.border}}; background: {{s.bg}}">
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" onClick="{{s.toggle}}" aria-pressed="{{s.done}}" aria-label="{{s.aria}}" style="flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid {{s.ring}}; background: {{s.dot}}; color: {{s.numFg}}; font: 700 14px 'Share Tech Mono', monospace; cursor: pointer">{{s.mark}}</button>
+<span style="font: 700 16px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{s.title}}</span>
+</div>
+<div style="font-size: 14px; color: var(--j-text3)">{{s.text}}</div>
+<sc-if value="{{s.hasCode}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><code style="flex: 1 1 100%; word-break: break-all; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-holotext); font: 400 12px 'Share Tech Mono', monospace">{{s.code}}</code><button type="button" onClick="{{s.copy}}" aria-label="Copy the connect command" style="flex: none; min-width: 64px; min-height: 36px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: {{s.copyFg}}; font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">{{s.copyLabel}}</button></div></sc-if>
+<sc-if value="{{s.hasLink}}" hint-placeholder-val="{{true}}"><a href="{{s.href}}" target="{{s.target}}" rel="noopener" onClick="{{s.go}}" style="margin-top: auto; font-family: 'Share Tech Mono', monospace; font-size: 13px">{{s.link}} »</a></sc-if>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)">{{stepsDone}} · tick a step when it is done; this device remembers.</p>
+</section>
+
+<section id="data-landing" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font: 700 24px 'Chakra Petch', sans-serif; color: var(--j-hi)">Landing requirements</h2>
+<p style="margin: 0; color: var(--j-text3); max-width: 760px">Read these before your first landing. They are kept on the Comport so the Council can update them.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px">
+<sc-for list="{{landing}}" as="l" hint-placeholder-count="2">
+<a href="{{l.href}}" target="_blank" rel="noopener" style="display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-gold); background: rgba(240,195,106,0.06); color: var(--j-text)">
+<span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--j-gold); display: flex; align-items: center; justify-content: center; color: var(--j-gold); font: 700 18px 'Chakra Petch', sans-serif">{{l.glyph}}</span>
+<span style="min-width: 0"><span style="display: block; font: 700 17px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{l.title}}</span><span style="font-size: 13px; color: var(--j-text3)">{{l.desc}}</span><span style="display: block; margin-top: 2px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-gold)">{{l.where}} »</span></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="data-library" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px">
+<div>
+<h2 style="margin: 0; font: 700 24px 'Chakra Petch', sans-serif; color: var(--j-hi)">Resource library</h2>
+<p style="margin: 2px 0 0; color: var(--j-text3)">Skins, vehicles, droids, sabers and music made for JEDI. {{libCount}}</p>
+</div>
+<sc-if value="{{council}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{newRes}}" style="min-height: 42px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: var(--j-gold); color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">+ Add a resource</button></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="data-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search the library</label>
+<input id="data-q" type="search" value="{{q}}" onInput="{{setQ}}" placeholder="Search, e.g. robes" style="flex: 1 1 200px; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif">
+<div role="group" aria-label="Filter by category" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 36px; padding: 0 12px; border-radius: 4px 10px 4px 4px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.06em; cursor: pointer">{{c.label}}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+<div role="region" aria-label="Edit resource" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; padding: 16px; border-radius: 4px 16px 4px 4px; border: 1px dashed var(--j-gold); background: rgba(240,195,106,0.05)">
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-text2)">Title<input type="text" value="{{ed.title}}" onInput="{{ed.setTitle}}" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-text2)">Category<select onChange="{{ed.setCat}}" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif"><sc-for list="{{ed.cats}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}" selected="{{o.sel}}">{{o.v}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-text2)">Pack label<input type="text" value="{{ed.tag}}" onInput="{{ed.setTag}}" placeholder="e.g. Weapon pack" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-text2)">Link<input type="url" value="{{ed.href}}" onInput="{{ed.setHref}}" placeholder="https://comport.jediholo.net/…" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-text2)">Description<textarea rows="2" value="{{ed.desc}}" onInput="{{ed.setDesc}}" style="box-sizing: border-box; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif; resize: vertical"></textarea></label>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button type="button" onClick="{{ed.save}}" disabled="{{ed.notReady}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px; border: 0; background: {{ed.saveBg}}; color: var(--j-onacc); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{ed.saveLabel}}</button>
+<button type="button" onClick="{{ed.cancel}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 12px 'Share Tech Mono', monospace; cursor: pointer">CANCEL</button>
+<span style="font-size: 12px; color: var(--j-muted)">A title and a link are required.</span>
+</div>
+</div>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px">
+<sc-for list="{{library}}" as="r" hint-placeholder-count="6">
+<article style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); border-top: 3px solid {{r.color}}; background: var(--j-panel)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{r.color}}">{{r.catLabel}}</span>
+<span style="padding: 1px 8px; border-radius: 3px; border: 1px solid var(--j-line2); font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted)">{{r.tag}}</span>
+</div>
+<h3 style="margin: 0; font: 700 18px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{r.title}}</h3>
+<p style="margin: 0; font-size: 14px; color: var(--j-text3)">{{r.desc}}</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<a href="{{r.href}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 4px 10px 4px 4px; border: 1px solid {{r.color}}; color: var(--j-hi); font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase">{{r.cta}} »</a>
+<sc-if value="{{council}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{r.edit}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">EDIT</button>
+<sc-if value="{{r.notConfirming}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{r.askDel}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line8); background: transparent; color: var(--j-warn2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">REMOVE</button></sc-if>
+<sc-if value="{{r.confirming}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{r.del}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 0; background: var(--j-warn); color: var(--j-onacc); font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">YES, REMOVE</button></sc-if>
+</sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 16px; border-radius: 4px; border: 1px dashed var(--j-line2); color: var(--j-muted)">Nothing matches. Try another word, or clear the filter.</p></sc-if>
+</section>
+
+<section id="data-servers" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font: 700 24px 'Chakra Petch', sans-serif; color: var(--j-hi)">Server addresses</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px">
+<sc-for list="{{servers}}" as="v" hint-placeholder-count="4">
+<div style="padding: 14px 16px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="font: 700 15px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{v.name}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; margin-top: 6px"><code style="flex: 1 1 auto; word-break: break-all; font: 400 13px 'Share Tech Mono', monospace; color: var(--j-holotext)">{{v.addr}}</code><button type="button" onClick="{{v.copy}}" aria-label="{{v.aria}}" style="flex: none; min-height: 34px; min-width: 60px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: {{v.fg}}; font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">{{v.label}}</button></div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: var(--j-muted)">Live player counts and maps are on the <a href="Temple.dc.html" onClick="{{toServers}}">Temple servers page</a>.</p>
+</section>
+
+</div>
+
+</div>
+
+<div class="jd-foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 4px; font-size: 12px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.06em">
+<a href="Datapad.dc.html" style="color: #2F4A5E">HOLONEWS</a><a href="DatapadComport.dc.html" style="color: #2F4A5E">COMPORT</a><a href="Data.dc.html" style="color: #2F4A5E">DATA</a><a href="About.dc.html" onClick="{{footAbout}}" style="color: #2F4A5E">ABOUT JEDI</a><a href="ClassLedger.dc.html" style="color: #2F4A5E">EVENTS CALENDAR</a><a href="About.dc.html" onClick="{{footLegal}}" style="color: #2F4A5E">LEGAL &amp; PRIVACY</a>
+</nav>
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5CC8EE","options":["#5CC8EE","#7FE0B0","#F0C36A","#B9A6F2"],"section":"Theme"},"scanlines":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":2400}}'>
+const C = 'https://comport.jediholo.net/';
+const CATS = [['Apparel', 'var(--j-violet)'], ['Vehicles', 'var(--j-link)'], ['Droids', 'var(--j-info)'], ['Lightsabers', 'var(--j-ok)'], ['Music', 'var(--j-gold)'], ['Brand', 'var(--j-warn)']];
+const SEED = [
+  { id: 'r1', cat: 'Apparel', title: 'JEDI Robe Repository', tag: 'Skin repository', href: C + 'viewforum.php?f=113', desc: 'Distinguished apparel created from the Temple\'s culture and climate.' },
+  { id: 'r2', cat: 'Vehicles', title: 'JEDI Vehicle Database', tag: 'Vehicle pack', href: C + 'viewtopic.php?t=5163', desc: 'The ships and vehicles used by the Order and its allies.' },
+  { id: 'r3', cat: 'Droids', title: 'JEDI Droid Database', tag: 'NPC pack', href: C + 'viewtopic.php?t=6134', desc: 'Droids and NPCs that appear in the Temple and on missions.' },
+  { id: 'r4', cat: 'Lightsabers', title: 'Lightsaber Database', tag: 'Weapon pack', href: C + 'viewtopic.php?t=3659', desc: 'Saber designs of the Order. The designs are also kept in the Temple Archives.' },
+  { id: 'r5', cat: 'Music', title: 'Music Compilation', tag: 'Music pack', href: C + 'viewtopic.php?f=116&t=12890', desc: 'The soundtrack used across the servers and in missions.' },
+  { id: 'r6', cat: 'Brand', title: 'JEDI logo pack', tag: 'ZIP · AI, PSD, SVG, PNG', href: 'https://files.jediholo.net/resources/JEDI_Logo.zip', desc: 'The official logo for signatures and promotion. See Promoting JEDI for the licence.' }
+];
+const LANDING = [
+  { glyph: '◎', title: 'Landing coordinates for Duneeden', desc: 'Where and how to arrive at the Duneeden Temple.', where: 'Comport · Duneeden Temple', href: C + 'viewtopic.php?t=2467' },
+  { glyph: '⚑', title: 'Landing requirements for JEDI-administered areas', desc: 'What every visitor needs before landing in the Order\'s territory.', where: 'Comport · RPMod forum', href: C + 'viewforum.php?f=83' }
+];
+const SERVERS = [['JEDI Duneeden Temple', 'temple.jediholo.net:29070'], ['JEDI Temple Grounds', 'grounds.jediholo.net:29071'], ['JEDI Region', 'region.jediholo.net:29072'], ['JEDI Galaxy', 'galaxy.jediholo.net:29073']];
+const STEPS = [
+  { id: 'game', title: 'Get Jedi Academy', text: 'You need your own copy of Star Wars Jedi Knight: Jedi Academy for PC.' },
+  { id: 'rpmod', title: 'Install RPMod', text: 'Our role-play modification. Download it and follow the setup guide on the RPMod site.', link: 'RPMod site', href: 'https://rpmod.jediholo.net', ext: true },
+  { id: 'packs', title: 'Add the packs', text: 'Optional but recommended: robes, vehicles, droids, sabers and music from the library below.', link: 'Resource library', jump: 'data-library' },
+  { id: 'land', title: 'Read the landing rules', text: 'Check the Duneeden landing coordinates and the requirements for JEDI-administered areas.', link: 'Landing requirements', jump: 'data-landing' },
+  { id: 'connect', title: 'Connect', text: 'Open the in-game console and connect to the main Temple, then say hello in character.', code: '/connect temple.jediholo.net:29070' }
+];
+const JUMPS = [['Setup', 'data-setup'], ['Landing', 'data-landing'], ['Library', 'data-library'], ['Servers', 'data-servers']];
+const LIB_KEY = 'jedi.data.v1'; const STEP_KEY = 'jedi.data.steps';
+const readJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+const writeJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const SSO_KEY = 'jedi.sso.v1';
+const SSO_LEVEL = { admin: 5, council: 4, master: 3, knight: 2, padawan: 1, initiate: 1, hopeful: 0 };
+const ssoRead = () => { try { const s = JSON.parse(localStorage.getItem(SSO_KEY) || 'null'); return s && s.name ? s : null; } catch (e) { return null; } };
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const themeAccent = (a, t) => t === 'light' ? 'color-mix(in srgb, ' + a + ' 46%, #10181E)' : a;
+const handoff = (k, v) => () => { try { localStorage.setItem(k, v); } catch (e) {} };
+const colorOf = (c) => (CATS.find((x) => x[0] === c) || ['', 'var(--j-muted)'])[1];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const lib = readJ(LIB_KEY, null);
+    this.state = { theme: themeRead(), session: ssoRead(), loginOpen: false, lib: Array.isArray(lib) ? lib : SEED.map((r) => ({ ...r })), steps: readJ(STEP_KEY, {}), q: '', cat: 'All', ed: null, confirm: null, copied: null };
+  }
+  renderVals() {
+    const A = themeAccent(this.props.accent ?? '#5CC8EE', this.state.theme);
+    const scan = (this.props.scanlines ?? true) ? '0.028' : '0';
+    const S = this.state; const set = (o) => this.setState(o);
+    const council = ((S.session && SSO_LEVEL[S.session.role]) || 0) >= 4;
+    const jump = (id) => () => { try { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} };
+    const copy = (k, text) => () => { try { navigator.clipboard.writeText(text); } catch (e) {} set({ copied: k }); setTimeout(() => { if (this.state.copied === k) this.setState({ copied: null }); }, 1600); };
+    const saveLib = (lib) => { writeJ(LIB_KEY, lib); set({ lib }); };
+    const navItems = [['HoloNews', 'Datapad.dc.html'], ['Temple', 'Temple.dc.html'], ['Archives', 'Archives.dc.html'], ['Residents', 'Residents.dc.html'], ['Data', '#'], ['About', 'About.dc.html']];
+    const nav = navItems.map(([l, href]) => ({ label: l, href, current: l === 'Data' ? 'page' : 'false', bg: l === 'Data' ? A : 'linear-gradient(180deg, #E9ECF0, #B9C0C9)', fg: l === 'Data' ? 'var(--j-onacc)' : '#1D252D' }));
+
+    const nDone = STEPS.filter((s) => S.steps[s.id]).length;
+    const steps = STEPS.map((s, i) => { const done = !!S.steps[s.id];
+      return { title: s.title, text: s.text, done, mark: done ? '✓' : String(i + 1), aria: (done ? 'Mark not done: ' : 'Mark done: ') + s.title,
+        ring: done ? 'var(--j-ok)' : A, dot: done ? 'var(--j-ok)' : 'transparent', numFg: done ? 'var(--j-onacc)' : A, border: done ? 'var(--j-ok)' : 'var(--j-line)', bg: done ? 'rgba(127,224,176,0.06)' : 'var(--j-panel)',
+        toggle: () => { const st = { ...S.steps, [s.id]: !done }; writeJ(STEP_KEY, st); set({ steps: st }); },
+        hasCode: !!s.code, code: s.code || '', copy: copy('cmd', s.code || ''), copyLabel: S.copied === 'cmd' ? 'COPIED' : 'COPY', copyFg: S.copied === 'cmd' ? 'var(--j-ok)' : 'var(--j-text2)',
+        hasLink: !!s.link, link: s.link || '', href: s.href || '#' + (s.jump || ''), target: s.ext ? '_blank' : '_self', go: s.jump ? (e) => { try { e.preventDefault(); } catch (er) {} jump(s.jump)(); } : () => {} }; });
+
+    const ql = S.q.trim().toLowerCase();
+    const shown = S.lib.filter((r) => (S.cat === 'All' || r.cat === S.cat) && (!ql || [r.title, r.desc, r.tag, r.cat].join(' ').toLowerCase().indexOf(ql) >= 0));
+    const library = shown.map((r) => ({ ...r, color: colorOf(r.cat), catLabel: r.cat.toUpperCase(), cta: r.cat === 'Brand' ? 'Download' : 'Open on the Comport',
+      edit: () => set({ ed: { ...r } }), confirming: S.confirm === r.id, notConfirming: S.confirm !== r.id, askDel: () => set({ confirm: r.id }),
+      del: () => { saveLib(S.lib.filter((x) => x.id !== r.id)); set({ confirm: null }); } }));
+    const cats = ['All'].concat(CATS.map((c) => c[0])).map((c) => { const on = S.cat === c; const n = c === 'All' ? S.lib.length : S.lib.filter((r) => r.cat === c).length;
+      return { label: c + ' · ' + n, on, bg: on ? A : 'transparent', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', border: on ? A : 'var(--j-line2)', pick: () => set({ cat: c }) }; });
+    const E = S.ed; const upd = (k) => (e) => set({ ed: { ...this.state.ed, [k]: e.target.value } });
+    const ready = !!(E && E.title.trim() && /^https?:\/\//.test(E.href.trim()));
+    const ed = E ? { ...E, cats: CATS.map(([v]) => ({ v, sel: v === E.cat })), setTitle: upd('title'), setCat: upd('cat'), setTag: upd('tag'), setHref: upd('href'), setDesc: upd('desc'),
+      notReady: !ready, saveBg: ready ? 'var(--j-gold)' : 'var(--j-muted5)', saveLabel: E.id ? 'Save changes' : 'Add to library', cancel: () => set({ ed: null }),
+      save: () => { if (!ready) return; const r = { ...E, title: E.title.trim(), href: E.href.trim() };
+        saveLib(E.id ? S.lib.map((x) => x.id === E.id ? r : x) : S.lib.concat([{ ...r, id: 'r' + Date.now() }])); set({ ed: null }); } } : {};
+
+    return {
+      footLegal: handoff('jedi.about.tab', 'legal'), footAbout: handoff('jedi.about.tab', 'about'), footRules: handoff('jedi.temple.tab', 'rules'),
+      jtheme: S.theme, onTheme: (t) => { if (t !== this.state.theme) this.setState({ theme: t }); },
+      onSession: (s) => { if (JSON.stringify(s) !== JSON.stringify(this.state.session)) this.setState({ session: s }); },
+      forceLogin: !!S.loginOpen, loginMode: 'login', closeLogin: () => set({ loginOpen: false }),
+      accent: A, scan, nav, council,
+      jumps: JUMPS.map(([label, id]) => ({ label, go: jump(id) })),
+      steps, stepsDone: nDone + ' OF ' + STEPS.length + ' DONE',
+      landing: LANDING,
+      q: S.q, setQ: (e) => set({ q: e.target.value }), cats, library, noResults: shown.length === 0, libCount: S.lib.length + ' resources.',
+      editing: !!E, ed, newRes: () => set({ ed: { id: null, cat: 'Apparel', title: '', tag: '', href: '', desc: '' } }),
+      servers: SERVERS.map(([name, addr]) => ({ name, addr, label: S.copied === addr ? 'COPIED' : 'COPY', fg: S.copied === addr ? 'var(--j-ok)' : 'var(--j-text2)', aria: 'Copy ' + addr, copy: copy(addr, addr) })),
+      toServers: handoff('jedi.temple.tab', 'servers')
+    };
+  }
+}
+</script>
+</body>
+</html>

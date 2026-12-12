@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comport tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0}
+/*ct-mobile*/
+@media (max-width: 760px){
+.ct-nav{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px !important}
+.ct-nav button,.ct-nav a{min-height:38px !important;padding:6px 10px !important;font-size:12px !important;letter-spacing:.08em !important;justify-content:flex-start;text-align:left}
+}
+</style>
+</helmet>
+<nav class="ct-nav" aria-label="Comport sections" style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Chakra Petch', sans-serif">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
+<sc-if value="{{t.isBtn}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{t.pick}}" aria-current="{{t.current}}" style="padding: 10px 14px; min-height: 40px; border: 0; cursor: pointer; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: {{t.fg}}; background: {{t.bg}}; border-radius: 4px 10px 4px 4px">{{t.label}}</button></sc-if>
+<sc-if value="{{t.isLink}}" hint-placeholder-val="{{false}}"><a href="{{t.href}}" onClick="{{t.handoff}}" aria-current="{{t.current}}" style="display: inline-flex; align-items: center; padding: 10px 14px; min-height: 40px; box-sizing: border-box; text-decoration: none; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: {{t.fg}}; background: {{t.bg}}; border-radius: 4px 10px 4px 4px">{{t.label}}</a></sc-if>
+</sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["index","ledger","journals","applications","active","unanswered","members","faq"],"default":"index"},"accent":{"editor":null,"tsType":"string"},"onPick":{"editor":null,"tsType":"any"},"$preview":{"width":900,"height":60}}'>
+const TABS = [['index', 'Board index'], ['ledger', 'Classes & XP'], ['journals', 'Journals'], ['applications', 'Applications'], ['active', 'Active topics'], ['unanswered', 'Unanswered'], ['members', 'Members'], ['faq', 'FAQ']];
+const BOARD = ['index', 'active', 'unanswered', 'members', 'faq'];
+const PAGES = { ledger: 'ClassLedger.dc.html', journals: 'Journals.dc.html', applications: 'Applications.dc.html' };
+const pendingFor = () => { try { const s = JSON.parse(localStorage.getItem('jedi.sso.v1') || 'null'); const lv = { admin: 5, council: 4, master: 3, knight: 2 }[s && s.role] || 0; if (lv < 2) return 0; const apps = JSON.parse(localStorage.getItem('jedi.apps.v1') || '[]'); return apps.filter((a) => a.status === 'review' && !(a.votes || {})[s.name]).length; } catch (e) { return 0; } };
+class Component extends DCLogic {
+  renderVals() {
+    const A = this.props.accent || '#5CC8EE';
+    const cur = this.props.current || 'index';
+    const onPick = this.props.onPick;
+    const pend = pendingFor();
+    const tabs = TABS.map(([id, label0]) => { const label = id === 'applications' && pend ? label0 + ' (' + pend + ')' : label0;
+      const on = cur === id; const inBoard = BOARD.includes(id);
+      const local = inBoard && typeof onPick === 'function';
+      return { label, current: on ? 'page' : 'false', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', bg: on ? A : 'transparent',
+        isBtn: local, isLink: !local, href: inBoard ? 'DatapadComport.dc.html' : PAGES[id],
+        pick: () => { if (onPick) onPick(id); },
+        handoff: () => { if (inBoard) { try { localStorage.setItem('jedi.comport.view', id); } catch (e) {} } } };
+    });
+    return { tabs };
+  }
+}
+</script>
+</body>
+</html>

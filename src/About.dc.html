@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI HoloNet About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0;background:#2A2742}
+a{color:var(--j-link);text-decoration:none}a:hover{color:var(--j-linkhover)}
+input,textarea{color-scheme:dark}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+.jedi-root{background:linear-gradient(180deg,rgba(46,40,92,0.30) 0%,rgba(30,26,58,0.55) 55%,rgba(20,18,38,0.85) 100%),url(/_blob/373b8499e7473b429868e25ee68eafe0) center top/cover no-repeat fixed,#3A3760}.jh-hero{background:repeating-linear-gradient(0deg,rgba(6,12,18,0.16) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(12,23,32,0.10) 0%,rgba(12,23,32,0) 38%,var(--j-screen) 100%),url(/_blob/c5ff1fc96dc12848c6261247b0789d54) center 42%/cover no-repeat,#4B4A7E}
+/*jd-mobile*/
+@media (max-width: 760px){
+.jedi-root{padding:0 0 20px !important}
+.jd-wrap{flex-direction:column !important;align-items:stretch !important}
+.jd-rail{flex-direction:row !important;justify-content:center;flex-wrap:wrap;gap:6px !important;padding:8px 10px !important;margin:0 !important;background:linear-gradient(180deg,#E9ECF0,#BCC3CC);border-bottom:1px solid #7F8892}
+.jd-rail>a,.jd-rail>button{width:auto !important;height:40px !important;padding:0 12px 0 5px;gap:8px;border-radius:10px !important;border-right:1px solid #8C949E !important;box-shadow:none !important;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#1D252D !important;text-transform:uppercase}
+.jd-rail>a>span,.jd-rail>button>span{width:30px !important;height:30px !important}
+.jd-rail>a::after,.jd-rail>button::after{content:attr(data-label)}
+.jd-bezel{border-radius:0 !important;padding:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-bezel-top{display:none !important}
+.jd-screen{border-radius:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-mainnav{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;padding:10px 12px !important}
+.jd-mainnav a{padding:8px 4px !important;min-height:40px !important;justify-content:center;font-size:12px !important;letter-spacing:.08em !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%) !important}
+.jd-foot{padding:10px 12px 12px !important}
+.jd-foot nav{gap:2px 4px !important}
+.jd-foot nav a,.jd-foot nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 8px !important}
+.jd-pad{padding-left:14px !important;padding-right:14px !important}
+.jd-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jd-tabs button,.jd-tabs a{flex:none}
+}
+</style>
+</helmet>
+<div data-jtheme="{{jtheme}}" class="jedi-root" style="min-height: 100vh; padding: 40px 16px 56px; box-sizing: border-box; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.6">
+
+<div class="jd-wrap" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-start">
+
+<nav aria-label="Network" class="jd-rail" style="flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 72px; margin-right: -6px; position: relative; z-index: 1">
+<a href="Datapad.dc.html" aria-label="HoloNet" data-label="HoloNet" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-onacc)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg>
+</span>
+</a>
+<a href="DatapadComport.dc.html" aria-label="Comport" data-label="Comport" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9D3DC" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+</span>
+</a>
+<a href="https://rpmod.jediholo.net" target="_blank" rel="noopener" aria-label="RPMod" data-label="RPMod" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #C9D3DC">RP</span>
+</a>
+</nav>
+
+<div class="jd-bezel" style="flex: 1 1 auto; min-width: 0; border-radius: 44px; padding: 14px; background: linear-gradient(180deg, #F2F4F7 0%, #D3D8DE 40%, #B6BDC6 100%); border: 1px solid #7F8892; box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #9AA2AC, 0 30px 60px rgba(10,8,30,0.55)">
+
+<div class="jd-bezel-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 22px 12px">
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #4A525C">JEDI ORDER · HOLONET TERMINAL</span>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #7A838D"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #F7F8FA, #8C949E); border: 1px solid #6E7781"></span>
+</div>
+</div>
+
+<div class="jd-screen" style="border-radius: 32px; overflow: hidden; border: 3px solid #737C87; box-shadow: inset 0 0 0 1px #0A1118; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0px, rgba(255,255,255,{{scan}}) 1px, transparent 1px, transparent 3px), var(--j-screen)">
+
+<div class="jh-hero" style="position: relative; min-height: 220px; border-bottom: 1px solid var(--j-line4); display: flex; flex-direction: column; box-sizing: border-box">
+<div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 18px 0">
+<span aria-hidden="true"></span>
+<div style="margin-left: auto; max-width: 100%"><dc-import name="AccountBar" accent="{{accent}}" theme="{{jtheme}}" on-theme="{{onTheme}}" on-session="{{onSession}}" force-open="{{forceLogin}}" force-mode="{{loginMode}}" on-close="{{closeLogin}}" hint-size="240px,44px"></dc-import></div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 32px; box-sizing: border-box">
+<a href="Datapad.dc.html" style="display: block; width: 100%; max-width: 520px">
+<img src="/_blob/5e9c48817c3c7f2d7fabf3f9e0e6ec2a" alt="JEDI HoloNet: The JEDI Holonet" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 0 14px rgba(127,211,242,0.45))">
+</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 18px 16px">
+<div style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14)">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">HOLONET // SECTION</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #7FE0B0; box-shadow: 0 0 6px #7FE0B0"></span>About JEDI</div>
+</div>
+<div role="status" style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14); text-align: right; margin-left: auto">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">GALACTIC STANDARD</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">473.21 ABY · 1442/33 GST</div>
+</div>
+</div>
+</div>
+
+<nav aria-label="Main" class="jd-mainnav" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--j-bar); border-bottom: 1px solid var(--j-line4)">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" aria-current="{{n.current}}" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding: 10px 26px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+
+<div class="jd-pad" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 1px solid var(--j-line5)">
+<span style="padding: 12px 0; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-muted)"><a href="Datapad.dc.html">HoloNet</a> › <button type="button" onClick="{{goAbout}}" style="padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-link); font: inherit">About JEDI</button> › <span style="color: var(--j-text)">{{tabLabel}}</span></span>
+<div role="tablist" aria-label="About sections" class="jd-tabs" style="display: flex; flex-wrap: wrap; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 46px; padding: 0 16px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; white-space: nowrap">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div class="jd-pad" style="padding: 28px 28px 32px">
+
+<sc-if value="{{tAbout}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<section style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 999 1 460px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">ABOUT JEDI · ::JEDI:: SINCE 2003</p>
+<h1 style="margin: 0 0 12px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; color: var(--j-hi)">What does JEDI offer you?</h1>
+<p style="margin: 0 0 12px; font-size: 17px; color: var(--j-text2)">JEDI is a non-profit online community: an immersive, strictly role-played Jedi Temple set in the Star Wars universe, played in Jedi Knight: Jedi Academy with our own modification, RPMod.</p>
+<p style="margin: 0; color: var(--j-muted)">It is free to play and run by volunteers. The JEDI Council looks after the community, the story and the servers.</p>
+</div>
+<aside aria-label="Quick facts" style="flex: 1 1 260px; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+<div style="padding: 12px 14px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--j-muted)">{{f.k}}</div>
+<div style="font: 700 16px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{f.v}}</div>
+</div>
+</sc-for>
+</aside>
+</section>
+
+<section aria-label="What JEDI offers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="3">
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 4px 18px 4px 4px; border: 1px solid var(--j-line); border-top: 3px solid {{p.color}}; background: var(--j-panel)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: {{p.color}}">{{p.n}}</div>
+<h2 style="margin: 0; font: 700 21px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{p.title}}</h2>
+<sc-for list="{{p.points}}" as="x" hint-placeholder-count="2">
+<div><div style="font-weight: 700; color: var(--j-text)">{{x.h}}</div><div style="font-size: 14px; color: var(--j-text3)">{{x.t}}</div></div>
+</sc-for>
+<a href="{{p.href}}" onClick="{{p.go}}" target="{{p.target}}" style="margin-top: auto; font-family: 'Share Tech Mono', monospace; font-size: 13px">{{p.link}} »</a>
+</article>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 18px 20px; border-radius: 4px 18px 4px 18px; border: 1px solid {{accent}}; background: repeating-linear-gradient(0deg, rgba(127,211,242,0.05) 0 1px, transparent 1px 3px), var(--j-holobg)">
+<div style="min-width: 0; flex: 1 1 280px">
+<div style="font: 700 20px 'Chakra Petch', sans-serif; color: var(--j-hi)">Ready to begin?</div>
+<div style="color: var(--j-text2)">Read the rules, set up the game from the Data page, then apply to the Temple. The Council reviews every application.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Data.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--j-line2); color: var(--j-text); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Get set up</a>
+<a href="Temple.dc.html" onClick="{{toJoin}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px 12px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Apply to join</a>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 280px; min-width: 0; padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--j-gold)">CONTACT THE COUNCIL</div>
+<p style="margin: 6px 0 8px; color: var(--j-text2)">Questions about joining, partnerships with other clans, the logo or this site go to the JEDI Council.</p>
+<a href="mailto:council@jediholo.net" style="font-family: 'Share Tech Mono', monospace">council@jediholo.net</a>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--j-link)">MORE ABOUT JEDI</div>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 6px">
+<button type="button" onClick="{{goHistory}}" style="min-height: 34px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-link); font: 400 14px Verdana, Geneva, sans-serif">Clan history: from 2002 to today »</button>
+<button type="button" onClick="{{goPromo}}" style="min-height: 34px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-link); font: 400 14px Verdana, Geneva, sans-serif">Promoting JEDI and the logo pack »</button>
+<button type="button" onClick="{{goLegal}}" style="min-height: 34px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-link); font: 400 14px Verdana, Geneva, sans-serif">Legal notice, terms and privacy »</button>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tHistory}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px; max-width: 860px">
+<div>
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">OUT OF CHARACTER · THE STORY BEHIND THE STORY</p>
+<h1 style="margin: 0 0 10px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; color: var(--j-hi)">Clan history</h1>
+<p style="margin: 0; font-size: 16px; color: var(--j-text2)">How a Jedi Outcast clan became a role-play community with its own mod, founded by Axem Keigoku, Erue and Vos Desu.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; position: relative">
+<sc-for list="{{history}}" as="h" hint-placeholder-count="6">
+<li style="display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding-bottom: 18px">
+<div style="text-align: right; padding-top: 2px; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{h.color}}">{{h.when}}</div>
+<div style="position: relative; padding: 0 0 0 18px; border-left: 2px solid var(--j-line2)">
+<span aria-hidden="true" style="position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: {{h.color}}; box-shadow: 0 0 8px {{h.color}}"></span>
+<div style="font: 700 17px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{h.title}}</div>
+<div style="font-size: 14px; color: var(--j-text3)">{{h.text}}</div>
+</div>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-size: 13px; color: var(--j-muted)">Adapted from the original Clan History page. Names are the members' in-game names.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{tPromo}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="max-width: 760px">
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">SPREAD THE WORD</p>
+<h1 style="margin: 0 0 10px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; color: var(--j-hi)">Promoting JEDI</h1>
+<p style="margin: 0; font-size: 16px; color: var(--j-text2)">Members and friends are welcome to invite others. Always link to the HoloNet, and make sure newcomers know what JEDI is and what the rules are so they can step straight into role-play.</p>
+</div>
+<section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 22px; border-radius: 4px 18px 4px 4px; border: 1px solid var(--j-line); background: radial-gradient(circle at 50% 40%, rgba(127,211,242,0.18), transparent 65%), var(--j-deep)">
+<img src="/_blob/5e9c48817c3c7f2d7fabf3f9e0e6ec2a" alt="The JEDI HoloNet logo" style="width: 100%; max-width: 360px; height: auto; filter: drop-shadow(0 0 14px rgba(127,211,242,0.45))">
+<a href="https://files.jediholo.net/resources/JEDI_Logo.zip" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px 12px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Download the logo pack</a>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted); text-align: center">ZIP · AI, PSD, SVG and transparent PNG</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--j-ok)">COPY A LINK</div>
+<p style="margin: 6px 0 10px; font-size: 14px; color: var(--j-text3)">Ready-made links for forums, signatures and chats.</p>
+<sc-for list="{{snippets}}" as="c" hint-placeholder-count="2">
+<div style="display: flex; gap: 6px; margin-bottom: 6px">
+<code style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 9px 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-holotext); font: 400 12px 'Share Tech Mono', monospace">{{c.text}}</code>
+<button type="button" onClick="{{c.copy}}" aria-label="{{c.aria}}" style="flex: none; min-width: 72px; min-height: 38px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: {{c.fg}}; font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">{{c.label}}</button>
+</div>
+</sc-for>
+</div>
+<div style="padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--j-gold)">GOOD TO KNOW</div>
+<ul style="margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--j-text2)">
+<sc-for list="{{promoRules}}" as="r" hint-placeholder-count="4"><li style="margin-bottom: 4px">{{r}}</li></sc-for>
+</ul>
+</div>
+</div>
+</section>
+<section style="padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px dashed var(--j-line2); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--j-muted)">LOGO LICENCE</div>
+<p style="margin: 6px 0 0; font-size: 14px; color: var(--j-text3)">The JEDI logo is licensed under Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported. Credit "JEDI" with a link to www.jediholo.net. Members may make derivative work inside the clan, such as signatures or game assets, while they are members. Derivative work outside the clan is not allowed. Ask the Council if you are unsure.</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tLegal}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 900px">
+<div>
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">LEGAL NOTICE · TERMS · PRIVACY</p>
+<h1 style="margin: 0 0 10px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; color: var(--j-hi)">Legal &amp; privacy</h1>
+<p style="margin: 0; font-size: 15px; color: var(--j-text2)">The plain-language version. Using JEDI's website and servers means you agree to these terms. Privacy policy last modified 2011-07-19.</p>
+</div>
+<div role="group" aria-label="Jump to" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{legal}}" as="l" hint-placeholder-count="4"><button type="button" onClick="{{l.toggle}}" aria-expanded="{{l.open}}" style="min-height: 36px; padding: 0 12px; border-radius: 4px 10px 4px 4px; border: 1px solid {{l.border}}; background: {{l.chipBg}}; color: {{l.chipFg}}; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; cursor: pointer">{{l.title}}</button></sc-for>
+</div>
+<sc-for list="{{legal}}" as="l" hint-placeholder-count="4">
+<section style="border-radius: 4px 16px 4px 4px; border: 1px solid {{l.border}}; background: var(--j-panel); overflow: hidden">
+<button type="button" onClick="{{l.toggle}}" aria-expanded="{{l.open}}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border: 0; background: transparent; cursor: pointer; text-align: left; color: var(--j-hi); font: 700 17px 'Chakra Petch', sans-serif"><span>{{l.title}}</span><span aria-hidden="true" style="font-family: 'Share Tech Mono', monospace; color: var(--j-muted)">{{l.sign}}</span></button>
+<sc-if value="{{l.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{l.items}}" as="i" hint-placeholder-count="3"><div><div style="font-weight: 700; color: var(--j-text)">{{i.h}}</div><div style="font-size: 14px; color: var(--j-text3)">{{i.t}}</div></div></sc-for>
+</div>
+</sc-if>
+</section>
+</sc-for>
+<p style="margin: 0; font-size: 13px; color: var(--j-muted)">This summary is for reading convenience. Questions go to <a href="mailto:council@jediholo.net">council@jediholo.net</a>.</p>
+</div>
+</sc-if>
+
+</div>
+
+</div>
+
+<div class="jd-foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 4px; font-size: 12px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.06em">
+<a href="Datapad.dc.html" style="color: #2F4A5E">HOLONEWS</a><a href="DatapadComport.dc.html" style="color: #2F4A5E">COMPORT</a><a href="Data.dc.html" style="color: #2F4A5E">DATA</a><a href="About.dc.html" onClick="{{footAbout}}" style="color: #2F4A5E">ABOUT JEDI</a><a href="ClassLedger.dc.html" style="color: #2F4A5E">EVENTS CALENDAR</a><a href="About.dc.html" onClick="{{footLegal}}" style="color: #2F4A5E">LEGAL &amp; PRIVACY</a>
+</nav>
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5CC8EE","options":["#5CC8EE","#7FE0B0","#F0C36A","#B9A6F2"],"section":"Theme"},"scanlines":{"editor":"boolean","default":true,"section":"Theme"},"startTab":{"editor":"enum","options":["about","history","promo","legal"],"default":"about","section":"Prototype"},"$preview":{"width":1440,"height":2000}}'>
+const TABS = [['about', 'About JEDI'], ['history', 'Clan history'], ['promo', 'Promoting JEDI'], ['legal', 'Legal & privacy']];
+const FACTS = [['FOUNDED', 'December 2003'], ['PLAYED IN', 'Jedi Academy'], ['MOD', 'RPMod'], ['COST', 'Free to play']];
+const PILLARS = [
+  { n: 'I · ROLE-PLAY', color: 'var(--j-link)', title: 'A Star Wars role-play experience',
+    points: [['Play as your own Jedi', 'Create a character and work toward Jedi Master. The Council sometimes makes exceptions for passionate players of teenage characters.'],
+      ['A strict role-play environment', 'The servers are for role-play, and disruptive behaviour is discouraged. It is still meant to be fun.']],
+    link: 'Read the rules', href: 'Temple.dc.html', handoff: ['jedi.temple.tab', 'rules'] },
+  { n: 'II · WRITING', color: 'var(--j-violet)', title: 'Creative writing',
+    points: [['Journals', 'Every Jedi receives a journal on joining the Order: for logging events, character thoughts or stories.'],
+      ['Storylines and missions', 'Members write and run their own storylines and missions, led by the Era Coordinator.']],
+    link: 'Open the journals', href: 'Journals.dc.html' },
+  { n: 'III · TECHNOLOGY', color: 'var(--j-gold)', title: 'The most detailed role-play mod',
+    points: [['RPMod', 'Our modification for Jedi Academy adds NPC dialogue, conditional events, music, effects and free-form role-play tools to missions.'],
+      ['Your account', 'Accepted members get an RPMod account linked to their site account.']],
+    link: 'Visit the RPMod site', href: 'https://rpmod.jediholo.net', external: true }
+];
+const HISTORY = [
+  ['2002', 'The beginning', 'Keigoku (later Axem Keigoku) joins the AP server weeks after Jedi Knight II: Jedi Outcast is released, and with his friend Kamisama Hi starts a clan called JO, the Jedi Order.', 'var(--j-muted)'],
+  ['2002', 'EKJO', 'Recruiting proves hard, so JO merges with EDK (Elite Dark Knights), led by Saibot and Dethinc, to form EKJO. Dethinc later changes its structure without consulting the other Councilors and expels Kamisama and Keigoku.', 'var(--j-muted)'],
+  ['Early 2003', '<JO> rebuilt', 'Axem rebuilds the clan as <JO> with Humungus Zle and Kinem Zrael in the leadership, but leaves later that year after internal conflict.', 'var(--j-muted)'],
+  ['Dec 2003', '::JEDI:: is founded', 'Axem Keigoku, Erue and Vos Desu start -JO-, the Jedi Order, soon renamed ::JEDI::: a loosely role-play-based clan known for dueling.', 'var(--j-gold)'],
+  ['Feb 2005', 'A pause', 'After a decline in activity the server has become a common free-for-all. The High Council, Axem Keigoku and Dixo Xan, shuts the clan down.', 'var(--j-warn)'],
+  ['Jul 2005', 'Reopened', 'Axem reopens ::JEDI:: with Master Shimi Zaki. New members include Alkaiser Aruladan, Phoe Nhix, Corinth Alkorda, Gabe Alkorda, Soh Raun and Ctathos Ederoi.', 'var(--j-ok)'],
+  ['2005 on', 'Reinvention', 'The High Council (Axem Keigoku, Shimi Zaki, Alkaiser Aruladan) puts role-play at the centre: a move to Jedi Knight: Jedi Academy, no cross-server chat, a core set of classes, the Voice Council, training sabers and the first missions.', 'var(--j-link)'],
+  ['Today', 'The modern Temple', 'A full website and forums, dedicated servers and RPMod, created by Soh Raun, with the community still growing.', 'var(--j-link)']
+];
+const PROMO = ['Always include a link to www.jediholo.net.', 'Make JEDI\'s purpose and rules clear so newcomers can role-play smoothly.', 'Members of friendly clans may visit, but must fit within JEDI\'s Era and rules.',
+  'Ranks from other clans are not recognised in JEDI.', 'Shared story arcs with other clans are not currently under consideration.', 'Clans wanting a relationship with JEDI should contact the Council.'];
+const SNIPPETS = [['BB code', '[url=https://www.jediholo.net]JEDI · A Star Wars Jedi role-play community[/url]'], ['Plain link', 'https://www.jediholo.net']];
+const LEGAL = [
+  ['foreword', 'Who we are', [['The JEDI Clan', 'JEDI, ::JEDI:: and the JEDI Clan refer to a non-profit online community at www.jediholo.net, run by the JEDI Council, offering immersive role-play in the Star Wars universe, mainly through online multiplayer games.'],
+    ['Contact', 'Questions go to council@jediholo.net.']]],
+  ['copyright', 'Copyright', [['JEDI material', 'Names, artwork, stories, the website and other assets made for JEDI belong to the Clan. They may be used worldwide, non-commercially and with attribution, but not redistributed or modified without permission.'],
+    ['The JEDI logo', 'Licensed separately under Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported.'],
+    ['Your contributions', 'By contributing stories, art or game assets, you give JEDI Services a worldwide, royalty-free, non-exclusive, non-commercial licence to copy and redistribute them. Changes need your permission, except for technical compatibility.'],
+    ['RPMod', 'RPMod is a Jedi Knight: Jedi Academy modification under the JKA Game Source License. Its creator, Fabien Crespel, keeps the rights to the RPMod-specific parts; JEDI has an exclusive, limited licence to use it on its servers.'],
+    ['Star Wars', 'Star Wars and other third-party marks belong to their respective owners. All characters portrayed on JEDI are fictitious. Report copyright problems to the Council.']]],
+  ['terms', 'Terms of service', [['Free to play', 'JEDI Services (the website and game servers) are free. Donations are optional, are never refunded and give no extra authority.'],
+    ['As is', 'Services are provided as is. The Administration is not liable for lost information, interruptions, or effects on your connection, hardware or software.'],
+    ['Not allowed', 'Illegal use; impersonating administrators; unrelated commercial offers; interfering with security; sharing server access information without consent; anything else the Administration bans.'],
+    ['Enforcement', 'The Administration may restrict or close access, temporarily or permanently and with or without warning, including by IP. You may appeal, but appeal requests can be revoked.']]],
+  ['privacy', 'Privacy policy', [['What we collect', 'A valid email address when you register (not needed to browse), your IP address, and anonymous browser details for statistics. Forum and game-server messages are logged and should not be considered secure.'],
+    ['How it is used', 'To personalise your experience, improve the services, keep them secure, prevent abuse and resolve disputes between members.'],
+    ['Sharing', 'JEDI does not sell, trade or transfer personal information. It may be released to comply with the law or to enforce our policies and rights.'],
+    ['Protection and your rights', 'Only specially authorised people, including the Council, can access it, and they must keep it confidential. You can access, review and change your information in your control panels or by contacting the Council.'],
+    ['Cookies', 'Used for traffic statistics and navigation analysis, which you can opt out of, plus an optional "Remember me" sign-in cookie.']]]
+];
+const SSO_KEY = 'jedi.sso.v1';
+const ssoRead = () => { try { const s = JSON.parse(localStorage.getItem(SSO_KEY) || 'null'); return s && s.name ? s : null; } catch (e) { return null; } };
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const themeAccent = (a, t) => t === 'light' ? 'color-mix(in srgb, ' + a + ' 46%, #10181E)' : a;
+const tabHandoff = () => { try { const v = localStorage.getItem('jedi.about.tab'); if (v) localStorage.removeItem('jedi.about.tab'); return TABS.some((t) => t[0] === v) ? v : null; } catch (e) { return null; } };
+const handoff = (k, v) => () => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: themeRead(), session: ssoRead(), loginOpen: false, tab: tabHandoff() || props.startTab || 'about', open: { foreword: true }, copied: null };
+  }
+  renderVals() {
+    const A = themeAccent(this.props.accent ?? '#5CC8EE', this.state.theme);
+    const scan = (this.props.scanlines ?? true) ? '0.028' : '0';
+    const S = this.state; const set = (o) => this.setState(o);
+    const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
+    const goTab = (t) => () => { set({ tab: t }); top(); };
+    const navItems = [['HoloNews', 'Datapad.dc.html'], ['Temple', 'Temple.dc.html'], ['Archives', 'Archives.dc.html'], ['Residents', 'Residents.dc.html'], ['Data', 'Data.dc.html'], ['About', '#']];
+    const nav = navItems.map(([l, href]) => ({ label: l, href, current: l === 'About' ? 'page' : 'false', bg: l === 'About' ? A : 'linear-gradient(180deg, #E9ECF0, #B9C0C9)', fg: l === 'About' ? 'var(--j-onacc)' : '#1D252D' }));
+    const tabs = TABS.map(([id, label]) => ({ label, on: S.tab === id, fg: S.tab === id ? 'var(--j-hi)' : 'var(--j-muted)', line: S.tab === id ? A : 'transparent', pick: goTab(id) }));
+    const copy = (k, text) => () => { try { navigator.clipboard.writeText(text); } catch (e) {} set({ copied: k }); setTimeout(() => { if (this.state.copied === k) this.setState({ copied: null }); }, 1600); };
+    return {
+      footLegal: () => { set({ tab: 'legal' }); top(); }, footAbout: () => { set({ tab: 'about' }); top(); }, footRules: handoff('jedi.temple.tab', 'rules'),
+      jtheme: S.theme, onTheme: (t) => { if (t !== this.state.theme) this.setState({ theme: t }); },
+      onSession: (s) => { if (JSON.stringify(s) !== JSON.stringify(this.state.session)) this.setState({ session: s }); },
+      forceLogin: !!S.loginOpen, loginMode: 'login', closeLogin: () => set({ loginOpen: false }),
+      accent: A, scan, nav, tabs, tabLabel: TABS.find((t) => t[0] === S.tab)[1],
+      tAbout: S.tab === 'about', tHistory: S.tab === 'history', tPromo: S.tab === 'promo', tLegal: S.tab === 'legal',
+      goAbout: goTab('about'), goHistory: goTab('history'), goPromo: goTab('promo'), goLegal: goTab('legal'),
+      toJoin: handoff('jedi.temple.tab', 'joining'),
+      facts: FACTS.map(([k, v]) => ({ k, v })),
+      pillars: PILLARS.map((p) => ({ ...p, points: p.points.map(([h, t]) => ({ h, t })), target: p.external ? '_blank' : '_self', go: p.handoff ? handoff(p.handoff[0], p.handoff[1]) : () => {} })),
+      history: HISTORY.map(([when, title, text, color]) => ({ when, title, text, color })),
+      promoRules: PROMO,
+      snippets: SNIPPETS.map(([k, text]) => ({ text, label: S.copied === k ? 'COPIED' : 'COPY', fg: S.copied === k ? 'var(--j-ok)' : 'var(--j-text2)', aria: 'Copy ' + k, copy: copy(k, text) })),
+      legal: LEGAL.map(([id, title, items]) => { const open = !!S.open[id];
+        return { title, open, sign: open ? '−' : '+', border: open ? A : 'var(--j-line)', chipBg: open ? A : 'transparent', chipFg: open ? 'var(--j-onacc)' : 'var(--j-text2)',
+          items: items.map(([h, t]) => ({ h, t })), toggle: () => set({ open: { ...S.open, [id]: !open } }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

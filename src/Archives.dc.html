@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI HoloNet Archives</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0;background:#2A2742}
+a{color:var(--j-link);text-decoration:none}a:hover{color:var(--j-linkhover)}
+input,textarea{color-scheme:dark}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+.jedi-root{background:linear-gradient(180deg,rgba(46,40,92,0.30) 0%,rgba(30,26,58,0.55) 55%,rgba(20,18,38,0.85) 100%),url(/_blob/373b8499e7473b429868e25ee68eafe0) center top/cover no-repeat fixed,#3A3760}.jh-hero{background:repeating-linear-gradient(0deg,rgba(6,12,18,0.16) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(12,23,32,0.10) 0%,rgba(12,23,32,0) 38%,var(--j-screen) 100%),url(/_blob/c5ff1fc96dc12848c6261247b0789d54) center 42%/cover no-repeat,#4B4A7E}
+/*jd-mobile*/
+@media (max-width: 760px){
+.jedi-root{padding:0 0 20px !important}
+.jd-wrap{flex-direction:column !important;align-items:stretch !important}
+.jd-rail{flex-direction:row !important;justify-content:center;flex-wrap:wrap;gap:6px !important;padding:8px 10px !important;margin:0 !important;background:linear-gradient(180deg,#E9ECF0,#BCC3CC);border-bottom:1px solid #7F8892}
+.jd-rail>a,.jd-rail>button{width:auto !important;height:40px !important;padding:0 12px 0 5px;gap:8px;border-radius:10px !important;border-right:1px solid #8C949E !important;box-shadow:none !important;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#1D252D !important;text-transform:uppercase}
+.jd-rail>a>span,.jd-rail>button>span{width:30px !important;height:30px !important}
+.jd-rail>a::after,.jd-rail>button::after{content:attr(data-label)}
+.jd-bezel{border-radius:0 !important;padding:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-bezel-top{display:none !important}
+.jd-screen{border-radius:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-mainnav{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;padding:10px 12px !important}
+.jd-mainnav a{padding:8px 4px !important;min-height:40px !important;justify-content:center;font-size:12px !important;letter-spacing:.08em !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%) !important}
+.jd-foot{padding:10px 12px 12px !important}
+.jd-foot nav{gap:2px 4px !important}
+.jd-foot nav a,.jd-foot nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 8px !important}
+.jd-pad{padding-left:14px !important;padding-right:14px !important}
+.jd-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jd-tabs button,.jd-tabs a{flex:none}
+}
+</style>
+</helmet>
+<div data-jtheme="{{jtheme}}" class="jedi-root" style="min-height: 100vh; padding: 40px 16px 56px; box-sizing: border-box; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.6">
+
+<div class="jd-wrap" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-start">
+
+<nav aria-label="Network" class="jd-rail" style="flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 72px; margin-right: -6px; position: relative; z-index: 1">
+<a href="Datapad.dc.html" aria-label="HoloNet" data-label="HoloNet" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-onacc)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg>
+</span>
+</a>
+<a href="DatapadComport.dc.html" aria-label="Comport" data-label="Comport" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9D3DC" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+</span>
+</a>
+<a href="https://rpmod.jediholo.net" target="_blank" rel="noopener" aria-label="RPMod" data-label="RPMod" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #C9D3DC">RP</span>
+</a>
+</nav>
+
+<div class="jd-bezel" style="flex: 1 1 auto; min-width: 0; border-radius: 44px; padding: 14px; background: linear-gradient(180deg, #F2F4F7 0%, #D3D8DE 40%, #B6BDC6 100%); border: 1px solid #7F8892; box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #9AA2AC, 0 30px 60px rgba(10,8,30,0.55)">
+
+<div class="jd-bezel-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 22px 12px">
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #4A525C">JEDI ORDER · HOLONET TERMINAL</span>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #7A838D"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #F7F8FA, #8C949E); border: 1px solid #6E7781"></span>
+</div>
+</div>
+
+<div class="jd-screen" style="border-radius: 32px; overflow: hidden; border: 3px solid #737C87; box-shadow: inset 0 0 0 1px #0A1118; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0px, rgba(255,255,255,{{scan}}) 1px, transparent 1px, transparent 3px), var(--j-screen)">
+
+<div class="jh-hero" style="position: relative; min-height: 220px; border-bottom: 1px solid var(--j-line4); display: flex; flex-direction: column; box-sizing: border-box">
+<div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 18px 0">
+<span aria-hidden="true"></span>
+<div style="margin-left: auto; max-width: 100%"><dc-import name="AccountBar" accent="{{accent}}" theme="{{jtheme}}" on-theme="{{onTheme}}" on-session="{{onSession}}" force-open="{{forceLogin}}" on-close="{{closeLogin}}" hint-size="240px,44px"></dc-import></div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 32px; box-sizing: border-box">
+<a href="Datapad.dc.html" style="display: block; width: 100%; max-width: 520px">
+<img src="/_blob/5e9c48817c3c7f2d7fabf3f9e0e6ec2a" alt="JEDI HoloNet: The JEDI Holonet" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 0 14px rgba(127,211,242,0.45))">
+</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 18px 16px">
+<div style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14)">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">HOLONET // SECTION</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #7FE0B0; box-shadow: 0 0 6px #7FE0B0"></span>Archives</div>
+</div>
+<div role="status" style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14); text-align: right; margin-left: auto">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">GALACTIC STANDARD</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">473.21 ABY · 1442/33 GST</div>
+</div>
+</div>
+</div>
+
+<nav aria-label="Main" class="jd-mainnav" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--j-bar); border-bottom: 1px solid var(--j-line4)">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" aria-current="{{n.current}}" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding: 10px 26px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+
+<div class="jd-pad" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 1px solid var(--j-line5)">
+<span style="padding: 12px 0; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-muted)"><a href="Datapad.dc.html">HoloNet</a> › <button type="button" onClick="{{goIndex}}" style="padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-link); font: inherit">Archives</button> › <span style="color: var(--j-text)">{{tabLabel}}</span></span>
+<div role="tablist" aria-label="Archive sections" class="jd-tabs" style="display: flex; flex-wrap: wrap; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 46px; padding: 0 14px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div class="jd-pad" style="padding: 28px 28px 32px">
+
+<sc-if value="{{tIndex}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end">
+<div style="flex: 999 1 420px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: {{accent}}">TEMPLE ARCHIVES · {{totalCount}} RECORDS</p>
+<h1 style="margin: 0 0 10px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: 0.04em; color: var(--j-hi)">The memory of the Order.</h1>
+<p style="margin: 0; font-size: 17px; color: var(--j-text2)">Three and a half centuries of Temple history, teachings, people and places. Every record links to the ones around it, so you can follow a planet to its temple, and a temple to its era.</p>
+</div>
+<label style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted)">SEARCH ALL RECORDS
+<input type="search" value="{{q}}" onInput="{{setQ}}" placeholder="Try Ossus, Soresu, Mandalore…" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 4px 14px 4px 4px; border: 1px solid {{accent}}; background: var(--j-inset); color: var(--j-hi); font: 400 16px Verdana, Geneva, 'DejaVu Sans', sans-serif; box-shadow: 0 0 16px rgba(92,200,238,0.12)"></label>
+</section>
+
+<sc-if value="{{hasQ}}" hint-placeholder-val="{{false}}">
+<section aria-live="polite" style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 10px 18px; border-bottom: 1px solid var(--j-line); font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--j-muted)">{{qCount}} MATCHES FOR “{{q}}”</div>
+<sc-for list="{{qResults}}" as="r" hint-placeholder-count="4">
+<button type="button" onClick="{{r.open}}" style="display: flex; width: 100%; gap: 14px; align-items: baseline; padding: 10px 18px; border: 0; border-bottom: 1px solid var(--j-line3); background: transparent; cursor: pointer; text-align: left; color: var(--j-text)">
+<span style="flex: 0 0 110px; font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: {{accent}}">{{r.secLabel}}</span>
+<span style="flex: 1; min-width: 0"><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 16px; color: var(--j-hi)">{{r.title}}</span> <span style="font-size: 13px; color: var(--j-muted)">{{r.meta}}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{qNone}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 16px 18px; color: var(--j-muted)">Nothing in the archive matches that yet.</p></sc-if>
+</section>
+</sc-if>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{t.pick}}" style="position: relative; min-height: 210px; padding: 0; border-radius: 4px 22px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-panel); cursor: pointer; text-align: left; color: var(--j-text); overflow: hidden; display: flex; flex-direction: column">
+<span aria-hidden="true" style="height: 92px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(0deg, rgba(127,211,242,0.06) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 120%, {{t.glow}}, transparent 70%), var(--j-holobg); border-bottom: 1px solid var(--j-line)"><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 44px; color: {{accent}}; text-shadow: 0 0 18px {{accent}}">{{t.glyph}}</span></span>
+<span style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted)">{{t.count}}</span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.04em; color: var(--j-hi)">{{t.name}}</span>
+<span style="font-size: 13px; color: var(--j-text3)">{{t.blurb}}</span>
+</span>
+</button>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 340px; min-width: 0; padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{accent}}; margin-bottom: 6px">THE CURRENT ERA</div>
+<button type="button" onClick="{{goNowEra}}" style="padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-hi); font: 700 22px 'Chakra Petch', sans-serif">{{nowEra.name}} ›</button>
+<div style="font-size: 14px; color: var(--j-muted)">{{nowEra.years}} · era {{nowEra.n}} of {{eraCount}}</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; padding: 16px 18px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{accent}}; margin-bottom: 6px">CONTRIBUTE</div>
+<p style="margin: 0 0 10px; font-size: 14px; color: var(--j-text2)">Knights and above can submit essays, guides and parables. The Council reviews every submission before it is published.</p>
+<button type="button" onClick="{{openAdd}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{addLabel}}</button>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tHistory}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div>
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: var(--j-hi)">History of the Temple</h1>
+<p style="margin: 2px 0 0; color: var(--j-muted)">{{eraCount}} eras from {{histFrom}} ABY to today. Select an era on the timeline.</p>
+</div>
+<section aria-label="Timeline" style="padding: 18px 18px 10px; border-radius: 4px 20px 4px 4px; border: 1px solid var(--j-line2); background: repeating-linear-gradient(90deg, rgba(127,211,242,0.05) 0 1px, transparent 1px 40px), var(--j-holobg); overflow-x: auto">
+<div style="position: relative; min-width: 860px; height: 64px">
+<sc-for list="{{eraBars}}" as="b" hint-placeholder-count="21">
+<button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" aria-label="{{b.label}}" title="{{b.label}}" style="position: absolute; left: {{b.left}}%; width: {{b.width}}%; top: {{b.top}}px; height: 26px; padding: 0; border: 1px solid {{b.border}}; border-radius: 3px; background: {{b.bg}}; cursor: pointer; box-shadow: {{b.glow}}; overflow: hidden; font: 600 10px 'Share Tech Mono', monospace; color: {{b.fg}}">{{b.n}}</button>
+</sc-for>
+<span aria-hidden="true" style="position: absolute; left: calc(100% - 2px); top: -6px; bottom: -4px; width: 2px; background: var(--j-ok); box-shadow: 0 0 8px var(--j-ok)"></span>
+</div>
+<div style="position: relative; min-width: 860px; height: 22px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted)">
+<sc-for list="{{ticks}}" as="k" hint-placeholder-count="8"><span style="position: absolute; left: {{k.left}}%; transform: translateX(-50%)">{{k.y}}</span></sc-for>
+<span style="position: absolute; right: 0; color: var(--j-ok)">NOW · {{nowYear}}</span>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<ol style="flex: 1 1 260px; min-width: 0; list-style: none; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 2px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel3); max-height: 640px; overflow-y: auto">
+<sc-for list="{{eraList}}" as="e" hint-placeholder-count="21">
+<li><button type="button" onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="display: flex; width: 100%; gap: 10px; align-items: baseline; min-height: 36px; padding: 4px 10px; border: 0; border-radius: 4px; background: {{e.bg}}; color: {{e.fg}}; cursor: pointer; text-align: left"><span style="flex: 0 0 22px; font-family: 'Share Tech Mono', monospace; font-size: 12px; opacity: 0.8">{{e.n}}</span><span style="flex: 1; font: 600 14px 'Chakra Petch', sans-serif; letter-spacing: 0.03em">{{e.name}}</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; opacity: 0.8">{{e.years}}</span></button></li>
+</sc-for>
+</ol>
+<article style="flex: 999 1 480px; min-width: 0; background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 14px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">ERA {{era.n2}} OF {{eraCount}} · {{era.years}} · {{era.span}}</div>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.04em; color: #1D252D">{{era.name}}</h2>
+</div>
+<div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+<div style="padding: 12px 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--j-ok); margin-bottom: 6px">FOUNDED THIS ERA</div>
+<sc-for list="{{era.founded}}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{f.open}}" style="display: block; padding: 2px 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-link); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif">{{f.title}} <span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted)">{{f.date}}</span></button></sc-for>
+<sc-if value="{{era.noFounded}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--j-muted2)">No facilities, clans or corps on record.</span></sc-if>
+</div>
+<div style="padding: 12px 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--j-warn); margin-bottom: 6px">CLOSED THIS ERA</div>
+<sc-for list="{{era.closed}}" as="f" hint-placeholder-count="1"><button type="button" onClick="{{f.open}}" style="display: block; padding: 2px 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-link); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif">{{f.title}} <span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted)">{{f.date}}</span></button></sc-for>
+<sc-if value="{{era.noClosed}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--j-muted2)">No closures on record.</span></sc-if>
+</div>
+<div style="padding: 12px 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--j-info); margin-bottom: 6px">GALACTIC CHRONICLE</div>
+<sc-for list="{{era.chron}}" as="f" hint-placeholder-count="1"><button type="button" onClick="{{f.open}}" style="display: block; padding: 2px 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-link); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif">{{f.title}} <span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted)">{{f.date}}</span></button></sc-for>
+<sc-if value="{{era.noChron}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--j-muted2)">No chronicle covers this era yet.</span></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px">
+<button type="button" onClick="{{prevEra}}" disabled="{{eraFirst}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; opacity: {{prevOp}}">‹ Earlier</button>
+<button type="button" onClick="{{openEra}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Read the full record</button>
+<button type="button" onClick="{{nextEra}}" disabled="{{eraLast}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; opacity: {{nextOp}}">Later ›</button>
+</div>
+</div>
+</article>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tDocs}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Document categories" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel3)">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted); margin-bottom: 4px">CATEGORIES</span>
+<sc-for list="{{docCats}}" as="c" hint-placeholder-count="9">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="display: flex; justify-content: space-between; gap: 8px; align-items: center; text-align: left; min-height: 38px; padding: 0 10px; border-radius: 4px; border: 0; background: {{c.bg}}; color: {{c.fg}}; font: 600 14px 'Chakra Petch', sans-serif; letter-spacing: 0.03em; cursor: pointer"><span>{{c.name}}</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; opacity: 0.8">{{c.count}}</span></button>
+</sc-for>
+<button type="button" onClick="{{openAdd}}" style="margin-top: 10px; min-height: 40px; border-radius: 4px 12px 4px 4px; border: 1px dashed {{accent}}; background: transparent; color: var(--j-hi); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">+ {{addLabel}}</button>
+</nav>
+<main style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 28px; color: var(--j-hi)">{{docCatName}}</h1>
+<p style="margin: 2px 0 0; color: var(--j-muted); font-size: 14px">{{docShown}} documents · teachings, theory, essays and parables from members of the Order</p>
+</div>
+<input type="search" value="{{docQ}}" onInput="{{setDocQ}}" aria-label="Filter documents" placeholder="Filter by title or author" style="flex: 0 1 280px; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif">
+</div>
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{false}}">
+<section style="padding: 12px 14px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-gold); background: rgba(240,195,106,0.07)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-gold); margin-bottom: 6px">{{pendingTitle}}</div>
+<sc-for list="{{pending}}" as="p" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--j-goldline)">
+<button type="button" onClick="{{p.open}}" style="flex: 1 1 200px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-hi); font: 600 15px 'Chakra Petch', sans-serif">{{p.title}} <span style="font: 400 13px Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-muted)">{{p.meta}}</span></button>
+<sc-if value="{{p.canReview}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{p.approve}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 0; background: var(--j-ok); color: var(--j-onacc); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; cursor: pointer">PUBLISH</button>
+<button type="button" onClick="{{p.reject}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-warn); background: transparent; color: var(--j-warn); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; cursor: pointer">RETURN</button>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="9">
+<button type="button" onClick="{{d.open}}" style="display: flex; flex-direction: column; gap: 4px; min-height: 96px; padding: 12px 14px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line); border-left: 3px solid {{d.color}}; background: var(--j-panel); cursor: pointer; text-align: left; color: var(--j-text)">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: {{d.color}}">{{d.catUp}}</span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; color: var(--j-hi)">{{d.title}}</span>
+<span style="margin-top: auto; font-size: 13px; color: var(--j-muted)">{{d.meta}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{docNone}}" hint-placeholder-val="{{false}}"><p style="margin: 0; color: var(--j-muted)">No documents match that filter.</p></sc-if>
+</main>
+</div>
+</sc-if>
+
+<sc-if value="{{tPersons}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: var(--j-hi)">Persons of the Order</h1>
+<p style="margin: 2px 0 0; color: var(--j-muted)">About {{personTotal}} former members and figures. Current members are on <a href="Residents.dc.html">Residents</a>; when the Council archives a resident, their file moves here.</p>
+</div>
+<input type="search" value="{{personQ}}" onInput="{{setPersonQ}}" aria-label="Search persons" placeholder="Search names" style="flex: 0 1 260px; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif">
+</div>
+<section aria-label="Persons by rank" style="padding: 16px 18px; border-radius: 4px 20px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{personCats}}" as="c" hint-placeholder-count="8">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="display: grid; grid-template-columns: minmax(120px, 190px) 1fr 44px; gap: 12px; align-items: center; min-height: 34px; padding: 2px 8px; border: 0; border-radius: 4px; background: {{c.rowBg}}; cursor: pointer; text-align: left; color: var(--j-text)">
+<span style="font: 600 14px 'Chakra Petch', sans-serif; letter-spacing: 0.03em; color: {{c.fg}}">{{c.name}}</span>
+<span aria-hidden="true" style="height: 12px; border-radius: 2px; background: var(--j-line3); overflow: hidden"><span style="display: block; height: 100%; width: {{c.pct}}%; background: {{c.color}}"></span></span>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; text-align: right; color: var(--j-text2)">{{c.countTxt}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 12px; color: var(--j-muted2)">Counts are approximate, taken from the WordPress archive index.</p>
+</section>
+<section>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: {{accent}}; margin-bottom: 10px">{{personHead}}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px">
+<sc-for list="{{persons}}" as="p" hint-placeholder-count="6">
+<button type="button" onClick="{{p.open}}" style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel); cursor: pointer; text-align: left; color: var(--j-text)">
+<span aria-hidden="true" style="flex: none; position: relative; width: 96px; height: 36px; clip-path: polygon(24% 0, 100% 0, 76% 100%, 0 100%); background: {{p.bg}}; display: flex; align-items: center; justify-content: center; font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; color: rgba(255,255,255,0.9)">{{p.init}}<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: {{p.color}}"></span></span>
+<span style="min-width: 0"><span style="display: block; font: 700 15px 'Chakra Petch', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--j-hi)">{{p.name}}</span><span style="font-size: 12px; color: {{p.color}}">{{p.cat}}</span></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--j-muted)">{{personMore}}</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tGalaxy}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div>
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: var(--j-hi)">Politics of the Galaxy</h1>
+<p style="margin: 2px 0 0; color: var(--j-muted)">Select a world for its dossier: who holds it, the Order's presence, news, journals and live intel. Drag to pan, double-click to zoom. Council members can edit the whole map: move or add worlds, reroute hyperlanes, draw territory and set relations.</p>
+</div>
+
+<dc-import name="GalaxyMap" records="{{gmRecords}}" facilities="{{gmFacilities}}" can-edit="{{council}}" user="{{gmUser}}" focus="{{gmFocus}}" on-open="{{gmOpen}}" accent="{{accent}}" hint-size="100%,1000px"></dc-import>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{galGroups}}" as="g" hint-placeholder-count="4">
+<div style="padding: 14px 16px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{accent}}; margin-bottom: 6px">{{g.label}} · {{g.count}}</div>
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="4"><button type="button" onClick="{{i.open}}" style="display: block; width: 100%; padding: 4px 0; border: 0; border-bottom: 1px solid var(--j-line3); background: none; cursor: pointer; text-align: left; color: var(--j-hi); font: 500 14px Verdana, Geneva, 'DejaVu Sans', sans-serif">{{i.title}} <span style="font-size: 12px; color: var(--j-muted)">{{i.meta}}</span></button></sc-for>
+</div>
+</sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tJedi}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: var(--j-hi)">The Jedi Order</h1>
+<p style="margin: 2px 0 0; color: var(--j-muted)">Temples, outposts, clans, corps and circles: where the Order has lived and how it is organised.</p>
+</div>
+<div role="tablist" aria-label="Order records" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{jediTabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 38px; padding: 0 14px; border: 0; border-radius: 4px 10px 4px 4px; background: {{t.bg}}; color: {{t.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{t.label}}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{jFac}}" hint-placeholder-val="{{true}}">
+<section aria-label="Facility timeline" style="padding: 16px 18px 8px; border-radius: 4px 20px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-holobg); overflow-x: auto">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted); margin-bottom: 10px">WHEN EACH FACILITY OPENED (◆) OR CLOSED (✕)</div>
+<div style="position: relative; min-width: 820px; height: {{facH}}px">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--j-line2)"></span>
+<sc-for list="{{facMarks}}" as="m" hint-placeholder-count="20">
+<button type="button" onClick="{{m.open}}" title="{{m.label}}" aria-label="{{m.label}}" style="position: absolute; left: {{m.left}}%; top: {{m.top}}px; transform: translateX(-50%); padding: 0 6px; height: 22px; border-radius: 3px; border: 1px solid {{m.color}}; background: var(--j-screen); color: {{m.color}}; cursor: pointer; white-space: nowrap; font: 600 11px 'Chakra Petch', sans-serif">{{m.glyph}} {{m.short}}</button>
+</sc-for>
+</div>
+<div style="position: relative; min-width: 820px; height: 20px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted)">
+<sc-for list="{{facTicks}}" as="k" hint-placeholder-count="6"><span style="position: absolute; left: {{k.left}}%; transform: translateX(-50%)">{{k.y}}</span></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-for list="{{jediGroups}}" as="g" hint-placeholder-count="3">
+<section>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px"><h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--j-hi)">{{g.label}}</h2><span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)">{{g.count}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax({{g.min}}px, 1fr)); gap: 10px">
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="4">
+<button type="button" onClick="{{i.open}}" style="display: flex; flex-direction: column; gap: 4px; min-height: 84px; padding: 12px 14px; border-radius: 4px 14px 4px 4px; border: 1px solid {{i.border}}; background: {{i.bg}}; cursor: pointer; text-align: left; color: var(--j-text); opacity: {{i.op}}">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.12em"><span style="color: {{i.color}}">{{i.status}}</span><span style="color: var(--j-muted)">{{i.date}}</span></span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; color: var(--j-hi)">{{i.title}}</span>
+<sc-if value="{{i.hasPlanet}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: var(--j-muted)">{{i.planet}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{hasReader}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeReader}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(4,8,14,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-label="{{rd.title}}" onClick="{{stop}}" style="width: 100%; max-width: 820px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; border-radius: 6px 22px 6px 22px; border: 1px solid var(--j-line2); background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0 1px, transparent 1px 3px), var(--j-panel); box-shadow: 0 30px 80px rgba(0,0,0,0.6); overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<div style="min-width: 0">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">ARCHIVES › {{rd.secLabel}} › {{rd.cat}}</div>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.03em; color: #1D252D">{{rd.title}}</h2>
+<div style="font-size: 13px; color: #3A424B">{{rd.meta}}</div>
+</div>
+<button type="button" onClick="{{closeReader}}" aria-label="Close record" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #7F8892; background: radial-gradient(circle at 35% 30%, #F7F8FA, #AEB5BE); color: #1D252D; font-size: 18px; cursor: pointer">✕</button>
+</div>
+<div style="padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{rd.isPending}}" hint-placeholder-val="{{false}}"><div style="padding: 8px 12px; border-radius: 4px; border: 1px solid var(--j-gold); color: var(--j-gold); font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em">PENDING COUNCIL REVIEW · ONLY THE AUTHOR AND THE COUNCIL CAN SEE THIS</div></sc-if>
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{rd.hasBody}}" hint-placeholder-val="{{false}}"><dc-import name="PostBody" text="{{rd.body}}" accent="{{accent}}" hint-size="100%,200px"></dc-import></sc-if>
+<sc-if value="{{rd.noBody}}" hint-placeholder-val="{{true}}">
+<div style="padding: 18px; border-radius: 4px 16px 4px 4px; border: 1px dashed var(--j-line2); background: var(--j-inset); color: var(--j-text2)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{accent}}; margin-bottom: 6px">RECORD TEXT · AWAITING MIGRATION</div>
+<p style="margin: 0 0 8px; font-size: 14px">This record's text still lives in the WordPress archive. The Council can paste it in with the editor below. It will render with the same BB codes as the Comport.</p>
+<a href="{{rd.url}}" target="_blank" rel="noopener" style="font-family: 'Share Tech Mono', monospace; font-size: 13px">Open the current record on jediholo.net ↗</a>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Record text · BB codes supported<textarea rows="9" value="{{editText}}" onInput="{{setEditText}}" style="box-sizing: border-box; padding: 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace; resize: vertical"></textarea></label>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted)">PREVIEW</div>
+<div style="padding: 12px; border-radius: 4px; border: 1px solid var(--j-line3); background: var(--j-screen)"><dc-import name="PostBody" text="{{editText}}" accent="{{accent}}" hint-size="100%,120px"></dc-import></div>
+</sc-if>
+<sc-if value="{{rd.hasRelated}}" hint-placeholder-val="{{true}}">
+<div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted); margin-bottom: 6px">LINKED RECORDS</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{rd.related}}" as="x" hint-placeholder-count="3"><button type="button" onClick="{{x.open}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px 10px 4px 4px; border: 1px solid var(--j-line2); background: var(--j-panel3); color: var(--j-link); cursor: pointer; font: 500 13px Verdana, Geneva, 'DejaVu Sans', sans-serif"><span style="font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--j-muted)">{{x.secLabel}}</span> {{x.title}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--j-line)">
+<div style="display: flex; gap: 6px">
+<button type="button" onClick="{{rdPrev}}" aria-label="Previous record" style="width: 40px; height: 38px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); cursor: pointer; font-size: 16px">‹</button>
+<button type="button" onClick="{{rdNext}}" aria-label="Next record" style="width: 40px; height: 38px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); cursor: pointer; font-size: 16px">›</button>
+<button type="button" onClick="{{copyLink}}" style="min-height: 38px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); cursor: pointer; font: 600 12px 'Share Tech Mono', monospace">{{copyLabel}}</button>
+</div>
+<div style="display: flex; gap: 6px">
+<sc-if value="{{canEditRd}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{startEdit}}" style="min-height: 38px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-gold); background: transparent; color: var(--j-gold); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Edit record</button></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{cancelEdit}}" style="min-height: 38px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{saveEdit}}" style="min-height: 38px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Save record</button>
+</sc-if>
+</sc-if>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{adding}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeAdd}}" style="position: fixed; inset: 0; z-index: 61; background: rgba(4,8,14,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-label="{{addLabel}}" onClick="{{stop}}" style="width: 100%; max-width: 760px; max-height: calc(100vh - 32px); overflow-y: auto; border-radius: 6px 22px 6px 22px; border: 1px solid var(--j-line2); background: var(--j-panel); box-shadow: 0 30px 80px rgba(0,0,0,0.6)">
+<div style="padding: 14px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">ARCHIVES › DOCUMENTS</div>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 24px; color: #1D252D">{{addLabel}}</h2>
+</div>
+<sc-if value="{{cantAdd}}" hint-placeholder-val="{{false}}">
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 12px; color: var(--j-text2)">
+<p style="margin: 0">{{cantAddMsg}}</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{signedOut}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{openLoginBar}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Sign in</button></sc-if>
+<button type="button" onClick="{{closeAdd}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; cursor: pointer">Close</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{canAdd}}" hint-placeholder-val="{{true}}">
+<div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Title<input type="text" value="{{nf.title}}" onInput="{{nfTitle}}" placeholder="e.g. On Patience" style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Category<select value="{{nf.cat}}" onChange="{{nfCat}}" style="height: 40px; box-sizing: border-box; padding: 0 8px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif"><sc-for list="{{catOptions}}" as="o" hint-placeholder-count="8"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Author<input type="text" value="{{nf.author}}" onInput="{{nfAuthor}}" style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Text · BB codes supported<textarea rows="8" value="{{nf.body}}" onInput="{{nfBody}}" placeholder="[h2]Introduction[/h2]&#10;Write your document here…" style="box-sizing: border-box; padding: 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace; resize: vertical"></textarea></label>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted)">PREVIEW</div>
+<div style="padding: 12px; border-radius: 4px; border: 1px solid var(--j-line3); background: var(--j-screen)"><dc-import name="PostBody" text="{{nf.body}}" accent="{{accent}}" hint-size="100%,100px"></dc-import></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-size: 13px; color: var(--j-muted)">{{addNote}}</span>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{closeAdd}}" style="min-height: 42px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{submitAdd}}" disabled="{{nfNotReady}}" style="min-height: 42px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{submitBg}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">{{submitLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+</div>
+
+<div class="jd-foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 4px; font-size: 12px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.06em">
+<a href="Datapad.dc.html" style="color: #2F4A5E">HOLONEWS</a><a href="DatapadComport.dc.html" style="color: #2F4A5E">COMPORT</a><a href="Data.dc.html" style="color: #2F4A5E">DATA</a><a href="About.dc.html" onClick="{{footAbout}}" style="color: #2F4A5E">ABOUT JEDI</a><a href="ClassLedger.dc.html" style="color: #2F4A5E">EVENTS CALENDAR</a><a href="About.dc.html" onClick="{{footLegal}}" style="color: #2F4A5E">LEGAL &amp; PRIVACY</a>
+</nav>
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5CC8EE","options":["#5CC8EE","#7FE0B0","#F0C36A","#B9A6F2"],"section":"Theme"},"scanlines":{"editor":"boolean","default":true,"section":"Theme"},"startTab":{"editor":"enum","options":["index","history","documents","persons","galaxy","jedi"],"default":"index","section":"Prototype"},"$preview":{"width":1440,"height":2600}}'>
+const BASE = 'https://www.jediholo.net/archives/';
+const NOW_YEAR = 473;
+const SECS = [['index', 'Index'], ['history', 'History'], ['documents', 'Documents'], ['persons', 'Persons'], ['galaxy', 'Galaxy'], ['jedi', 'Jedi']];
+const SEC_LABEL = { history: 'HISTORY', documents: 'DOCUMENTS', persons: 'PERSONS', galaxy: 'GALAXY', jedi: 'JEDI ORDER' };
+
+const ERAS = [
+  ['Prelude', 127, 153, 'prelude'], ['Our Foundations', 154, 199, 'our-foundations'], ['Pre-Dark Years', 201, 215, 'pre-dark-years'],
+  ['A New Beginning', 219, 224, 'a-new-beginning'], ['In Full Swing', 225, 235, 'in-full-swing'], ['The Bespin Years', 236, 244, 'the-bespin-years'],
+  ['The Commonwealth War', 245, 250, 'the-commonwealth-war'], ['Post-War Events', 251, 256, 'post-war-events'], ['Transition', 257, 260, 'transition'],
+  ['Back To Yavin', 261, 266, 'back-to-yavin'], ['Relative Peace', 267, 274, 'relative-peace'], ['The Attrition Wars', 275, 290, 'the-attrition-wars'],
+  ['Reconstruction', 291, 331, 'post-war-reconstruction'], ['Relocation Period', 331, 337, 'relocation-period'], ['The Imperium War', 337, 350, 'present-day'],
+  ['Seed of the Past', 350, 380, 'seed-of-the-past'], ['Leaving A Void', 380, 392, 'leaving-a-void'], ['Equilibrium', 392, 408, 'equilibrium'],
+  ['The Wyld Empire', 408, 424, 'present-day-2'], ['Thanium Wars', 424, 464, 'present-day-3'], ['Present Day', 464, null, 'present-day-4']
+];
+
+const DOC_CATS = ['Resources', 'Lightsaber & Combat Theory', 'Articles', 'Guides', 'Essays', 'Vessels', 'Chronicled Eras', 'Parables'];
+const DOC_COLORS = { 'Resources': 'var(--j-link)', 'Lightsaber & Combat Theory': 'var(--j-warn)', 'Articles': 'var(--j-info)', 'Guides': 'var(--j-ok)', 'Essays': 'var(--j-violet)', 'Vessels': 'var(--j-text3)', 'Chronicled Eras': 'var(--j-gold)', 'Parables': 'var(--j-gold2)' };
+const DOCS = [
+  ['Resources', 'Ambiguity', '', 'ambiguity'], ['Resources', 'Jedi Flight Rating', '', 'jedi-flight-rating'], ['Resources', 'Lightsaber Components', '', 'lightsaber-components'],
+  ['Resources', 'Starfighter Tactics', '', 'starfighter-tactics'], ['Resources', 'The Jedi Code', '', 'the-jedi-code'], ['Resources', 'Wingman Tactics', '', 'wingman-tactics'],
+  ['Lightsaber & Combat Theory', 'Form I – Shii-Cho', '', 'form-i-shii-cho'], ['Lightsaber & Combat Theory', 'Form II – Makashi', '', 'form-ii-makashi'],
+  ['Lightsaber & Combat Theory', 'Form III – Soresu', '', 'form-iii-soresu'], ['Lightsaber & Combat Theory', 'Form IV – Ataru', '', '5341-2'],
+  ['Lightsaber & Combat Theory', 'Form V – Djem-So', '', 'form-v-djem-so'], ['Lightsaber & Combat Theory', 'Form VI – Niman', '', 'form-vi-niman'],
+  ['Lightsaber & Combat Theory', 'Form Zero', '', 'form-zero'], ['Lightsaber & Combat Theory', 'Ion Weapons, their history, & uses in the current day', '', 'ion-weapons-their-history-uses-in-the-current-day'],
+  ['Lightsaber & Combat Theory', 'Teamwork', '', 'teamwork'], ['Lightsaber & Combat Theory', 'The Forms of Lightsaber Combat', '', 'the-forms-of-lightsaber-combat'],
+  ['Lightsaber & Combat Theory', 'Unarmed Combat', '', 'unarmed-combat'],
+  ['Articles', '"Enticing Ruins" Magazine', '', '14102-2'], ['Articles', 'The Kwymar Defensive', '', 'the-kwymar-defensive'], ['Articles', 'The Path', '', 'the-path'],
+  ['Guides', "Ash'kan", 'Rhuacca', 'ashkan'], ['Guides', 'Calming Breath Technique', 'Aslyn Denethorn', 'calming-breath-technique'],
+  ['Guides', 'Mentorship', 'Jamus Kevari', 'mentorship'], ['Guides', 'Mindfulness', 'Aslyn Denethorn', '8370-2'],
+  ['Guides', 'The Jedi Code: there is no Emotion; there is Peace', 'Aslyn Denethorn', 'the-jedi-code-there-is-no-emotion-there-is-peace'], ['Guides', 'Use of the Force', 'Jamus Kevari', 'use-of-the-force'],
+  ['Essays', 'Aspects of the Force', 'Unknown author', 'aspects-of-the-force'], ['Essays', 'Circumstance', 'Cyril Feraan', 'circumstance'], ['Essays', 'Factions', 'Jamus Kevari', 'factions'],
+  ['Essays', 'Faith', 'Cyril Feraan', 'faith'], ['Essays', 'Faith and Morality', 'Gabe Alkorda', 'faith-and-morality'], ['Essays', 'For the Love of Pride', 'Cyril Feraan', 'for-the-love-of-pride'],
+  ['Essays', 'Healing', 'Gabe Alkorda', 'healing'], ['Essays', 'Praise After Death', 'Gabe Alkorda', 'praise-after-death'], ['Essays', 'Precepts', 'Axem Keigoku', 'precepts'],
+  ['Essays', 'Trust', 'Soh Raun', 'trust'], ['Essays', 'Truth', 'Cyril Feraan', 'truth'], ['Essays', 'Who Am I?', 'Gabe Alkorda', 'who-am-i'],
+  ['Vessels', 'E3R E-Wing', '', 'e3r-e-wing-escort-fighter'], ['Vessels', 'ETX-80 Interceptor', '', 'etx-80-interceptor'], ['Vessels', 'StealthE Jedi Fighter', '', 'stealthe-jedi-fighter'], ['Vessels', 'XK2 X-Wing', '', 'xk2-x-wing'],
+  ['Chronicled Eras', 'Introduction to the Galaxy', '0 ABY', 'introduction-to-the-galaxy', 0, 0], ['Chronicled Eras', 'Early Modern Galactic History', '153–250 ABY', 'early-modern-galactic-history', 153, 250],
+  ['Chronicled Eras', 'The Years of War', '251–300 ABY', 'the-years-of-war', 251, 300],
+  ['Parables', 'Most Important Lesson', 'Parable', 'most-important-lesson'], ['Parables', 'Never Give Up', 'Parable', 'never-give-up'], ['Parables', 'Seek Life', "Kiara O'ren", 'seek-life'],
+  ['Parables', 'The Eopie In The Well', 'Parable', 'the-eopie-in-the-well'], ['Parables', 'The Jug', 'Parable', 'the-jug'], ['Parables', 'The Ripple Effect', 'Parable', 'the-ripple-effect'],
+  ['Parables', 'The Two Gizka', 'Parable', 'the-two-gizka'], ['Parables', 'Time', 'Parable', 'time'], ['Parables', 'Time Management', 'Parable', 'time-management'], ['Parables', 'Who Is The Rich Man?', 'Parable', 'who-is-the-rich-man']
+];
+
+const PERSON_CATS = [
+  ['Jedi Masters', 36, ['Aayla Vigil', 'Erue', 'Sai Akiada', 'Zechs Demming'], 'var(--j-gold)'],
+  ['Jedi Knights', 130, ['Kieran Orion', 'Keric Ran', 'Landru'], 'var(--j-link)'],
+  ['Adepts', 7, ['Aurem Chiyosa', 'Haydin', 'Valgam Freestar'], 'var(--j-info)'],
+  ['Padawan Learners', 130, ['Alyx', 'Kavar Starkiller', 'Vale Sutherblaze'], 'var(--j-ok)'],
+  ['Initiates', 100, ['Aella Boyan', 'Solira', 'Zular Jin'], 'var(--j-text3)'],
+  ['Noteworthy Persons', 2, ['Coron Audax', "Don'roq"], 'var(--j-violet)'],
+  ['High Councilors', 4, ['Leo Undrul', 'Tai Oro'], 'var(--j-gold2)'],
+  ['Praxeum Droids', 1, ['MY-57'], 'var(--j-muted)']
+];
+const PORTRAIT_TINTS = ['#2F4E6E', '#4B3F6E', '#2F5E55', '#5E4A2F', '#3E4E5E', '#5E2F3E'];
+
+const POWERS = [['GR', 'Galactic Republic', 'the-ga'], ['GE', 'Galactic Empire', 'the-galactic-empire'], ['HS', 'Hutt Space', 'hutt-space'], ['CA', 'Chiss Ascendancy', 'ascendancy'],
+  ['MS', 'Mandalorian Space', 'mandalorians'], ['HAC', 'Hapes Consortium', ''], ['LSS', 'League of Sovereign Systems', 'league-of-sovereign-systems'], ['TTE', 'The Third Estate', 'the-third-estate']];
+const REL = ['-ATNNNAT', 'A-NNNNNN', 'TN-NNNTN', 'NNN-NNNN', 'NNNN-NNN', 'NNNNN-NN', 'ANTNNN-T', 'TNNNNNT-'];
+const STANCE = { A: ['Ally', 'rgba(127,224,176,0.55)', 'var(--j-ok)'], T: ['Tense', 'rgba(240,195,106,0.5)', 'var(--j-gold)'], N: ['Neutral', 'rgba(143,166,182,0.18)', 'var(--j-muted)'], E: ['Enemy', 'rgba(242,120,100,0.6)', 'var(--j-warn)'] };
+
+const FACTIONS = [['Bothan Clans', 'bothan-clans'], ['League of Sovereign Systems', 'league-of-sovereign-systems'], ['The Chiss Ascendancy', 'ascendancy'], ['The Fel Empire', 'the-galactic-empire'],
+  ['The Hutt Cartel', 'hutt-space'], ['The Mandalorians', 'mandalorians'], ['The New Galactic Republic', 'the-ga'], ['The Thanium Sector Alliance', 'the-thanium-sector-alliance'], ['The Third Estate', 'the-third-estate'], ['The Yuuzhan Vong', 'vongspace']];
+const PLANETS = [
+  ['Alderaan', '', 'Destroyed', 'alderaan'], ['Alzoc III', '', 'Outer Rim Territories', 'alzoc-iii'], ['Bacrana', 'Galactic Republic', 'Expansion Region', 'bacrana'],
+  ['Balamak', 'Galactic Republic', 'Mid Rim', 'balamak'], ['Bastion', 'Fel Empire', 'Outer Rim Territories', 'bastion'], ['Bothawui', 'Bothan Clans', 'Mid Rim', 'bothawui'],
+  ['Corellia', '', 'Core', 'corellia'], ['Coruscant', 'Galactic Republic', 'Core', 'coruscant'], ['Csilla', 'Chiss Ascendancy', 'Unknown Regions', 'csilla'],
+  ['Dac', '', 'Outer Rim', 'dac'], ['Dantooine', 'Galactic Republic', 'Outer Rim', 'dantooine'], ['Eriadu', 'Galactic Republic', 'Outer Rim', 'eriadu'],
+  ['Fondor', 'Galactic Republic', 'Colonies', 'fondor'], ['Hoth', 'Unaligned', 'Outer Rim', 'hoth'], ['Ilum', '', 'Unknown Regions', 'ilum'],
+  ['Kashyyyk', '', 'Mid Rim', 'kashyyyk'], ['Kuat', '', 'Core', 'kuat'], ['Lorrd', '', 'Outer Rim', 'lorrd'], ['Lvcam', 'Unaligned', 'Unknown Regions', 'lvcam'],
+  ['Lwhekk', '', 'Unknown Regions', 'lwhekk'], ['Lyta', 'Galactic Republic', 'Outer Rim Territories', 'lyta'], ['Mandalore', 'Mandalore', 'Outer Rim Territories', 'mandalore'],
+  ['Mikkia', '', 'Expansion Region', 'mikkia'], ['Mirial', '', 'Outer Rim', 'mirial'], ['Morgania', 'Independent', 'Outer Rim Territories', 'morgania'],
+  ['Mygeeto', 'Galactic Empire', 'Outer Rim', 'mygeeto'], ['Naboo', '', 'Mid Rim', 'naboo'], ['Nar Shaddaa', '', 'Mid Rim', 'nar-shaddaa'], ['Ossus', '', 'Outer Rim', 'ossus'],
+  ['Radra IV', 'Galactic Republic', 'Mid Rim', 'radra-iv'], ['Rannon', 'Independent', 'Outer Rim Territories', 'rannon'], ['The Kingdom of Tamurin', '', 'Outer Rim Territories', 'the-kingdom-of-tamurin'],
+  ['Vanqor', '', 'Outer Rim Territories', 'vanqor'], ['Vellity', '', 'Mid Rim', 'vellity'], ['Vohai', '', 'Outer Rim', 'vohai'], ['Yavin IV', '', 'Outer Rim', 'yavin-iv']
+];
+const ORGS = [['G.R.I.D', 'Republic', 'gaid'], ['Imperial Knights', 'Fel Empire', 'imperial-knights'], ['Mandalorian Protectors', 'Mandalore', 'mandalorian-protectors']];
+const FIGURES = [['Feksk', 'Former chief of state', 'feksk']];
+const SPECIES = [['Chiss', 'chiss'], ['Chistori', 'chistori'], ['Echani', 'echani'], ['Morganians', 'morganians'], ['Novgari', 'novgari']];
+const REGION_R = { 'Core': 0.11, 'Destroyed': 0.11, 'Colonies': 0.19, 'Expansion Region': 0.27, 'Mid Rim': 0.34, 'Outer Rim': 0.42, 'Outer Rim Territories': 0.42, 'Unknown Regions': 0.36 };
+const RINGS = [['CORE', 0.11], ['COLONIES', 0.19], ['EXPANSION', 0.27], ['MID RIM', 0.34], ['OUTER RIM', 0.42]];
+const REGION_FILTERS = ['All', 'Core', 'Colonies', 'Expansion Region', 'Mid Rim', 'Outer Rim', 'Unknown Regions'];
+
+// [group, name, 'est'|'dis', date, slug, planet]
+const JEDI = [
+  ['Primary Facilities', 'Ossus Temple', 'est', '263.11', 'ossus-temple', 'Ossus'], ['Primary Facilities', 'Dantooine Enclave', 'est', '347.28', 'dantooine-enclave', 'Dantooine'],
+  ['Primary Facilities', 'Ilum Temple', 'est', '344.30', 'ilum-temple', 'Ilum'], ['Primary Facilities', 'Rannon Praxeum', 'est', '340.14', 'rannon-praxeum', 'Rannon'],
+  ['Primary Facilities', 'Taloraan Edifice', 'est', '406.29', 'taloraan-edifice', 'Taloraan'], ['Primary Facilities', 'Duneeden Temple', 'est', '442.06', 'duneeden-temple', 'Duneeden'],
+  ['Support Facilities', 'Bacrana Outpost', 'est', '344.01', 'bacrana-outpost', 'Bacrana'], ['Support Facilities', 'Radra IV Outpost', 'est', '347.18', 'radra-iv-outpost', 'Radra IV'],
+  ['Support Facilities', 'Cotellier Outpost', 'est', '397.04', 'cotellier-outpost', 'Cotellier'], ['Support Facilities', 'The Arcology', 'est', '394.24', 'the-arcology', ''],
+  ['Historical Facilities', 'Coruscant Temple', 'dis', '337.19', 'coruscant-temple', 'Coruscant'], ['Historical Facilities', 'Mon Calamari Temple', 'dis', '261.23', 'mon-calamari-temple', 'Mon Calamari'],
+  ['Historical Facilities', 'Yavin IV Praxeum', 'dis', '340.14', 'yavin-iv-academy', 'Yavin IV'], ['Historical Facilities', 'Bespin Temple', 'dis', '244.05', 'bespin-temple', 'Bespin'],
+  ['Historical Facilities', 'Bastion Enclave', 'dis', '274.29', 'bastion-enclave', 'Bastion'], ['Historical Facilities', 'Alzoc III Enclave', 'dis', '331.11', 'alzoc-iii-enclave', 'Alzoc III'],
+  ['Historical Facilities', 'Arkanian Praxeum', 'dis', '337.28', 'arkania-enclave', 'Arkania'], ['Historical Facilities', 'Lyta Outpost', 'est', '346.17', 'lyta-outpost', 'Lyta'],
+  ['Padawan Clans', 'The Jakobeast Clan', 'est', '467.30', 'the-jakobeast-clan', ''], ['Padawan Clans', 'The Gizka Clan', 'est', '467.30', 'the-gizka-clan', ''],
+  ['Padawan Clans', 'The Convor Clan', 'est', '468.11', 'the-convor-clan', ''], ['Padawan Clans', 'The Narglatch Clan', 'est', '470.29', 'the-narglatch-clan', ''],
+  ['Jedi Service Corps', 'Agricultural Corps', 'est', '343.14', 'agricultural-corps', ''], ['Jedi Service Corps', 'Exploration Corps', 'est', '345.20', 'exploration-corps', ''],
+  ['Jedi Service Corps', 'Medical Corps', 'est', '362.17', 'medical-corps', ''], ['Jedi Service Corps', 'Educational Corps', 'est', '362.17', 'educational-corps', ''],
+  ['Organizations', 'Circle of Healers', '', '', 'circle-of-healers', ''], ['Organizations', 'Circle of First Knowledge', '', '', 'circle-of-first-knowledge', ''],
+  ['Organizations', 'Circle of Artisans', '', '', 'circle-of-artisans', ''], ['Organizations', 'Antarian Rangers', '', '', 'antarian-rangers', ''], ['Organizations', 'Circle of Reconciliation', '', '', 'circle-of-reconciliation', '']
+];
+[['Twirrl', '243.13', 'twirrl'], ['Rugger', '243.13', 'rugger'], ['Pylat', '243.13', 'pylat'], ['Faynaa', '243.13', 'faynaa'], ['Mynock', '246.01', 'mynock'], ['Aiwha', '251.03', 'aiwha'],
+ ['Bantha', '256.24', 'bantha'], ['Vornskr', '256.25', 'vornskr'], ['Cannok', '260.14', 'cannok'], ['Arachnor', '260.14', 'arachnor'], ['Tauntaun', '269.11', 'tauntaun'], ['Ysalamir', '269.11', 'ysalamir'],
+ ['Nexu', '269.30', 'nexu'], ['Zalaaca', '277.14', 'the-zalaaca-clan'], ['Flow', '281.10', 'the-flow-clan'], ['Keelkana', '281.10', 'the-keelkana-clan'], ['Dactillion', '289.16', 'the-dactillion-clan'],
+ ['Humbaba', '290.10', 'the-humbaba-clan'], ['Dewback', '298.10', 'the-dewback-clan'], ['Eopie', '298.10', 'the-eopie-clan']]
+  .forEach(([n, d, s]) => JEDI.push(['Historical Padawan Clans', 'The ' + n + ' Clan', 'est', d, s, '']));
+const JEDI_TABS = [['facilities', 'Facilities', ['Primary Facilities', 'Support Facilities', 'Historical Facilities']], ['clans', 'Padawan clans', ['Padawan Clans', 'Historical Padawan Clans']],
+  ['corps', 'Service Corps', ['Jedi Service Corps']], ['orgs', 'Circles', ['Organizations']]];
+
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const yr = (d) => parseFloat(d);
+
+// ---------- record index ----------
+const REC = [];
+ERAS.forEach(([n, a, b, s], i) => REC.push({ id: 'h:' + s, sec: 'history', cat: 'Era ' + (i + 1), title: n, meta: a + '–' + (b == null ? 'today' : b) + ' ABY', url: BASE + 'history/' + s + '/', era: i }));
+DOCS.forEach(([c, t, a, s, y0, y1]) => REC.push({ id: 'd:' + s, sec: 'documents', cat: c, title: t, meta: c === 'Chronicled Eras' ? a : (a ? 'by ' + a : ''), author: c === 'Chronicled Eras' ? '' : a, url: BASE + 'documents-2/' + s + '/', y0, y1 }));
+PERSON_CATS.forEach(([c, , names]) => names.forEach((n) => REC.push({ id: 'p:' + slugify(n), sec: 'persons', cat: c, title: n, meta: c.replace(/s$/, ''), url: BASE + 'persons/' })));
+FACTIONS.forEach(([n, s]) => REC.push({ id: 'g:' + s + ':f', sec: 'galaxy', cat: 'Factions', title: n, meta: 'Faction', url: BASE + 'galaxy/' + s + '/' }));
+PLANETS.forEach(([n, a, r, s]) => REC.push({ id: 'g:' + s, sec: 'galaxy', cat: 'Planets', title: n, meta: [r, a].filter(Boolean).join(' · '), url: BASE + 'galaxy/' + s + '/', planet: n }));
+ORGS.forEach(([n, a, s]) => REC.push({ id: 'g:' + s, sec: 'galaxy', cat: 'Organizations', title: n, meta: a, url: BASE + 'galaxy/' + s + '/' }));
+FIGURES.forEach(([n, a, s]) => REC.push({ id: 'g:' + s, sec: 'galaxy', cat: 'Political Figures', title: n, meta: a, url: BASE + 'galaxy/' + s + '/' }));
+SPECIES.forEach(([n, s]) => REC.push({ id: 'g:' + s, sec: 'galaxy', cat: 'Species', title: n, meta: 'Species', url: BASE + 'galaxy/' + s + '/' }));
+JEDI.forEach(([g, n, k, d, s, p]) => REC.push({ id: 'j:' + s, sec: 'jedi', cat: g, title: n, meta: [k === 'est' ? 'Est. ' + d + ' ABY' : k === 'dis' ? 'Closed ' + d + ' ABY' : '', p].filter(Boolean).join(' · '), url: BASE + 'jedi/' + s + '/', kind: k, date: d, planet: p }));
+const BY_ID = {}; REC.forEach((r) => { BY_ID[r.id] = r; });
+const planetRec = (name) => REC.find((r) => r.sec === 'galaxy' && r.cat === 'Planets' && r.title === name);
+const jediOn = (name) => REC.filter((r) => r.sec === 'jedi' && r.planet === name);
+const eraOf = (y) => { let k = 0; ERAS.forEach(([, a], i) => { if (y >= a) k = i; }); return k; };
+
+const STORE = 'jedi.archives.v1';
+const storeRead = () => { try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); return { overrides: (s && s.overrides) || {}, customs: (s && s.customs) || [] }; } catch (e) { return { overrides: {}, customs: [] }; } };
+const storeWrite = (s) => { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {} };
+
+const SSO_KEY = 'jedi.sso.v1';
+const SSO_LEVEL = { admin: 5, council: 4, master: 3, knight: 2, padawan: 1, initiate: 1, hopeful: 0 };
+const ssoRead = () => { try { const s = JSON.parse(localStorage.getItem(SSO_KEY) || 'null'); return s && s.name ? s : null; } catch (e) { return null; } };
+const ssoLevel = (s) => s ? (SSO_LEVEL[s.role] || 0) : 0;
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const themeAccent = (a, t) => t === 'light' ? 'color-mix(in srgb, ' + a + ' 46%, #10181E)' : a;
+
+class Component extends DCLogic {
+  ssoSet(s) { if (JSON.stringify(s) !== JSON.stringify(this.state.session)) this.setState({ session: s }); }
+  constructor(props) {
+    super(props);
+    const st = storeRead();
+    this.state = { theme: themeRead(), session: ssoRead(), loginOpen: false, tab: props.startTab || 'index', q: '', era: ERAS.length - 1,
+      docCat: 'All', docQ: '', personCat: null, personQ: '', power: 0, planet: 'Ossus', region: 'All', jtab: 'facilities',
+      reader: null, editing: false, editText: '', copied: false, adding: false, nf: { title: '', cat: 'Essays', author: '', body: '' },
+      overrides: st.overrides, customs: st.customs };
+  }
+  persist(o) { const n = { overrides: o.overrides || this.state.overrides, customs: o.customs || this.state.customs }; storeWrite(n); this.setState(o); }
+  renderVals() {
+    const A = themeAccent(this.props.accent ?? '#5CC8EE', this.state.theme);
+    const scan = (this.props.scanlines ?? true) ? '0.028' : '0';
+    const S = this.state; const set = (o) => this.setState(o);
+    const me = S.session; const lvl = ssoLevel(me); const council = lvl >= 4; const canSubmit = lvl >= 2;
+    const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
+    const goTab = (t) => () => { set({ tab: t }); top(); };
+
+    // customs visible to this viewer
+    const customs = S.customs.filter((c) => c.status === 'published' || council || (me && c.by === me.name));
+    const customRecs = customs.map((c) => ({ id: c.id, sec: 'documents', cat: c.cat, title: c.title, meta: (c.author ? 'by ' + c.author : '') + (c.status === 'pending' ? ' · pending review' : ''), author: c.author, url: BASE + 'documents-2/', custom: c }));
+    const ALL = REC.concat(customRecs);
+    const getRec = (id) => BY_ID[id] || customRecs.find((r) => r.id === id) || null;
+    const open = (id) => () => set({ reader: id, editing: false, copied: false });
+    const toRef = (r, extra) => ({ title: r.title, secLabel: SEC_LABEL[r.sec], date: extra || '', open: open(r.id) });
+
+    const navItems = [['HoloNews', 'Datapad.dc.html'], ['Temple', 'Temple.dc.html'], ['Archives', '#'], ['Residents', 'Residents.dc.html'], ['Data', 'Data.dc.html'], ['About', 'About.dc.html']];
+    const nav = navItems.map(([l, href]) => ({ label: l, href, current: l === 'Archives' ? 'page' : 'false', bg: l === 'Archives' ? A : 'linear-gradient(180deg, #E9ECF0, #B9C0C9)', fg: l === 'Archives' ? 'var(--j-onacc)' : '#1D252D' }));
+    const tabs = SECS.map(([id, label]) => ({ label, on: S.tab === id, fg: S.tab === id ? 'var(--j-hi)' : 'var(--j-muted)', line: S.tab === id ? A : 'transparent', pick: goTab(id) }));
+
+    // ----- index
+    const q = S.q.trim().toLowerCase();
+    const qAll = q ? ALL.filter((r) => (r.title + ' ' + r.meta + ' ' + r.cat).toLowerCase().includes(q)) : [];
+    const qResults = qAll.slice(0, 40).map((r) => ({ title: r.title, meta: r.meta, secLabel: SEC_LABEL[r.sec], open: open(r.id) }));
+    const personTotal = PERSON_CATS.reduce((s, c) => s + c[1], 0);
+    const docCount = DOCS.length + customs.filter((c) => c.status === 'published').length;
+    const tiles = [
+      ['history', 'History', 'Ⅰ', ERAS.length + ' ERAS', 'From the Prelude to the present day, era by era.', 'rgba(240,195,106,0.35)'],
+      ['documents', 'Documents', '§', docCount + ' DOCUMENTS', 'Lightsaber forms, essays, guides, parables and vessels.', 'rgba(92,200,238,0.35)'],
+      ['persons', 'Persons', '◇', '≈' + personTotal + ' PERSONS', 'Former members and notable figures of the Order.', 'rgba(127,224,176,0.3)'],
+      ['galaxy', 'The Galaxy', '✦', PLANETS.length + ' WORLDS · ' + POWERS.length + ' POWERS', 'Political relations, factions, planets and species.', 'rgba(185,166,242,0.35)'],
+      ['jedi', 'The Jedi Order', '⟁', JEDI.length + ' RECORDS', 'Temples, outposts, Padawan clans, corps and circles.', 'rgba(242,160,123,0.3)']
+    ].map(([id, name, glyph, count, blurb, glow]) => ({ name, glyph, count, blurb, glow, pick: goTab(id) }));
+
+    // ----- history
+    const H0 = ERAS[0][1]; const H1 = NOW_YEAR; const span = H1 - H0;
+    const pctY = (y) => ((y - H0) / span) * 100;
+    const ei = Math.max(0, Math.min(ERAS.length - 1, S.era));
+    const eraBars = ERAS.map(([n, a, b], i) => { const end = b == null ? NOW_YEAR : b; const on = i === ei;
+      return { n: String(i + 1), label: n + ', ' + a + '–' + (b == null ? 'today' : b) + ' ABY', left: pctY(a).toFixed(2), width: Math.max(0.9, pctY(end) - pctY(a) - 0.25).toFixed(2), top: i % 2 ? 34 : 4,
+        on, bg: on ? A : (i % 2 ? 'rgba(92,200,238,0.22)' : 'rgba(185,166,242,0.24)'), border: on ? A : 'var(--j-line2)', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', glow: on ? '0 0 14px ' + A : 'none', pick: () => set({ era: i }) }; });
+    const ticks = [150, 200, 250, 300, 350, 400, 450].map((y) => ({ y: String(y), left: pctY(y).toFixed(2) }));
+    const eraList = ERAS.map(([n, a, b], i) => ({ n: String(i + 1), name: n, years: a + '–' + (b == null ? 'now' : b), on: i === ei, bg: i === ei ? A : 'transparent', fg: i === ei ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => set({ era: i }) }));
+    const E = ERAS[ei]; const eEnd = E[2] == null ? NOW_YEAR + 1 : E[2] + 1;
+    const inEra = (y) => y >= E[1] && y < eEnd;
+    const jr = REC.filter((r) => r.sec === 'jedi' && r.date);
+    const founded = jr.filter((r) => r.kind === 'est' && inEra(yr(r.date))).map((r) => toRef(r, r.date));
+    const closed = jr.filter((r) => r.kind === 'dis' && inEra(yr(r.date))).map((r) => toRef(r, r.date));
+    const chron = REC.filter((r) => r.sec === 'documents' && r.y1 != null && r.y1 >= E[1] && r.y0 < eEnd).map((r) => toRef(r, r.meta));
+    const era = { n2: String(ei + 1).padStart(2, '0'), name: E[0], years: E[1] + '–' + (E[2] == null ? 'today' : E[2]) + ' ABY', span: ((E[2] == null ? NOW_YEAR : E[2]) - E[1] + 1) + ' YEARS',
+      founded, closed, chron, noFounded: !founded.length, noClosed: !closed.length, noChron: !chron.length };
+
+    // ----- documents
+    const allDocs = REC.filter((r) => r.sec === 'documents').concat(customRecs.filter((r) => r.custom.status === 'published'));
+    const docCats = ['All'].concat(DOC_CATS).map((c) => { const on = S.docCat === c; return { name: c, count: String(c === 'All' ? allDocs.length : allDocs.filter((d) => d.cat === c).length), on, bg: on ? A : 'transparent', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => set({ docCat: c }) }; });
+    const dq = S.docQ.trim().toLowerCase();
+    const shownDocs = allDocs.filter((d) => (S.docCat === 'All' || d.cat === S.docCat) && (!dq || (d.title + ' ' + (d.author || '')).toLowerCase().includes(dq)));
+    const docs = shownDocs.map((d) => ({ title: d.title, meta: d.meta || '—', catUp: d.cat.toUpperCase(), color: DOC_COLORS[d.cat] || A, open: open(d.id) }));
+    const pendingRecs = customRecs.filter((r) => r.custom.status === 'pending');
+    const pending = pendingRecs.map((r) => ({ title: r.title, meta: r.cat + (r.author ? ' · by ' + r.author : ''), open: open(r.id), canReview: council,
+      approve: () => this.persist({ customs: S.customs.map((c) => c.id === r.id ? { ...c, status: 'published' } : c) }),
+      reject: () => this.persist({ customs: S.customs.filter((c) => c.id !== r.id) }) }));
+
+    // ----- persons
+    const maxP = Math.max(...PERSON_CATS.map((c) => c[1]));
+    const personCats = PERSON_CATS.map(([name, n, , color]) => { const on = S.personCat === name;
+      return { name, countTxt: '≈' + n, pct: ((n / maxP) * 100).toFixed(1), color, on, fg: on ? 'var(--j-hi)' : 'var(--j-text2)', rowBg: on ? 'rgba(92,200,238,0.12)' : 'transparent', pick: () => set({ personCat: on ? null : name }) }; });
+    const pq = S.personQ.trim().toLowerCase();
+    const pRecs = REC.filter((r) => r.sec === 'persons' && (!S.personCat || r.cat === S.personCat) && (!pq || r.title.toLowerCase().includes(pq)));
+    const pColor = (c) => (PERSON_CATS.find((x) => x[0] === c) || [])[3] || A;
+    const persons = pRecs.map((r, i) => ({ name: r.title, cat: r.meta, color: pColor(r.cat), init: r.title.split(/[\s-]+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
+      bg: 'linear-gradient(135deg, ' + PORTRAIT_TINTS[i % PORTRAIT_TINTS.length] + ', #0E1A24)', open: open(r.id) }));
+    const catTotal = S.personCat ? PERSON_CATS.find((c) => c[0] === S.personCat)[1] : personTotal;
+    const personHead = (S.personCat ? S.personCat.toUpperCase() : 'ALL RANKS') + ' · ' + persons.length + ' SHOWN';
+    const personMore = pq ? 'Searching migrated files only. ' + Math.max(0, catTotal - pRecs.length) + ' more files are still in the WordPress archive.' : 'About ' + Math.max(0, catTotal - pRecs.length) + ' more files in this group are still in the WordPress archive and will appear here once migrated.';
+
+    // ----- galaxy (interactive map lives in GalaxyMap)
+    const gmRecords = { planets: {}, factions: {} };
+    PLANETS.forEach((p) => { gmRecords.planets[p[0]] = 'g:' + p[3]; });
+    POWERS.forEach((p) => { if (p[2]) gmRecords.factions[p[0]] = 'g:' + p[2] + ':f'; });
+    const gmFacilities = REC.filter((r) => r.sec === 'jedi' && r.planet).map((r) => ({ planet: r.planet, title: r.title, id: r.id, date: r.kind === 'dis' ? 'closed ' + r.date : 'est. ' + r.date }));
+    const grp = (label, cat) => { const items = REC.filter((r) => r.sec === 'galaxy' && r.cat === cat).map((r) => ({ title: r.title, meta: cat === 'Factions' || cat === 'Species' ? '' : r.meta, open: open(r.id) })); return { label: label.toUpperCase(), count: String(items.length), items }; };
+    const galGroups = [grp('Factions', 'Factions'), grp('Organizations', 'Organizations'), grp('Political figures', 'Political Figures'), grp('Species', 'Species')];
+
+    // ----- jedi
+    const jt = JEDI_TABS.find((t) => t[0] === S.jtab) || JEDI_TABS[0];
+    const jediTabs = JEDI_TABS.map(([id, label]) => { const on = S.jtab === id; return { label, on, bg: on ? A : 'var(--j-panel2)', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => set({ jtab: id }) }; });
+    const jediGroups = jt[2].map((g) => { const items = REC.filter((r) => r.sec === 'jedi' && r.cat === g).sort((a, b) => (yr(a.date) || 0) - (yr(b.date) || 0)).map((r) => {
+      const hist = /^Historical/.test(g); const closedF = r.kind === 'dis';
+      return { title: r.title, date: r.date ? (closedF ? 'CLOSED ' : 'EST. ') + r.date : '', status: closedF ? 'CLOSED' : hist ? 'HISTORICAL' : 'ACTIVE', color: closedF ? 'var(--j-warn)' : hist ? 'var(--j-muted)' : 'var(--j-ok)',
+        border: closedF || hist ? 'var(--j-line3)' : 'var(--j-line2)', bg: closedF || hist ? 'var(--j-panel3)' : 'var(--j-panel)', op: closedF || hist ? '0.85' : '1',
+        planet: r.planet ? (planetRec(r.planet) ? '◎ ' + r.planet + ' · on the galaxy map' : '◎ ' + r.planet) : '', hasPlanet: !!r.planet, open: open(r.id) }; });
+      return { label: g, count: String(items.length), min: g.indexOf('Clans') >= 0 ? 190 : 230, items }; });
+    const F0 = 240; const F1 = NOW_YEAR; const fp = (y) => ((y - F0) / (F1 - F0)) * 100;
+    const facs = REC.filter((r) => r.sec === 'jedi' && /Facilities/.test(r.cat) && r.date).sort((a, b) => yr(a.date) - yr(b.date));
+    const lanes = []; const facMarks = facs.map((r) => { const left = fp(yr(r.date)); let lane = 0; while (lanes[lane] != null && left - lanes[lane] < 9) lane++; lanes[lane] = left;
+      const closedF = r.kind === 'dis'; const short = r.title.replace(/ (Temple|Enclave|Praxeum|Outpost|Edifice)$/, '');
+      return { left: Math.min(97, Math.max(3, left)).toFixed(2), top: 4 + lane * 26, glyph: closedF ? '✕' : '◆', short, color: closedF ? 'var(--j-warn)' : 'var(--j-gold)', label: r.title + (closedF ? ', closed ' : ', established ') + r.date + ' ABY', open: open(r.id) }; });
+    const facH = 12 + lanes.length * 26;
+    const facTicks = [250, 300, 350, 400, 450].map((y) => ({ y: String(y), left: fp(y).toFixed(2) }));
+
+    // ----- reader
+    const R = S.reader ? getRec(S.reader) : null;
+    let rd = null;
+    if (R) {
+      const body = R.custom ? R.custom.body : (S.overrides[R.id] || '');
+      const related = [];
+      if (R.sec === 'galaxy' && R.planet) jediOn(R.planet).forEach((x) => related.push(toRef(x)));
+      if (R.sec === 'jedi') { const pr = R.planet && planetRec(R.planet); if (pr) related.push(toRef(pr)); if (R.date) { const e = eraOf(yr(R.date)); related.push(toRef(REC.find((x) => x.id === 'h:' + ERAS[e][3]))); } }
+      if (R.sec === 'history') { const e = R.era; const a = ERAS[e][1]; const b = ERAS[e][2] == null ? NOW_YEAR + 1 : ERAS[e][2] + 1;
+        jr.filter((x) => yr(x.date) >= a && yr(x.date) < b).forEach((x) => related.push(toRef(x))); }
+      if (R.sec === 'documents' && R.author && !/Parable|Unknown/.test(R.author)) REC.concat(customRecs).filter((x) => x.sec === 'documents' && x.author === R.author && x.id !== R.id && (!x.custom || x.custom.status === 'published')).forEach((x) => related.push(toRef(x)));
+      if (R.sec === 'persons') REC.filter((x) => x.sec === 'persons' && x.cat === R.cat && x.id !== R.id).forEach((x) => related.push(toRef(x)));
+      rd = { title: R.title, cat: R.cat.toUpperCase(), secLabel: SEC_LABEL[R.sec], meta: R.meta || '', url: R.url, body, hasBody: !!body.trim(), noBody: !body.trim(),
+        isPending: !!(R.custom && R.custom.status === 'pending'), related: related.slice(0, 12), hasRelated: related.length > 0 };
+    }
+    const sib = R ? ALL.filter((x) => x.sec === R.sec && (R.sec !== 'documents' || !x.custom || x.custom.status === 'published' || x.id === R.id)) : [];
+    const si = R ? sib.findIndex((x) => x.id === R.id) : -1;
+    const step = (d) => () => { if (sib.length) set({ reader: sib[(si + d + sib.length) % sib.length].id, editing: false, copied: false }); };
+    const canEditRd = !!R && !!(council || (R.custom && me && R.custom.by === me.name && R.custom.status === "pending"));
+
+    // ----- add
+    const nf = S.nf;
+    const nfReady = !!(nf.title.trim() && nf.body.trim());
+    const setNf = (k) => (ev) => set({ nf: { ...S.nf, [k]: ev.target.value } });
+
+    return {
+      footLegal: () => { try { localStorage.setItem('jedi.about.tab', 'legal'); } catch (e) {} }, footAbout: () => { try { localStorage.setItem('jedi.about.tab', 'about'); } catch (e) {} }, footRules: () => { try { localStorage.setItem('jedi.temple.tab', 'rules'); } catch (e) {} },
+      jtheme: S.theme, onTheme: (t) => { if (t !== this.state.theme) this.setState({ theme: t }); },
+      onSession: (s) => this.ssoSet(s), forceLogin: !!S.loginOpen, closeLogin: () => this.setState({ loginOpen: false }), openLoginBar: () => this.setState({ loginOpen: true, adding: false }),
+      accent: A, scan, nav, tabs, tabLabel: SECS.find((t) => t[0] === S.tab)[1], goIndex: goTab('index'),
+      tIndex: S.tab === 'index', tHistory: S.tab === 'history', tDocs: S.tab === 'documents', tPersons: S.tab === 'persons', tGalaxy: S.tab === 'galaxy', tJedi: S.tab === 'jedi',
+      totalCount: String(REC.length + customs.filter((c) => c.status === 'published').length), q: S.q, setQ: (ev) => set({ q: ev.target.value }), hasQ: !!q, qCount: String(qAll.length), qResults, qNone: !!q && !qAll.length, tiles,
+      nowEra: { name: ERAS[ERAS.length - 1][0], years: ERAS[ERAS.length - 1][1] + ' ABY – today', n: String(ERAS.length) }, eraCount: String(ERAS.length), goNowEra: () => { set({ tab: 'history', era: ERAS.length - 1 }); top(); },
+      histFrom: String(H0), nowYear: String(NOW_YEAR), eraBars, ticks, eraList, era,
+      prevEra: () => set({ era: Math.max(0, ei - 1) }), nextEra: () => set({ era: Math.min(ERAS.length - 1, ei + 1) }), eraFirst: ei === 0, eraLast: ei === ERAS.length - 1,
+      prevOp: ei === 0 ? '0.4' : '1', nextOp: ei === ERAS.length - 1 ? '0.4' : '1', openEra: open('h:' + E[3]),
+      docCats, docCatName: S.docCat === 'All' ? 'All documents' : S.docCat, docShown: String(docs.length), docQ: S.docQ, setDocQ: (ev) => set({ docQ: ev.target.value }), docs, docNone: !docs.length,
+      hasPending: pending.length > 0, pending, pendingTitle: council ? 'AWAITING COUNCIL REVIEW · ' + pending.length : 'YOUR SUBMISSIONS AWAITING REVIEW · ' + pending.length,
+      personTotal: String(personTotal), personQ: S.personQ, setPersonQ: (ev) => set({ personQ: ev.target.value }), personCats, persons, personHead, personMore,
+      gmRecords, gmFacilities, gmUser: me ? me.name : '', gmFocus: S.planet, gmOpen: (id) => open(id)(), council, galGroups,
+      jediTabs, jFac: S.jtab === 'facilities', facMarks, facH: String(facH), facTicks, jediGroups,
+      hasReader: !!rd, rd: rd || { title: '', cat: '', secLabel: '', meta: '', url: '#', body: '', hasBody: false, noBody: true, isPending: false, related: [], hasRelated: false },
+      closeReader: () => set({ reader: null, editing: false }), stop: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); },
+      rdPrev: step(-1), rdNext: step(1), copyLabel: S.copied ? 'BB CODE COPIED ✓' : 'COPY BB CODE LINK',
+      copyLink: () => { if (!R) return; const t = '[url=' + R.url + ']' + R.title + '[/url]'; try { navigator.clipboard.writeText(t); } catch (e) {} set({ copied: true }); },
+      canEditRd, editing: S.editing, notEditing: !S.editing, editText: S.editText, setEditText: (ev) => set({ editText: ev.target.value }),
+      startEdit: () => set({ editing: true, editText: rd ? rd.body : '' }), cancelEdit: () => set({ editing: false }),
+      saveEdit: () => { if (!R) return; if (R.custom) this.persist({ editing: false, customs: S.customs.map((c) => c.id === R.id ? { ...c, body: S.editText } : c) });
+        else { const o = { ...S.overrides }; if (S.editText.trim()) o[R.id] = S.editText; else delete o[R.id]; this.persist({ editing: false, overrides: o }); } },
+      adding: S.adding, openAdd: () => set({ adding: true, nf: { ...S.nf, author: S.nf.author || (me ? me.name : '') } }), closeAdd: () => set({ adding: false }),
+      addLabel: council ? 'Add a document' : 'Submit a document', canAdd: canSubmit, cantAdd: !canSubmit, signedOut: !me,
+      cantAddMsg: me ? 'Submitting to the archive opens at Knight rank. Padawans can share their writing in their journal, and their mentor can submit it for them.' : 'Sign in with your Comport account to submit a document. Knights and above can submit; the Council publishes.',
+      nf, catOptions: DOC_CATS, nfTitle: setNf('title'), nfCat: setNf('cat'), nfAuthor: setNf('author'), nfBody: setNf('body'), nfNotReady: !nfReady, submitBg: nfReady ? A : 'var(--j-muted7)',
+      submitLabel: council ? 'Publish' : 'Submit for review', addNote: council ? 'Council: publishes immediately.' : 'The Council reviews submissions before they appear.',
+      submitAdd: () => { if (!nfReady || !canSubmit) return; const c = { id: 'c:' + Date.now(), cat: nf.cat, title: nf.title.trim(), author: nf.author.trim(), body: nf.body, by: me.name, status: council ? 'published' : 'pending' };
+        this.persist({ customs: S.customs.concat([c]), adding: false, nf: { title: '', cat: nf.cat, author: '', body: '' }, tab: 'documents', docCat: 'All', reader: c.id }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

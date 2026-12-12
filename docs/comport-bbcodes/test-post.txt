@@ -1,0 +1,45 @@
+[h2]473.21 // Hostile Negotiations[/h2]
+[center][size=85][color=#8FA6B6]Galaxy · Outer Rim exchange point · [abbr=Galactic Standard Time]1500 GST[/abbr][/color][/size][/center]
+
+[comlink=Republic Liaison]Jedi, the hostages are being moved to the second exchange point. You have one standard hour.[/comlink]
+
+Dalen [action]glances at his chrono, then back to the delegation[/action]
+
+[say=#7FD3F2]"We came here to talk. Let's keep it that way."[/say]
+
+The envoy answers in his own tongue: [trans=Chalactan]You speak of talk while your Republic burns our worlds.[/trans]
+
+[holo=High Council]Proceed with caution. Do not escalate.[/holo]
+
+[tabs][slide title="Objectives"]Secure the hostage transfer.
+Keep the Volunteer Front at the table.
+[b]No[/b] lightsabers drawn unless fired upon.[/slide][slide title="Roster"]Ryss Talon · Maro Venn · Ilya Seren · Jorun Kade[/slide][/tabs]
+
+[accordion][slide title="Background"]The Volunteer Front formed at Chalacta after the pirate raids.[/slide][slide title="Known contacts"]Hatsa (leader), Urrsala (podracing circuit).[/slide][/accordion]
+
+[fieldset=Mission parameters]Type: Arc mission · Director: Kn. Dalen Corr · Length: 3 hours[/fieldset]
+
+[spoiler=Director's notes][ooc]Ryss and Maro take point. Ilya, overwatch from the gantry.[/ooc][/spoiler]
+
+The traitor is [ispoiler]the second aide[/ispoiler].
+
+[table][tr][th]Student[/th][th]Role[/th][/tr][tr][td]Ryss Talon[/td][td]Point[/td][/tr][tr][td]Ilya Seren[/td][td]Overwatch[/td][/tr][/table]
+
+[scrollbox=120]Line one of a long briefing.
+Line two.
+Line three.
+Line four.
+Line five.
+Line six.
+Line seven.
+Line eight.[/scrollbox]
+
+[font=terminal]TERMINAL READOUT 0x4F2[/font] · [font=datapad]DATAPAD TEXT[/font] · [font=serif]Serif text[/font]
+[s]struck[/s] · H[sub]2[/sub]O · 10[sup]3[/sup]
+
+[indent]An indented paragraph.[/indent]
+[right]Signed, Kn. Dalen Corr[/right]
+
+[hr]
+
+[claim]DIR2[/claim]

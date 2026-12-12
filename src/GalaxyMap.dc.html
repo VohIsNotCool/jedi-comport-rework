@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Galaxy map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+.gm-stars{background-image:radial-gradient(1px 1px at 7% 12%,#fff,transparent),radial-gradient(1px 1px at 23% 67%,#cfe,transparent),radial-gradient(1px 1px at 41% 8%,#fff,transparent),radial-gradient(1px 1px at 58% 91%,#fde,transparent),radial-gradient(1px 1px at 77% 31%,#fff,transparent),radial-gradient(1px 1px at 91% 74%,#def,transparent),radial-gradient(1.5px 1.5px at 13% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 86% 9%,#fff,transparent),radial-gradient(1px 1px at 34% 39%,#fff,transparent),radial-gradient(1px 1px at 66% 55%,#fff,transparent);background-size:230px 230px;opacity:.55}
+.gm-galaxy{background:radial-gradient(circle at 50% 50%,rgba(255,236,190,.65) 0,rgba(240,195,106,.32) 6%,rgba(185,166,242,.16) 20%,rgba(92,200,238,.09) 40%,rgba(92,200,238,.03) 58%,transparent 70%),conic-gradient(from 20deg at 50% 50%,transparent 0,rgba(127,211,242,.10) 8%,transparent 20%,rgba(185,166,242,.10) 33%,transparent 45%,rgba(127,211,242,.09) 58%,transparent 70%,rgba(185,166,242,.09) 83%,transparent 95%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+#gm-stage{container-type:inline-size}
+@container (max-width: 520px){.gm-lbl-soft{display:none}}
+body{margin:0}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 12px; box-sizing: border-box; border-radius: 4px 20px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel3); color: var(--j-text); font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; font-size: 14px; line-height: 1.5">
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<div style="position: relative; flex: 1 1 220px; min-width: 0">
+<label for="gm-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Find a world</label>
+<input id="gm-search" type="search" value="{{q}}" onInput="{{setQ}}" placeholder="Find a world… e.g. Ossus" autocomplete="off" style="width: 100%; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif">
+<sc-if value="{{hasHits}}" hint-placeholder-val="{{false}}">
+<div role="listbox" aria-label="Matching worlds" style="position: absolute; z-index: 20; left: 0; right: 0; top: 44px; padding: 4px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-panel); box-shadow: 0 10px 24px rgba(0,0,0,0.45)">
+<sc-for list="{{hits}}" as="h" hint-placeholder-count="3"><button type="button" role="option" onClick="{{h.pick}}" style="display: flex; justify-content: space-between; width: 100%; min-height: 34px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent; color: var(--j-hi); cursor: pointer; text-align: left; font: 400 14px Verdana, Geneva, sans-serif"><span>{{h.name}}</span><span style="font: 400 11px 'Share Tech Mono', monospace; color: var(--j-muted)">{{h.region}}</span></button></sc-for>
+</div>
+</sc-if>
+</div>
+<div role="group" aria-label="Map layers" style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="4"><button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid {{l.border}}; background: {{l.bg}}; color: {{l.fg}}; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.06em; cursor: pointer">{{l.label}}</button></sc-for>
+</div>
+<div role="group" aria-label="Zoom" style="display: flex; align-items: center; border: 1px solid var(--j-line2); border-radius: 4px; overflow: hidden">
+<button type="button" onClick="{{zoomOut}}" aria-label="Zoom out" style="width: 36px; height: 36px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 48px; text-align: center; font: 400 12px 'Share Tech Mono', monospace; color: var(--j-muted)">{{zoomTxt}}</span>
+<button type="button" onClick="{{zoomIn}}" aria-label="Zoom in" style="width: 36px; height: 36px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 18px; cursor: pointer">+</button>
+<button type="button" onClick="{{resetView}}" aria-label="Reset view" style="height: 36px; padding: 0 10px; border: 0; border-left: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">RESET</button>
+</div>
+<sc-if value="{{canDraw}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{toggleEdit}}" aria-pressed="{{editMap}}" style="min-height: 38px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-gold); background: {{editBg}}; color: {{editFg}}; font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{editLabel}}</button></sc-if>
+</div>
+
+<sc-if value="{{showEditBar}}" hint-placeholder-val="{{false}}">
+<div role="region" aria-label="Map editor" style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-gold); background: rgba(240,195,106,0.07)">
+<span style="font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; color: var(--j-gold)">MAP EDITOR</span>
+<div role="group" aria-label="Editing tool" style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{tools}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-gold); background: {{t.bg}}; color: {{t.fg}}; font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">{{t.label}}</button></sc-for></div>
+<span style="flex: 1 1 220px; font-size: 12px; color: var(--j-comtext2)">{{editHint}}</span>
+<sc-if value="{{resetNotConfirming}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{askReset}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">RESET MAP</button></sc-if>
+<sc-if value="{{resetConfirming}}" hint-placeholder-val="{{false}}"><span style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center"><span style="font-size: 12px; color: var(--j-warn)">Restore default worlds, hyperlanes and territory?</span><button type="button" onClick="{{doReset}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 0; background: var(--j-warn); color: var(--j-onacc); font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">YES, RESET</button><button type="button" onClick="{{cancelReset}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">KEEP</button></span></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{drawing}}" hint-placeholder-val="{{false}}">
+<div role="region" aria-label="Drawing on the map" style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-gold); background: rgba(240,195,106,0.07)">
+<span style="font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; color: var(--j-gold)">{{drawTitle}}</span>
+<sc-if value="{{drawTerr}}" hint-placeholder-val="{{true}}"><div role="group" aria-label="Faction" style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{drawFactions}}" as="f" hint-placeholder-count="8"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" title="{{f.name}}" style="min-height: 30px; padding: 0 8px; border-radius: 4px; border: 2px solid {{f.ring}}; background: {{f.bg}}; color: {{f.fg}}; font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">{{f.ab}}</button></sc-for></div></sc-if>
+<input type="text" value="{{draftLabel}}" onInput="{{setDraftLabel}}" placeholder="{{draftPh}}" aria-label="Name for the new shape" style="flex: 1 1 180px; min-width: 0; height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif">
+<span style="font-size: 12px; color: var(--j-comtext2)">{{drawHint}}</span>
+<span style="display: flex; gap: 4px">
+<button type="button" onClick="{{undoPoint}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">UNDO</button>
+<button type="button" onClick="{{cancelDraw}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">CANCEL</button>
+<button type="button" onClick="{{finishDraw}}" style="min-height: 32px; padding: 0 12px; border-radius: 4px; border: 0; background: {{finishBg}}; color: var(--j-onacc); font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">FINISH</button>
+</span>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 999 1 540px; min-width: 0">
+<div id="gm-stage" role="application" aria-label="Galaxy map. Drag to pan; use the zoom buttons; select a world to open its dossier. In edit mode, drag worlds and points to move them." onPointerDown="{{pDown}}" onPointerMove="{{pMove}}" onPointerUp="{{pUp}}" onPointerLeave="{{pUp}}" onDoubleClick="{{dbl}}" style="position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 6px 22px 6px 22px; border: 1px solid var(--j-line2); background: radial-gradient(ellipse at 50% 46%, #141533 0%, #070912 70%); touch-action: none; cursor: {{cursor}}; user-select: none">
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: translate({{tx}}px, {{ty}}px) scale({{s}}); transform-origin: 0 0">
+<div class="gm-stars" aria-hidden="true" style="position: absolute; inset: 0"></div>
+<div class="gm-galaxy" aria-hidden="true" style="position: absolute; left: 6%; top: 4%; width: 88%; height: 88%; border-radius: 50%"></div>
+<svg viewBox="0 0 1000 1000" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<sc-for list="{{rings}}" as="r" hint-placeholder-count="7"><circle cx="500" cy="450" r="{{r.r}}" fill="none" style="stroke: rgba(185,196,230,0.22)" stroke-width="1.2" stroke-dasharray="4 6"></circle><text x="500" y="{{r.ly}}" text-anchor="middle" style="fill: rgba(200,210,235,0.45); font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 2px">{{r.label}}</text></sc-for>
+<text x="70" y="250" style="fill: rgba(185,166,242,0.55); font: 400 13px 'Share Tech Mono', monospace; letter-spacing: 3px">UNKNOWN REGIONS</text>
+<sc-if value="{{showGrid}}" hint-placeholder-val="{{false}}"><sc-for list="{{gridLines}}" as="g" hint-placeholder-count="20"><line x1="{{g.x1}}" y1="{{g.y1}}" x2="{{g.x2}}" y2="{{g.y2}}" style="stroke: rgba(127,211,242,0.12)" stroke-width="1"></line><text x="{{g.tx}}" y="{{g.ty}}" text-anchor="middle" style="fill: rgba(127,211,242,0.45); font: 400 10px 'Share Tech Mono', monospace">{{g.t}}</text></sc-for></sc-if>
+<sc-if value="{{showLanes}}" hint-placeholder-val="{{true}}"><sc-for list="{{lanes}}" as="l" hint-placeholder-count="4"><path d="{{l.d}}" fill="none" style="stroke: {{l.color}}; stroke-width: {{l.sw}}; stroke-dasharray: {{l.dash}}; stroke-linecap: round; vector-effect: non-scaling-stroke"></path><text x="{{l.lx}}" y="{{l.ly}}" style="fill: {{l.color}}; font: 400 {{l.fs}}px 'Share Tech Mono', monospace; letter-spacing: 1px; paint-order: stroke; stroke: rgba(4,6,12,0.8); stroke-width: 2px">{{l.name}}</text></sc-for></sc-if>
+<sc-if value="{{showTerr}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{terrs}}" as="t" hint-placeholder-count="8">
+<polygon points="{{t.points}}" onClick="{{t.pick}}" style="fill: {{t.fill}}; stroke: {{t.color}}; stroke-width: {{t.sw}}; stroke-dasharray: {{t.dash}}; opacity: {{t.op}}; cursor: pointer; pointer-events: {{t.pe}}"></polygon>
+<text x="{{t.cx}}" y="{{t.cy}}" text-anchor="middle" style="fill: {{t.color}}; font: 700 {{t.fs}}px 'Chakra Petch', sans-serif; letter-spacing: 1px; opacity: {{t.op}}; pointer-events: none; paint-order: stroke; stroke: rgba(4,6,12,0.85); stroke-width: 3px; text-anchor: middle">{{t.label}}</text>
+</sc-for>
+</sc-if>
+<sc-for list="{{relLines}}" as="r" hint-placeholder-count="0"><line x1="{{r.x1}}" y1="{{r.y1}}" x2="{{r.x2}}" y2="{{r.y2}}" style="stroke: {{r.color}}; stroke-width: 3; stroke-dasharray: {{r.dash}}; stroke-linecap: round; vector-effect: non-scaling-stroke"></line><text x="{{r.mx}}" y="{{r.my}}" text-anchor="middle" style="fill: {{r.color}}; font: 700 {{r.fs}}px 'Share Tech Mono', monospace; text-anchor: middle; paint-order: stroke; stroke: rgba(4,6,12,0.9); stroke-width: 3px">{{r.label}}</text></sc-for>
+<sc-if value="{{hasDraftLine}}" hint-placeholder-val="{{false}}"><path d="{{draftPath}}" fill="none" style="stroke: {{draftColor}}; stroke-width: 3; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke"></path></sc-if><sc-if value="{{drawing}}" hint-placeholder-val="{{false}}"><sc-if value="{{hasDraftPoly}}" hint-placeholder-val="{{false}}"><polygon points="{{draftPoints}}" style="fill: {{draftFill}}; stroke: {{draftColor}}; stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke"></polygon></sc-if><sc-for list="{{draftDots}}" as="d" hint-placeholder-count="3"><circle cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" style="fill: {{draftColor}}; stroke: #05070D; stroke-width: 1; vector-effect: non-scaling-stroke"></circle></sc-for></sc-if>
+</svg>
+<sc-for list="{{dots}}" as="p" hint-placeholder-count="30">
+<button type="button" onClick="{{p.pick}}" onPointerDown="{{p.down}}" aria-label="{{p.aria}}" aria-pressed="{{p.on}}" style="position: absolute; left: {{p.x}}%; top: {{p.y}}%; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; background: transparent; cursor: {{p.cur}}; transform: scale({{invS}}); pointer-events: {{dotPe}}; display: flex; align-items: center; justify-content: center">
+<span style="width: {{p.size}}px; height: {{p.size}}px; border-radius: {{p.shape}}; background: {{p.color}}; border: 2px solid {{p.ring}}; box-shadow: {{p.glow}}; transform: rotate({{p.rot}})"></span>
+<sc-if value="{{p.showLabel}}" hint-placeholder-val="{{false}}"><span class="{{p.lblClass}}" style="pointer-events: none; position: absolute; left: 20px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.04em; color: {{p.labelFg}}; text-shadow: 0 0 4px #000, 0 0 2px #000">{{p.name}}</span></sc-if>
+</button>
+</sc-for>
+<sc-for list="{{handles}}" as="h" hint-placeholder-count="0"><button type="button" onPointerDown="{{h.down}}" onClick="{{h.pick}}" aria-label="{{h.aria}}" style="position: absolute; left: {{h.x}}%; top: {{h.y}}%; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border: 0; background: transparent; cursor: move; transform: scale({{invS}}); display: flex; align-items: center; justify-content: center; touch-action: none"><span style="width: {{h.size}}px; height: {{h.size}}px; border-radius: {{h.radius}}; background: {{h.bg}}; border: 2px solid {{h.border}}; box-shadow: 0 0 0 1px rgba(255,255,255,0.5)"></span></button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font: 400 11px 'Share Tech Mono', monospace; color: var(--j-muted)">
+<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 9px; height: 9px; transform: rotate(45deg); background: #F0C36A"></span>JEDI FACILITY</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F42"></span>ACTIVE INTEL</span>
+<span>POSITIONS ARE APPROXIMATE</span>
+</div>
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div role="tablist" aria-label="Map panels" style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{ptabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex: 1 1 auto; min-height: 38px; padding: 0 10px; border-radius: 4px 10px 4px 4px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{t.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{tabDossier}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{noSel}}" hint-placeholder-val="{{false}}"><div style="padding: 16px; border-radius: 4px 16px 4px 4px; border: 1px dashed var(--j-line2); background: var(--j-inset); color: var(--j-muted)">Select a world on the map, or search for one, to open its dossier: who controls it, the Order's presence there, news and journal activity, and current intel.<sc-if value="{{editMap}}" hint-placeholder-val="{{false}}"> In edit mode, select a hyperlane point or a territory to edit it here.</sc-if></div></sc-if>
+<sc-if value="{{hasPlanet}}" hint-placeholder-val="{{true}}">
+<section style="border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line2); background: repeating-linear-gradient(0deg, rgba(127,211,242,0.04) 0 1px, transparent 1px 3px), var(--j-holobg); overflow: hidden">
+<div style="padding: 12px 14px; border-bottom: 1px solid var(--j-line)">
+<div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.14em; color: var(--j-muted)">WORLD DOSSIER · GRID {{pl.grid}}</div>
+<h3 style="margin: 2px 0 2px; font: 700 24px 'Chakra Petch', sans-serif; letter-spacing: 0.04em; color: var(--j-hi)">{{pl.name}}</h3>
+<div style="font-size: 13px; color: var(--j-text2)">{{pl.region}}</div>
+</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{editWorld}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 4px; border: 1px dashed var(--j-gold); background: rgba(240,195,106,0.05)">
+<div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: var(--j-muted); color: var(--j-gold)">EDIT WORLD · DRAG IT ON THE MAP TO MOVE IT</div>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--j-text2)">Name<input type="text" value="{{pl.name}}" onInput="{{pl.setName}}" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--j-text2)">Region<select onChange="{{pl.setRegion}}" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"><sc-for list="{{pl.regions}}" as="r" hint-placeholder-count="3"><option value="{{r.value}}" selected="{{r.selected}}">{{r.label}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--j-text2)">Listed affiliation (used when no territory covers it)<input type="text" value="{{pl.aff}}" onInput="{{pl.setAff}}" placeholder="e.g. Independent" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--j-text2)">Other names for news and journal matching (comma separated)<input type="text" value="{{pl.alias}}" onInput="{{pl.setAlias}}" placeholder="e.g. Mon Calamari" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"></label>
+<div><sc-if value="{{pl.notConfirming}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{pl.askDel}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-warn2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">DELETE WORLD</button></sc-if><sc-if value="{{pl.confirming}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{pl.del}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 0; background: var(--j-warn); color: var(--j-onacc); font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">YES, DELETE {{pl.name}}</button></sc-if></div>
+</div>
+</sc-if>
+<div><div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: var(--j-muted)">CONTROL</div><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><sc-for list="{{pl.control}}" as="c" hint-placeholder-count="1"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 3px; border: 1px solid {{c.color}}; color: var(--j-hi); font-size: 13px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{c.color}}"></span>{{c.name}}</span></sc-for></div><sc-if value="{{pl.contested}}" hint-placeholder-val="{{false}}"><div style="margin-top: 4px; font-size: 12px; color: var(--j-warn)">Contested: claimed by more than one power.</div></sc-if></div>
+<sc-if value="{{pl.hasJedi}}" hint-placeholder-val="{{true}}"><div><div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: var(--j-gold)">THE ORDER HERE</div><sc-for list="{{pl.jedi}}" as="j" hint-placeholder-count="1"><button type="button" onClick="{{j.open}}" style="display: block; padding: 3px 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-gold); font: 600 14px 'Chakra Petch', sans-serif">◆ {{j.title}} <span style="font: 400 11px 'Share Tech Mono', monospace; color: var(--j-muted)">{{j.date}}</span></button></sc-for></div></sc-if>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: #F2785F">CURRENT INTEL</span><span style="font: 400 11px 'Share Tech Mono', monospace; color: var(--j-muted2)">{{pl.intelCount}}</span></div>
+<sc-for list="{{pl.intel}}" as="n" hint-placeholder-count="1"><div style="margin-top: 6px; padding: 8px 10px; border-left: 3px solid #F2785F; background: rgba(242,120,95,0.07); font-size: 13px"><div style="font: 400 11px 'Share Tech Mono', monospace; color: var(--j-muted)">{{n.date}} · {{n.by}}</div><div style="color: var(--j-text); white-space: pre-wrap">{{n.text}}</div><sc-if value="{{n.canDel}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{n.del}}" style="margin-top: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--j-warn2); font: 400 11px 'Share Tech Mono', monospace">REMOVE</button></sc-if></div></sc-for>
+<sc-if value="{{pl.noIntel}}" hint-placeholder-val="{{false}}"><div style="margin-top: 4px; font-size: 13px; color: var(--j-muted2)">Nothing reported.</div></sc-if>
+<sc-if value="{{canDraw}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 6px; margin-top: 8px"><input type="text" value="{{intelDraft}}" onInput="{{setIntel}}" placeholder="Add intel, e.g. Blockade reported in orbit" aria-label="New intel for this world" style="flex: 1; min-width: 0; height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"><button type="button" onClick="{{addIntel}}" style="min-height: 34px; padding: 0 10px; border-radius: 4px; border: 0; background: #F2785F; color: #1A0905; font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">POST</button></div></sc-if>
+</div>
+<div><div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: var(--j-link)">HOLONEWS</div><sc-for list="{{pl.news}}" as="a" hint-placeholder-count="1"><a href="Datapad.dc.html" style="display: block; padding: 3px 0; font-size: 13px"><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-muted)">{{a.date}}</span> {{a.title}}</a></sc-for><sc-if value="{{pl.noNews}}" hint-placeholder-val="{{false}}"><div style="font-size: 13px; color: var(--j-muted2)">No HoloNews mentions this world yet.</div></sc-if></div>
+<div><div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: var(--j-violet)">FROM MEMBERS' JOURNALS</div><sc-for list="{{pl.journals}}" as="a" hint-placeholder-count="1"><a href="Journals.dc.html" onClick="{{a.go}}" style="display: block; padding: 3px 0; font-size: 13px"><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-muted)">{{a.date}}</span> {{a.title}} <span style="color: var(--j-muted)">· {{a.owner}}</span></a></sc-for><sc-if value="{{pl.noJournals}}" hint-placeholder-val="{{false}}"><div style="font-size: 13px; color: var(--j-muted2)">No journal entries mention it.</div></sc-if></div>
+<sc-if value="{{pl.hasRecord}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{pl.openRecord}}" style="min-height: 40px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Open the archive record</button></sc-if>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{hasTerr}}" hint-placeholder-val="{{false}}">
+<section style="border-radius: 4px 16px 4px 4px; border: 1px solid {{tt.color}}; background: var(--j-panel); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.14em; color: var(--j-muted)">TERRITORY</div>
+<h3 style="margin: 0; font: 700 20px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{tt.label}}</h3>
+<div style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--j-text2)"><span style="width: 12px; height: 12px; border-radius: 2px; background: {{tt.color}}"></span>{{tt.faction}}</div>
+<div style="font-size: 13px; color: var(--j-text2)">Worlds inside: {{tt.worlds}}</div>
+<sc-if value="{{editTerr}}" hint-placeholder-val="{{false}}">
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--j-text2)">Name<input type="text" value="{{tt.rawLabel}}" onInput="{{tt.setLabel}}" placeholder="e.g. Si'Klaata Cluster" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 12px; color: var(--j-comtext2)">{{tt.corners}}. Drag the square handles to reshape.</span><button type="button" onClick="{{tt.addCorner}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">+ CORNER</button><sc-if value="{{tt.canRemoveCorner}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{tt.removeCorner}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">− LAST CORNER</button></sc-if></div>
+</sc-if>
+<sc-if value="{{canDraw}}" hint-placeholder-val="{{true}}">
+<div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: var(--j-muted)">REASSIGN TO</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{tt.factions}}" as="f" hint-placeholder-count="8"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" title="{{f.name}}" style="min-height: 30px; padding: 0 8px; border-radius: 4px; border: 2px solid {{f.ring}}; background: {{f.bg}}; color: {{f.fg}}; font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">{{f.ab}}</button></sc-for></div>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--j-text2); cursor: pointer"><input type="checkbox" checked="{{tt.contested}}" onChange="{{tt.toggleContested}}" style="width: 16px; height: 16px; accent-color: {{tt.color}}">Mark as contested (dashed border)</label>
+<div style="display: flex; gap: 6px">
+<sc-if value="{{tt.confirming}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{tt.del}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 0; background: var(--j-warn); color: var(--j-onacc); font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">YES, DELETE</button></sc-if>
+<sc-if value="{{tt.notConfirming}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{tt.askDel}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line8); background: transparent; color: var(--j-warn2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">DELETE TERRITORY</button></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{hasLane}}" hint-placeholder-val="{{false}}">
+<section style="border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-gold); background: var(--j-panel); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font: 400 11px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: var(--j-muted)">HYPERLANE · {{ll.points}}</div>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--j-text2)">Name<input type="text" value="{{ll.name}}" onInput="{{ll.setName}}" style="height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"></label>
+<div style="font-size: 12px; color: var(--j-comtext2)">Drag the gold points to reroute it. {{ll.selPt}}.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" onClick="{{ll.addBend}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">+ BEND</button><button type="button" onClick="{{ll.extend}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">EXTEND END</button><sc-if value="{{ll.canDelPoint}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{ll.delPoint}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">DELETE POINT</button></sc-if></div>
+<div><sc-if value="{{ll.notConfirming}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{ll.askDel}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-warn2); font: 600 11px 'Share Tech Mono', monospace; cursor: pointer">DELETE HYPERLANE</button></sc-if><sc-if value="{{ll.confirming}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{ll.del}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 0; background: var(--j-warn); color: var(--j-onacc); font: 700 11px 'Share Tech Mono', monospace; cursor: pointer">YES, DELETE</button></sc-if></div>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{tabFactions}}" hint-placeholder-val="{{false}}">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{factions}}" as="f" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 4px 12px 4px 4px; border: 1px solid {{f.border}}; background: {{f.bg}}">
+<button type="button" onClick="{{f.toggle}}" aria-pressed="{{f.visible}}" aria-label="Show {{f.name}} on the map" title="Show or hide" style="flex: none; width: 22px; height: 22px; border-radius: 4px; border: 2px solid {{f.color}}; background: {{f.swatch}}; cursor: pointer"></button>
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex: 1; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--j-text)"><span style="display: block; font: 700 14px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{f.name}}</span><span style="font: 400 11px 'Share Tech Mono', monospace; color: var(--j-muted)">{{f.stats}}</span></button>
+<sc-if value="{{f.hasRecord}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{f.openRecord}}" aria-label="Open the archive record for {{f.name}}" title="Archive record" style="flex: none; width: 30px; height: 30px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-link); cursor: pointer">»</button></sc-if>
+</div>
+</sc-for>
+<p style="margin: 4px 0 0; font-size: 12px; color: var(--j-muted)">Select a power to light up its territory and draw its alliances and tensions on the map.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{tabRelations}}" hint-placeholder-val="{{false}}">
+<section style="padding: 8px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel); overflow-x: auto">
+<table style="border-collapse: separate; border-spacing: 2px; width: 100%; table-layout: fixed; font: 400 10px 'Share Tech Mono', monospace">
+<thead><tr><th scope="col" style="width: 34px"></th><sc-for list="{{relCols}}" as="c" hint-placeholder-count="8"><th scope="col" title="{{c.name}}" style="padding: 2px 0; font-weight: 400; color: {{c.color}}">{{c.ab}}</th></sc-for></tr></thead>
+<tbody>
+<sc-for list="{{relRows}}" as="r" hint-placeholder-count="8">
+<tr><th scope="row" title="{{r.name}}" style="padding-right: 4px; text-align: left; font-weight: 400; color: {{r.color}}">{{r.ab}}</th>
+<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="8"><td style="padding: 0"><button type="button" onClick="{{x.cycle}}" disabled="{{x.locked}}" title="{{x.title}}" aria-label="{{x.title}}" style="width: 100%; min-width: 0; height: 28px; padding: 0; border: 0; border-radius: 3px; background: {{x.bg}}; color: var(--j-hi); font: 700 11px 'Share Tech Mono', monospace; cursor: {{x.cursor}}">{{x.t}}</button></td></sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--j-muted)"><sc-for list="{{relLegend}}" as="l" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{l.bg}}"></span>{{l.label}}</span></sc-for></div>
+<p style="margin: 8px 0 0; font-size: 12px; color: var(--j-muted)">{{relHint}}</p>
+</section>
+</sc-if>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"records":{"editor":null,"tsType":"any"},"facilities":{"editor":null,"tsType":"any"},"canEdit":{"editor":"boolean","default":true},"user":{"editor":null,"tsType":"string"},"focus":{"editor":null,"tsType":"string"},"onOpen":{"editor":null,"tsType":"any"},"accent":{"editor":"color","default":"#5CC8EE"},"$preview":{"width":1300,"height":1000}}'>
+
+const GAL_KEY = 'jedi.galaxy.v1';
+const NEWS_KEY = 'jedi.news.v1';
+const JOURNAL_KEY = 'jedi.journal.v1';
+const CX = 500, CY = 450;
+
+// [code, name, colour]
+const POWERS = [['GR', 'Galactic Republic', '#4FA3FF'], ['GE', 'Galactic Empire', '#E05A5A'], ['HS', 'Hutt Space', '#E0A040'], ['CA', 'Chiss Ascendancy', '#5FD0C0'],
+  ['MS', 'Mandalorian Space', '#C08AFF'], ['HAC', 'Hapes Consortium', '#F28AC0'], ['LSS', 'League of Sovereign Systems', '#7FE0B0'], ['TTE', 'The Third Estate', '#F2D06A']];
+const REL0 = ['-ATNNNAT', 'A-NNNNNN', 'TN-NNNTN', 'NNN-NNNN', 'NNNN-NNN', 'NNNNN-NN', 'ANTNNN-T', 'TNNNNNT-'];
+const STANCE = { A: ['Allied', 'rgba(127,224,176,0.55)', '#7FE0B0', ''], T: ['Tense', 'rgba(240,195,106,0.5)', '#F0C36A', '8 6'], N: ['Neutral', 'rgba(143,166,182,0.18)', '#8FA6B6', ''], E: ['Hostile', 'rgba(242,120,100,0.6)', '#F2785F', '3 5'] };
+const CYCLE = { N: 'A', A: 'T', T: 'E', E: 'N' };
+
+// [name, x, y, region, listed affiliation, search alias]
+const WORLDS = [
+  ['Coruscant', 500, 420, 'Core Worlds', 'Galactic Republic'], ['Corellia', 545, 470, 'Core Worlds', ''], ['Alderaan', 535, 440, 'Core Worlds', 'Destroyed'],
+  ['Kuat', 560, 432, 'Core Worlds', ''], ['Fondor', 585, 405, 'Colonies', 'Galactic Republic'], ['Arkania', 455, 370, 'Colonies', ''],
+  ['Bacrana', 640, 380, 'Expansion Region', 'Galactic Republic'], ['Mikkia', 380, 520, 'Expansion Region', ''],
+  ['Balamak', 660, 560, 'Mid Rim', 'Galactic Republic'], ['Bothawui', 720, 600, 'Mid Rim', 'Bothan Clans'], ['Kashyyyk', 690, 430, 'Mid Rim', ''],
+  ['Naboo', 585, 730, 'Mid Rim', ''], ['Nar Shaddaa', 765, 650, 'Mid Rim', ''], ['Radra IV', 330, 640, 'Mid Rim', 'Galactic Republic'], ['Vellity', 420, 175, 'Mid Rim', ''],
+  ['Alzoc III', 300, 820, 'Outer Rim', ''], ['Bastion', 840, 240, 'Outer Rim', 'Fel Empire'], ['Dac', 880, 330, 'Outer Rim', '', 'Mon Calamari'],
+  ['Dantooine', 470, 90, 'Outer Rim', 'Galactic Republic'], ['Eriadu', 520, 840, 'Outer Rim', 'Galactic Republic'], ['Hoth', 420, 880, 'Outer Rim', 'Unaligned'],
+  ['Bespin', 455, 905, 'Outer Rim', ''], ['Lyta', 230, 520, 'Outer Rim', 'Galactic Republic'], ['Mandalore', 720, 140, 'Outer Rim', 'Mandalore'],
+  ['Morgania', 820, 760, 'Outer Rim', 'Independent'], ['Mygeeto', 870, 200, 'Outer Rim', 'Galactic Empire'], ['Ossus', 900, 520, 'Outer Rim', ''],
+  ['Rannon', 790, 820, 'Outer Rim', 'Independent'], ['The Kingdom of Tamurin', 150, 700, 'Outer Rim', '', 'Tamurin'], ['Vanqor', 610, 920, 'Outer Rim', ''],
+  ['Yavin IV', 930, 400, 'Outer Rim', '', 'Yavin'], ['Lorrd', 330, 160, 'Outer Rim', ''], ['Mirial', 230, 330, 'Outer Rim', ''], ['Vohai', 940, 640, 'Outer Rim', ''],
+  ['Duneeden', 300, 250, 'Outer Rim', ''], ['Taloraan', 360, 905, 'Outer Rim', ''], ['Cotellier', 690, 860, 'Outer Rim', ''],
+  ['Csilla', 90, 470, 'Unknown Regions', 'Chiss Ascendancy'], ['Ilum', 130, 330, 'Unknown Regions', ''], ['Lvcam', 70, 600, 'Unknown Regions', 'Unaligned'], ['Lwhekk', 120, 700, 'Unknown Regions', '']
+];
+const RINGS = [['DEEP CORE', 40], ['CORE', 75], ['COLONIES', 115], ['INNER RIM', 160], ['EXPANSION', 210], ['MID RIM', 300], ['OUTER RIM', 430]];
+const LANES = [
+  ['Perlemian Trade Route', 'M 500 420 Q 700 330 900 520', 760, 380], ['Corellian Run', 'M 500 420 Q 560 640 600 960', 585, 640],
+  ['Hydian Way', 'M 760 50 Q 680 480 620 960', 690, 300], ['Rimma Trade Route', 'M 560 470 Q 470 650 520 960', 470, 700]
+];
+const SEED_TERR = [
+  { id: 't1', f: 'GR', label: 'Republic Core', points: [[380, 300], [560, 250], [680, 330], [700, 470], [620, 560], [480, 600], [340, 560], [300, 430]] },
+  { id: 't2', f: 'GE', label: 'Imperial Remnant', points: [[790, 170], [900, 150], [950, 260], [880, 300], [800, 280]] },
+  { id: 't3', f: 'HS', label: 'Hutt Space', points: [[720, 590], [820, 560], [860, 660], [780, 720], [700, 680]] },
+  { id: 't4', f: 'CA', label: 'Chiss Ascendancy', points: [[40, 380], [150, 360], [170, 520], [120, 620], [40, 580]] },
+  { id: 't5', f: 'MS', label: 'Mandalorian Space', points: [[660, 80], [780, 70], [800, 170], [700, 200]] },
+  { id: 't6', f: 'HAC', label: 'Hapes Cluster', points: [[580, 190], [640, 180], [650, 240], [590, 250]] },
+  { id: 't7', f: 'LSS', label: 'League worlds', points: [[740, 740], [860, 720], [880, 850], [760, 870]] },
+  { id: 't8', f: 'TTE', label: 'Third Estate', points: [[200, 640], [300, 620], [320, 740], [220, 780]] }
+];
+const SEED_NOTES = {
+  Ossus: [{ id: 'i1', date: '473.20', by: 'Council (sample)', text: 'Temple sensors report heavy freighter traffic along the Perlemian approach. Knights on rotation are asked to log patrols.' }],
+  'Nar Shaddaa': [{ id: 'i2', date: '473.16', by: 'Council (sample)', text: 'Hutt-backed pirate crews are recruiting openly on the promenade levels.' }]
+};
+const LAYERS = [['terr', 'Territory'], ['lanes', 'Hyperlanes'], ['grid', 'Grid'], ['labels', 'All names']];
+const GRID_COLS = 'ABCDEFGHIJKLMNOPQRSTU';
+
+const REGIONS = ['Deep Core', 'Core Worlds', 'Colonies', 'Inner Rim', 'Expansion Region', 'Mid Rim', 'Outer Rim', 'Wild Space', 'Unknown Regions'];
+// quadratic seed lanes -> three editable points (start, curve midpoint, end)
+const laneSeed = () => LANES.map(([name, d], i) => { const n = d.match(/-?\d+(\.\d+)?/g).map(Number); const [x0, y0, cx, cy, x1, y1] = n;
+  return { id: 'l' + (i + 1), name, points: [[x0, y0], [Math.round(0.25 * x0 + 0.5 * cx + 0.25 * x1), Math.round(0.25 * y0 + 0.5 * cy + 0.25 * y1)], [x1, y1]] }; });
+const worldSeed = () => WORLDS.map((w, i) => ({ id: 'w' + (i + 1), name: w[0], x: w[1], y: w[2], region: w[3], aff: w[4] || '', alias: w[5] || '', orig: w[0] }));
+const galLoad = () => { let v = null; try { v = JSON.parse(localStorage.getItem(GAL_KEY) || 'null'); } catch (e) {}
+  if (!v || !Array.isArray(v.territories)) v = { territories: SEED_TERR.map((t) => ({ ...t, points: t.points.map((p) => p.slice()) })), relations: REL0.slice(), notes: JSON.parse(JSON.stringify(SEED_NOTES)) };
+  if (!Array.isArray(v.worlds)) v.worlds = worldSeed();
+  if (!Array.isArray(v.lanes)) v.lanes = laneSeed();
+  return v; };
+const galSave = (g) => { try { localStorage.setItem(GAL_KEY, JSON.stringify(g)); } catch (e) {} };
+const readJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const inPoly = (x, y, pts) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i]; const [xj, yj] = pts[j];
+  if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+const centroid = (pts) => { let x = 0, y = 0; pts.forEach((p) => { x += p[0]; y += p[1]; }); return [x / pts.length, y / pts.length]; };
+const area = (pts) => { let a = 0; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] + pts[i][0]) * (pts[j][1] - pts[i][1]); return Math.abs(a / 2); };
+const gridOf = (x, y) => GRID_COLS[Math.max(0, Math.min(20, Math.floor(x / (1000 / 21))))] + '-' + (Math.max(0, Math.min(20, Math.floor(y / (1000 / 21)))) + 1);
+const P = (n) => POWERS.findIndex((p) => p[0] === n);
+const colorOf = (f) => (POWERS[P(f)] || ['', '', '#8FA6B6'])[2];
+const nameOf = (f) => (POWERS[P(f)] || ['', f])[1];
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const mentions = (text, w) => { const keys = [w.name].concat(w.alias ? w.alias.split(',').map((a) => a.trim()).filter(Boolean) : []);
+  return keys.some((k) => new RegExp('\\b' + esc(k) + '\\b', 'i').test(text || '')); };
+const uid = () => Math.random().toString(36).slice(2, 9);
+const today = () => '473.21';
+const clamp = (v) => Math.max(0, Math.min(1000, Math.round(v)));
+// smooth curve through points (Catmull-Rom -> cubic Bézier)
+const smooth = (pts) => { if (pts.length < 2) return ''; let d = 'M ' + pts[0][0] + ' ' + pts[0][1];
+  for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i]; const p1 = pts[i]; const p2 = pts[i + 1]; const p3 = pts[i + 2] || p2;
+    d += ' C ' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ', ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ', ' + p2[0] + ' ' + p2[1]; }
+  return d; };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const g = galLoad();
+    const f = props.focus ? g.worlds.find((w) => w.name === props.focus) : null;
+    this.state = { g, sel: f ? f.id : null, selT: null, selL: null, selPt: null, selF: null, tab: 'dossier', s: 1, tx: 0, ty: 0, q: '',
+      layers: { terr: true, lanes: true, grid: false, labels: false }, hidden: {}, edit: false, tool: 'move', drawing: false, drawKind: 'terr', draft: [], draftF: 'GR', draftLabel: '',
+      intelDraft: '', confirmT: false, confirmW: false, confirmL: false, confirmReset: false };
+    this.drag = null; this.moved = false; this.item = null;
+  }
+  save(g) { galSave(g); this.setState({ g }); }
+  stage() { try { return document.getElementById('gm-stage').getBoundingClientRect(); } catch (e) { return { left: 0, top: 0, width: 800, height: 800 }; } }
+  clampView(s, tx, ty) { const r = this.stage(); const W = r.width || 800; const H = r.height || 800;
+    s = Math.max(1, Math.min(6, s)); return { s, tx: Math.min(0, Math.max(W - W * s, tx)), ty: Math.min(0, Math.max(H - H * s, ty)) }; }
+  zoomAt(f, px, py) { const S = this.state; const r = this.stage(); if (px == null) { px = r.width / 2; py = r.height / 2; }
+    const s2 = Math.max(1, Math.min(6, S.s * f)); const k = s2 / S.s; this.setState(this.clampView(s2, px - (px - S.tx) * k, py - (py - S.ty) * k)); }
+  focusOn(w) { const r = this.stage(); const W = r.width || 800; const H = r.height || 800; const s = Math.max(this.state.s, 2.4);
+    this.setState({ sel: w.id, selT: null, selL: null, tab: 'dossier', q: '', ...this.clampView(s, W / 2 - (w.x / 1000) * W * s, H / 2 - (w.y / 1000) * H * s) }); }
+  toMap(e) { const r = this.stage(); const S = this.state; return [clamp((((e.clientX - r.left) - S.tx) / S.s) * 1000 / r.width), clamp((((e.clientY - r.top) - S.ty) / S.s) * 1000 / r.height)]; }
+  // start dragging a map item (world / lane point / territory corner)
+  grab(item, sel) { return (e) => { if (!this.state.edit || this.state.drawing || this.state.tool !== 'move') return; if (e.button != null && e.button !== 0) return;
+    e.stopPropagation(); this.moved = false; this.item = item; this.drag = { x: e.clientX, y: e.clientY, id: e.pointerId, cap: false, item: true }; if (sel) this.setState(sel); }; }
+  moveItem(pt) { const it = this.item; const g = this.state.g; let ng = g;
+    if (it.kind === 'world') ng = { ...g, worlds: g.worlds.map((w) => w.id === it.id ? { ...w, x: pt[0], y: pt[1] } : w) };
+    else if (it.kind === 'lane') ng = { ...g, lanes: g.lanes.map((l) => l.id === it.id ? { ...l, points: l.points.map((p, k) => k === it.idx ? pt : p) } : l) };
+    else if (it.kind === 'terr') ng = { ...g, territories: g.territories.map((t) => t.id === it.id ? { ...t, points: t.points.map((p, k) => k === it.idx ? pt : p) } : t) };
+    this.setState({ g: ng }); }
+
+  renderVals() {
+    const S = this.state; const set = (o) => this.setState(o);
+    const A = this.props.accent || '#5CC8EE';
+    const canDraw = !!this.props.canEdit; const edit = canDraw && S.edit;
+    const recs = this.props.records || {}; const precs = recs.planets || {}; const frecs = recs.factions || {};
+    const facs = Array.isArray(this.props.facilities) ? this.props.facilities : [];
+    const onOpen = this.props.onOpen; const openRec = (id) => () => { if (onOpen && id) onOpen(id); };
+    const g = S.g; const terrAll = g.territories || []; const rel = g.relations || REL0; const worlds = g.worlds || []; const lanesAll = g.lanes || [];
+    const keyOf = (w) => w.orig || w.name;
+    const facOn = (w) => facs.filter((f) => f.planet === keyOf(w) || f.planet === w.name || (keyOf(w) === 'Dac' && f.planet === 'Mon Calamari'));
+    const ctrl = (x, y) => { const fs = []; terrAll.forEach((t) => { if (t.points.length > 2 && inPoly(x, y, t.points) && fs.indexOf(t.f) < 0) fs.push(t.f); }); return fs; };
+    const guard = (fn) => (e) => { if (this.moved) return; fn(e); };
+    const inv = 1 / S.s;
+    const selectWorld = (w) => ({ sel: w.id, selT: null, selL: null, tab: 'dossier', confirmT: false, confirmW: false, confirmL: false, intelDraft: '' });
+
+    // ----- territories
+    const terrs = terrAll.filter((t) => !S.hidden[t.f] && t.points.length > 2).map((t) => { const c = colorOf(t.f); const [cx] = centroid(t.points);
+      const dim = S.selF && S.selF !== t.f; const on = S.selT === t.id || S.selF === t.f;
+      return { points: t.points.map((p) => p.join(',')).join(' '), color: c, fill: hexA(c, on ? 0.3 : 0.16), sw: ((on ? 3 : 1.6) * inv).toFixed(2), dash: t.contested ? (8 * inv) + ' ' + (5 * inv) : 'none',
+        op: dim ? '0.25' : '1', pe: S.drawing || (edit && S.tool !== 'move') ? 'none' : 'visiblePainted', cx: cx.toFixed(1), cy: (Math.max(...t.points.map((q) => q[1])) - 12 * inv).toFixed(1), label: (t.label || nameOf(t.f)).toUpperCase(), fs: (13 * inv).toFixed(2),
+        pick: guard(() => set({ selT: t.id, sel: null, selL: null, tab: 'dossier', confirmT: false })) }; });
+
+    // ----- relation lines for selected faction
+    const mainT = (f) => terrAll.filter((t) => t.f === f && t.points.length > 2).sort((a, b) => area(b.points) - area(a.points))[0];
+    const relLines = [];
+    if (S.selF && S.layers.terr) { const i = P(S.selF); const a = mainT(S.selF);
+      if (a && i >= 0) POWERS.forEach(([ab], j) => { const ch = (rel[i] || '')[j]; if (j === i || !ch || ch === 'N') return; const b = mainT(ab); if (!b || S.hidden[ab]) return;
+        const [x1, y1] = centroid(a.points); const [x2, y2] = centroid(b.points); const st = STANCE[ch];
+        relLines.push({ x1, y1, x2, y2, mx: ((x1 + x2) / 2).toFixed(1), my: ((y1 + y2) / 2).toFixed(1), color: st[2], dash: st[3] || 'none', label: st[0].toUpperCase(), fs: (12 * inv).toFixed(2) }); }); }
+
+    // ----- hyperlanes
+    const lanes = S.layers.lanes || edit ? lanesAll.filter((l) => l.points.length > 1).map((l) => { const on = S.selL === l.id; const mid = l.points[Math.floor((l.points.length - 1) / 2)];
+      return { name: (l.name || 'Hyperlane').toUpperCase(), d: smooth(l.points), lx: mid[0] + 8, ly: mid[1] - 6, color: on ? '#FFE3A3' : 'rgba(240,195,106,0.6)', sw: on ? 3 : 2, fs: (10 * Math.max(inv, 0.6)).toFixed(2), dash: on ? 'none' : '1 5' }; }) : [];
+
+    // ----- planets
+    const ql = S.q.trim().toLowerCase();
+    const dots = worlds.map((w) => { const on = S.sel === w.id; const jed = facOn(w).length > 0; const fs = ctrl(w.x, w.y); const fc = fs.length ? colorOf(fs[0]) : '#C3D0DA';
+      const intel = ((g.notes || {})[w.name] || []).length > 0; const dead = w.aff === 'Destroyed';
+      return { name: w.name, x: (w.x / 10).toFixed(2), y: (w.y / 10).toFixed(2), on, size: on ? 14 : jed ? 11 : 8, shape: jed ? '2px' : '50%', rot: jed ? '45deg' : '0deg',
+        color: dead ? '#55606B' : jed ? '#F0C36A' : fc, ring: intel ? '#FF5533' : on ? '#F4F8FB' : 'rgba(5,7,13,0.9)',
+        glow: on ? '0 0 0 3px ' + A + ', 0 0 16px ' + A : intel ? '0 0 10px #F42' : jed ? '0 0 8px #F0C36A' : 'none',
+        lblClass: on || S.layers.labels || S.s >= 2.2 || edit ? '' : 'gm-lbl-soft', showLabel: on || jed || edit || S.layers.labels || S.s >= 2.2 || (ql && w.name.toLowerCase().indexOf(ql) >= 0), labelFg: on ? '#FFFFFF' : jed ? '#F6DFA8' : '#DCE6EE',
+        aria: w.name + (jed ? ', Jedi facility' : '') + (intel ? ', active intel' : '') + (edit ? '. Drag to move.' : ''), cur: edit && S.tool === 'move' ? 'move' : 'pointer',
+        down: this.grab({ kind: 'world', id: w.id }, selectWorld(w)), pick: guard(() => set(selectWorld(w))) }; });
+    const hits = ql ? worlds.filter((w) => w.name.toLowerCase().indexOf(ql) >= 0 || (w.alias || '').toLowerCase().indexOf(ql) >= 0).slice(0, 6)
+      .map((w) => ({ name: w.name, region: (w.region || '').toUpperCase(), pick: () => this.focusOn(w) })) : [];
+
+    // ----- edit handles (lane points, selected territory corners)
+    const handles = [];
+    if (edit && S.tool === 'move' && !S.drawing) {
+      lanesAll.forEach((l) => { const on = S.selL === l.id;
+        if (!on) { const n = l.points.length; const a = l.points[Math.floor((n - 1) / 2)]; const b = l.points[Math.floor(n / 2)]; const m = n % 2 ? a : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          handles.push({ x: (m[0] / 10).toFixed(2), y: (m[1] / 10).toFixed(2), size: 10, radius: '2px', bg: 'rgba(240,195,106,0.85)', border: '#2A1E05', aria: 'Select hyperlane ' + (l.name || ''),
+            down: (e) => { e.stopPropagation(); set({ selL: l.id, selPt: null, sel: null, selT: null, tab: 'dossier', confirmL: false }); }, pick: () => {} }); return; }
+        l.points.forEach((p, k) => handles.push({ x: (p[0] / 10).toFixed(2), y: (p[1] / 10).toFixed(2), size: 12, radius: '50%',
+          bg: S.selPt === k ? '#FFFFFF' : '#FFE3A3', border: '#2A1E05', aria: (l.name || 'Hyperlane') + ' point ' + (k + 1) + '. Drag to move.',
+          down: this.grab({ kind: 'lane', id: l.id, idx: k }, { selL: l.id, selPt: k, sel: null, selT: null, tab: 'dossier', confirmL: false }), pick: () => {} })); });
+      const T = terrAll.find((t) => t.id === S.selT);
+      if (T) T.points.forEach((p, k) => handles.push({ x: (p[0] / 10).toFixed(2), y: (p[1] / 10).toFixed(2), size: 11, radius: '2px', bg: colorOf(T.f), border: '#05070D',
+        aria: 'Territory corner ' + (k + 1) + '. Drag to move.', down: this.grab({ kind: 'terr', id: T.id, idx: k }, null), pick: () => {} }));
+    }
+
+    // ----- world dossier
+    const W0 = worlds.find((w) => w.id === S.sel);
+    const updW = (patch) => { if (!W0) return; let notes = g.notes || {};
+      if (patch.name != null && patch.name !== W0.name && notes[W0.name]) { notes = { ...notes, [patch.name]: notes[W0.name] }; delete notes[W0.name]; }
+      this.save({ ...g, notes, worlds: g.worlds.map((w) => w.id === W0.id ? { ...w, ...patch } : w) }); };
+    let pl = { name: '', grid: '', region: '', control: [], contested: false, hasJedi: false, jedi: [], intel: [], intelCount: '', noIntel: true, news: [], noNews: true, journals: [], noJournals: true, hasRecord: false, openRecord: () => {},
+      regions: [], aff: '', alias: '' };
+    if (W0) {
+      const fs = ctrl(W0.x, W0.y);
+      const control = fs.length ? fs.map((f) => ({ name: nameOf(f), color: colorOf(f) })) : [{ name: W0.aff ? W0.aff + ' (listed)' : 'Unclaimed space', color: W0.aff === 'Destroyed' ? '#55606B' : '#8FA6B6' }];
+      const notes = ((g.notes || {})[W0.name] || []).slice().reverse();
+      const newsList = readJSON(NEWS_KEY); const arts = Array.isArray(newsList) ? newsList.filter((a) => a.status === 'published') : [];
+      const news = arts.filter((a) => mentions([a.title, a.dek, a.dateline].concat((a.blocks || []).map((b) => [b.text, b.q, b.a, b.caption].join(' '))).join(' '), W0))
+        .slice(0, 5).map((a) => ({ date: a.date, title: a.title || 'Untitled' }));
+      const jl = readJSON(JOURNAL_KEY); const ents = Array.isArray(jl) ? jl.filter((e) => (e.vis || 'order') === 'order' && e.status !== 'draft') : [];
+      const journals = ents.filter((e) => mentions([e.title, e.body, e.customTitle].join(' '), W0)).slice(-5).reverse()
+        .map((e) => { const owner = e.owner || e.forOwner || 'A member'; return { date: '473.' + String(e.day || '').padStart(2, '0'), title: e.title || 'Untitled entry', owner, go: () => { try { localStorage.setItem('jedi.journal.view', owner); } catch (er) {} } }; });
+      const rec = precs[keyOf(W0)] || precs[W0.name];
+      pl = { name: W0.name, grid: gridOf(W0.x, W0.y), region: W0.region || 'Uncharted', control, contested: fs.length > 1, hasJedi: facOn(W0).length > 0,
+        jedi: facOn(W0).map((f) => ({ title: f.title, date: f.date, open: openRec(f.id) })),
+        intel: notes.map((n) => ({ date: n.date, by: n.by, text: n.text, canDel: canDraw, del: () => { const ng = { ...g, notes: { ...g.notes, [W0.name]: (g.notes[W0.name] || []).filter((x) => x.id !== n.id) } }; this.save(ng); } })),
+        intelCount: notes.length ? notes.length + ' REPORT' + (notes.length > 1 ? 'S' : '') : '', noIntel: !notes.length, news, noNews: !news.length, journals, noJournals: !journals.length,
+        hasRecord: !!rec, openRecord: openRec(rec),
+        regions: REGIONS.map((r) => ({ value: r, label: r, selected: (W0.region || '') === r })), aff: W0.aff || '', alias: W0.alias || '',
+        setName: (e) => { const v = e.target.value; if (v.trim()) updW({ name: v }); }, setRegion: (e) => updW({ region: e.target.value }), setAff: (e) => updW({ aff: e.target.value }), setAlias: (e) => updW({ alias: e.target.value }),
+        confirming: S.confirmW, notConfirming: !S.confirmW, askDel: () => set({ confirmW: true }),
+        del: () => { this.save({ ...g, worlds: g.worlds.filter((w) => w.id !== W0.id) }); set({ sel: null, confirmW: false }); } };
+    }
+    const T0 = terrAll.find((t) => t.id === S.selT);
+    const updT = (patch) => { const ng = { ...g, territories: g.territories.map((t) => t.id === S.selT ? { ...t, ...patch } : t) }; this.save(ng); };
+    const tt = T0 ? { label: T0.label || nameOf(T0.f), rawLabel: T0.label || '', faction: nameOf(T0.f), color: colorOf(T0.f), contested: !!T0.contested,
+      worlds: worlds.filter((w) => inPoly(w.x, w.y, T0.points)).map((w) => w.name).join(', ') || 'none charted', corners: T0.points.length + ' corners',
+      factions: POWERS.map(([ab, name, c]) => ({ ab, name, on: T0.f === ab, ring: c, bg: T0.f === ab ? c : 'transparent', fg: T0.f === ab ? '#06121A' : c, pick: () => updT({ f: ab }) })),
+      setLabel: (e) => updT({ label: e.target.value }),
+      addCorner: () => { const pts = T0.points; let bi = 0, bl = -1; pts.forEach((p, k) => { const q = pts[(k + 1) % pts.length]; const L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L > bl) { bl = L; bi = k; } });
+        const p = pts[bi]; const q = pts[(bi + 1) % pts.length]; const np = pts.slice(); np.splice(bi + 1, 0, [Math.round((p[0] + q[0]) / 2), Math.round((p[1] + q[1]) / 2)]); updT({ points: np }); },
+      removeCorner: () => { if (T0.points.length > 3) updT({ points: T0.points.slice(0, -1) }); }, canRemoveCorner: T0.points.length > 3,
+      toggleContested: () => updT({ contested: !T0.contested }), confirming: S.confirmT, notConfirming: !S.confirmT, askDel: () => set({ confirmT: true }),
+      del: () => { this.save({ ...g, territories: g.territories.filter((t) => t.id !== S.selT) }); set({ selT: null, confirmT: false }); } } : { factions: [] };
+
+    // ----- selected hyperlane
+    const L0 = edit ? lanesAll.find((l) => l.id === S.selL) : null;
+    const updL = (patch) => this.save({ ...g, lanes: g.lanes.map((l) => l.id === S.selL ? { ...l, ...patch } : l) });
+    const ll = L0 ? { name: L0.name || '', points: L0.points.length + ' points', selPt: S.selPt != null ? 'Point ' + (S.selPt + 1) + ' selected' : 'Select a point to delete it',
+      addBend: () => { const k = S.selPt != null && S.selPt < L0.points.length - 1 ? S.selPt : Math.floor((L0.points.length - 1) / 2); const p = L0.points[k]; const q = L0.points[k + 1];
+        const np = L0.points.slice(); np.splice(k + 1, 0, [Math.round((p[0] + q[0]) / 2), Math.round((p[1] + q[1]) / 2)]); updL({ points: np }); set({ selPt: k + 1 }); },
+      delPoint: () => { if (S.selPt == null || L0.points.length < 3) return; updL({ points: L0.points.filter((p, k) => k !== S.selPt) }); set({ selPt: null }); }, canDelPoint: S.selPt != null && L0.points.length > 2,
+      extend: () => { const n = L0.points.length; const a = L0.points[n - 2]; const b = L0.points[n - 1]; updL({ points: L0.points.concat([[clamp(b[0] + (b[0] - a[0]) * 0.5), clamp(b[1] + (b[1] - a[1]) * 0.5)]]) }); set({ selPt: n }); },
+      setName: (e) => updL({ name: e.target.value }), confirming: S.confirmL, notConfirming: !S.confirmL, askDel: () => set({ confirmL: true }),
+      del: () => { this.save({ ...g, lanes: g.lanes.filter((l) => l.id !== S.selL) }); set({ selL: null, selPt: null, confirmL: false }); } } : {};
+
+    // ----- factions panel
+    const factions = POWERS.map(([ab, name, c], i) => { const ts = terrAll.filter((t) => t.f === ab && t.points.length > 2); const wn = worlds.filter((w) => ts.some((t) => inPoly(w.x, w.y, t.points))).length;
+      const allies = (rel[i] || '').split('').filter((x) => x === 'A').length; const tense = (rel[i] || '').split('').filter((x) => x === 'T' || x === 'E').length; const on = S.selF === ab; const vis = !S.hidden[ab];
+      return { name, color: c, on, visible: vis, swatch: vis ? c : 'transparent', border: on ? c : 'var(--j-line)', bg: on ? hexA(c, 0.12) : 'var(--j-panel)',
+        stats: wn + ' WORLD' + (wn === 1 ? '' : 'S') + ' · ' + allies + ' ALLIED · ' + tense + ' TENSE',
+        toggle: () => set({ hidden: { ...S.hidden, [ab]: vis } }), pick: () => set({ selF: on ? null : ab }), hasRecord: !!frecs[ab], openRecord: openRec(frecs[ab]) }; });
+
+    // ----- relations matrix
+    const relCols = POWERS.map(([ab, name, c]) => ({ ab, name, color: c }));
+    const relRows = POWERS.map(([ab, name, c], i) => ({ ab, name, color: c, cells: POWERS.map((q, j) => { const ch = (rel[i] || '')[j] || 'N';
+      if (i === j) return { t: '—', bg: 'transparent', locked: true, cursor: 'default', title: name, cycle: () => {} };
+      const st = STANCE[ch] || STANCE.N;
+      return { t: ch, bg: st[1], locked: !canDraw, cursor: canDraw ? 'pointer' : 'default', title: name + ' and ' + q[1] + ': ' + st[0] + (canDraw ? '. Select to change.' : ''),
+        cycle: () => { if (!canDraw) return; const nx = CYCLE[ch] || 'A'; const r2 = rel.map((row, k) => { if (k !== i && k !== j) return row; const arr = row.split(''); arr[k === i ? j : i] = nx; return arr.join(''); }); this.save({ ...g, relations: r2 }); } }; }) }));
+    const relLegend = ['A', 'T', 'N', 'E'].map((k) => ({ label: STANCE[k][0], bg: STANCE[k][1] }));
+
+    // ----- drawing (territory or hyperlane)
+    const isLane = S.drawKind === 'lane';
+    const dc = isLane ? '#F0C36A' : colorOf(S.draftF); const need = isLane ? 2 : 3;
+    const drawFactions = POWERS.map(([ab, name, c]) => ({ ab, name, on: S.draftF === ab, ring: c, bg: S.draftF === ab ? c : 'transparent', fg: S.draftF === ab ? '#06121A' : c, pick: () => set({ draftF: ab }) }));
+    const finish = () => { if (S.draft.length < need) return;
+      if (isLane) { const l = { id: 'l' + uid(), name: S.draftLabel.trim() || 'New hyperlane', points: S.draft }; this.save({ ...g, lanes: g.lanes.concat([l]) });
+        set({ drawing: false, draft: [], draftLabel: '', selL: l.id, selPt: null, sel: null, selT: null, tab: 'dossier', layers: { ...S.layers, lanes: true } }); return; }
+      const t = { id: 't' + uid(), f: S.draftF, label: S.draftLabel.trim(), points: S.draft, contested: false };
+      this.save({ ...g, territories: g.territories.concat([t]) }); set({ drawing: false, draft: [], draftLabel: '', selT: t.id, sel: null, selL: null, tab: 'dossier' }); };
+    const startDraw = (kind) => () => set({ drawing: true, drawKind: kind, draft: [], draftLabel: '', selT: null, selL: null, tool: 'move', tab: 'dossier' });
+
+    // ----- grid
+    const gridLines = [];
+    if (S.layers.grid) for (let k = 0; k <= 21; k++) { const v = (k * 1000) / 21;
+      gridLines.push({ x1: v, y1: 0, x2: v, y2: 1000, tx: k < 21 ? v + 1000 / 42 : -100, ty: 14, t: k < 21 ? GRID_COLS[k] : '' });
+      gridLines.push({ x1: 0, y1: v, x2: 1000, y2: v, tx: 10, ty: k < 21 ? v + 1000 / 42 + 4 : -100, t: k < 21 ? String(k + 1) : '' }); }
+
+    const tabBtn = (id, label) => { const on = S.tab === id; return { label, on, bg: on ? A : 'var(--j-panel2)', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', border: on ? A : 'var(--j-line)', pick: () => set({ tab: id }) }; };
+    const tools = [['move', '✥ Move & select'], ['world', '+ World'], ['lane', '+ Hyperlane'], ['terr', '+ Territory']].map(([id, label]) => {
+      const on = id === 'move' ? S.tool === 'move' && !S.drawing : id === 'world' ? S.tool === 'world' : S.drawing && S.drawKind === id;
+      return { label, on, bg: on ? '#F0C36A' : 'transparent', fg: on ? '#1C1405' : 'var(--j-gold)',
+        pick: () => { if (id === 'move') set({ tool: 'move', drawing: false, draft: [] }); else if (id === 'world') set({ tool: 'world', drawing: false, draft: [] }); else startDraw(id)(); } }; });
+    const editHint = S.tool === 'world' ? 'Click anywhere on the map to place a new world.' : 'Drag worlds to move them. Click a gold square to select a hyperlane, then drag its points; select a territory to drag its corners. Edit details in the side panel.';
+
+    return {
+      accent: A, canDraw, q: S.q, setQ: (e) => set({ q: e.target.value }), hasHits: hits.length > 0, hits,
+      layers: LAYERS.map(([id, label]) => { const on = !!S.layers[id]; return { label, on, bg: on ? 'rgba(92,200,238,0.14)' : 'transparent', fg: on ? 'var(--j-hi)' : 'var(--j-muted)', border: on ? A : 'var(--j-line2)', pick: () => set({ layers: { ...S.layers, [id]: !on } }) }; }),
+      showTerr: S.layers.terr, showLanes: lanes.length > 0, showGrid: S.layers.grid,
+      zoomTxt: S.s.toFixed(1) + '×', zoomIn: () => this.zoomAt(1.5), zoomOut: () => this.zoomAt(1 / 1.5), resetView: () => set({ s: 1, tx: 0, ty: 0 }),
+      editMap: edit, editLabel: edit ? '✓ Done editing' : '✎ Edit map', editBg: edit ? '#F0C36A' : 'transparent', editFg: edit ? '#1C1405' : 'var(--j-gold)',
+      toggleEdit: () => set({ edit: !S.edit, tool: 'move', drawing: false, draft: [], selPt: null, confirmReset: false }), tools, editHint, showEditBar: edit && !S.drawing,
+      resetConfirming: S.confirmReset, resetNotConfirming: !S.confirmReset, askReset: () => set({ confirmReset: true }), cancelReset: () => set({ confirmReset: false }),
+      doReset: () => { this.save({ ...g, worlds: worldSeed(), lanes: laneSeed(), territories: SEED_TERR.map((t) => ({ ...t, points: t.points.map((p) => p.slice()) })) }); set({ confirmReset: false, sel: null, selT: null, selL: null }); },
+      drawing: S.drawing, drawLane: isLane, drawTerr: !isLane, drawTitle: isLane ? 'NEW HYPERLANE' : 'DRAWING FOR', drawFactions, draftLabel: S.draftLabel, setDraftLabel: (e) => set({ draftLabel: e.target.value }),
+      draftPh: isLane ? 'Name, e.g. Braxant Run' : "Name (optional), e.g. Si'Klaata Cluster",
+      drawHint: S.draft.length < need ? 'Click the map to place ' + (isLane ? 'points along the route' : 'corners') + ' (' + S.draft.length + ' placed, ' + need + ' needed). Drag still pans.' : S.draft.length + ' points. Finish when it looks right.',
+      undoPoint: () => set({ draft: S.draft.slice(0, -1) }), cancelDraw: () => set({ drawing: false, draft: [], draftLabel: '' }), finishDraw: finish, finishBg: S.draft.length >= need ? dc : 'var(--j-muted5)',
+      hasDraftPoly: S.drawing && !isLane && S.draft.length > 0, hasDraftLine: S.drawing && isLane && S.draft.length > 0, draftPath: smooth(S.draft),
+      draftPoints: S.draft.map((p) => p.join(',')).join(' '), draftDots: S.draft.map(([x, y]) => ({ x, y, r: (5 * inv).toFixed(2) })), draftColor: dc, draftFill: hexA(dc, 0.2),
+      tx: S.tx.toFixed(1), ty: S.ty.toFixed(1), s: S.s.toFixed(3), invS: inv.toFixed(4), cursor: S.drawing || (edit && S.tool === 'world') ? 'crosshair' : this.drag ? 'grabbing' : 'grab', dotPe: S.drawing || (edit && S.tool === 'world') ? 'none' : 'auto',
+      rings: RINGS.map(([label, r]) => ({ r, label: r >= 200 || S.s >= 2 ? label : '', ly: CY - r + 14 })), lanes, gridLines, terrs, relLines, dots, handles, hasHandles: handles.length > 0,
+      pDown: (e) => { if (e.button != null && e.button !== 0) return; this.moved = false; this.item = null; this.drag = { x: e.clientX, y: e.clientY, tx: S.tx, ty: S.ty, id: e.pointerId, cap: false }; },
+      pMove: (e) => { const d = this.drag; if (!d) return; const dx = e.clientX - d.x; const dy = e.clientY - d.y;
+        if (!this.moved && Math.abs(dx) + Math.abs(dy) < 5) return; this.moved = true;
+        if (!d.cap) { d.cap = true; try { e.currentTarget.setPointerCapture(d.id); } catch (er) {} }
+        if (this.item) { this.moveItem(this.toMap(e)); return; }
+        this.setState(this.clampView(this.state.s, d.tx + dx, d.ty + dy)); },
+      pUp: (e) => { const d = this.drag; this.drag = null; if (!d) return; const it = this.item; this.item = null;
+        if (it) { if (this.moved) this.save(this.state.g); }
+        else if (e.type === 'pointerup' && !this.moved) { const St = this.state; const pt = this.toMap(e);
+          if (St.drawing) this.setState({ draft: St.draft.concat([pt]) });
+          else if (St.edit && St.tool === 'world') { const w = { id: 'w' + uid(), name: 'New world ' + (St.g.worlds.length + 1), x: pt[0], y: pt[1], region: 'Outer Rim', aff: '', alias: '' };
+            this.save({ ...St.g, worlds: St.g.worlds.concat([w]) }); this.setState({ tool: 'move', sel: w.id, selT: null, selL: null, tab: 'dossier', confirmW: false }); } }
+        if (this.moved) setTimeout(() => { this.moved = false; }, 0); },
+      dbl: (e) => { if (S.drawing || (edit && S.tool === 'world')) return; const r = this.stage(); this.zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); },
+      ptabs: [tabBtn('dossier', L0 || (S.selT && !W0) ? 'Details' : 'Dossier'), tabBtn('factions', 'Factions'), tabBtn('relations', 'Relations')],
+      tabDossier: S.tab === 'dossier', tabFactions: S.tab === 'factions', tabRelations: S.tab === 'relations',
+      noSel: !W0 && !T0 && !L0, hasPlanet: !!W0, hasTerr: !W0 && !!T0, hasLane: !W0 && !T0 && !!L0, pl, tt, ll, editWorld: edit && !!W0, editTerr: edit && !!T0,
+      intelDraft: S.intelDraft, setIntel: (e) => set({ intelDraft: e.target.value }),
+      addIntel: () => { const t = S.intelDraft.trim(); if (!t || !W0) return; const n = { id: uid(), date: today(), by: this.props.user || 'The Council', text: t };
+        this.save({ ...g, notes: { ...(g.notes || {}), [W0.name]: ((g.notes || {})[W0.name] || []).concat([n]) } }); set({ intelDraft: '' }); },
+      factions, relCols, relRows, relLegend,
+      relHint: canDraw ? 'Council: select a cell to cycle Neutral → Allied → Tense → Hostile. Both directions update together.' : 'Stances are set by the Council.'
+    };
+  }
+}
+</script>
+</body>
+</html>

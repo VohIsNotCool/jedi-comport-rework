@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post body renderer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 14px; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; font-size: 15px; line-height: 1.55; color: var(--j-text)">
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; color: var(--j-muted2); font-style: italic">Nothing to preview yet.</p></sc-if>
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="3">
+<div>
+<sc-if value="{{b.isP}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; white-space: pre-wrap; text-align: {{b.align}}"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></p>
+</sc-if>
+<sc-if value="{{b.isH}}" hint-placeholder-val="{{false}}">
+<h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: {{b.hSize}}; letter-spacing: 0.06em; color: var(--j-hi); padding-bottom: 6px; border-bottom: 1px solid var(--j-line); white-space: pre-wrap"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></h3>
+</sc-if>
+<sc-if value="{{b.isQuote}}" hint-placeholder-val="{{false}}">
+<blockquote style="margin: 0; padding: 10px 14px; border-radius: 4px 12px 4px 4px; background: var(--j-inset); border: 1px solid var(--j-line)">
+<sc-if value="{{b.arg}}" hint-placeholder-val="{{true}}"><div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{accent}}; margin-bottom: 4px">{{b.arg}} SAID:</div></sc-if>
+<div style="white-space: pre-wrap"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div>
+</blockquote>
+</sc-if>
+<sc-if value="{{b.isSpoiler}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 4px; border: 1px solid var(--j-line2); overflow: hidden">
+<button type="button" onClick="{{b.toggle}}" aria-expanded="{{b.open}}" style="width: 100%; min-height: 40px; padding: 0 12px; text-align: left; border: 0; background: var(--j-panel2); color: var(--j-text); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{b.chev}} Spoiler{{b.argSuffix}}</button>
+<sc-if value="{{b.open}}" hint-placeholder-val="{{false}}"><div style="padding: 10px 12px; white-space: pre-wrap; background: var(--j-inset)"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{b.isFieldset}}" hint-placeholder-val="{{false}}">
+<fieldset style="margin: 0; padding: 10px 14px 12px; border: 1px solid var(--j-line2); border-radius: 4px; max-height: {{b.maxH}}; overflow-y: auto">
+<legend style="padding: 0 6px; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: {{accent}}">{{b.arg}}</legend>
+<div style="white-space: pre-wrap"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div>
+</fieldset>
+</sc-if>
+<sc-if value="{{b.isComlink}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 4px 14px 4px 14px; border: 1px solid var(--j-gold); background: repeating-linear-gradient(0deg, rgba(240,195,106,0.05) 0 1px, transparent 1px 3px), var(--j-comlinkbg); overflow: hidden">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; border-bottom: 1px solid rgba(240,195,106,0.4); font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--j-gold)"><span>◉ COMLINK{{b.argSuffix}}</span><span>ENCRYPTED</span></div>
+<div style="padding: 10px 12px; white-space: pre-wrap; font-family: 'Share Tech Mono', monospace; color: var(--j-comtext)"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}">{{r.t}}</span></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isHolo}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 4px 14px 4px 14px; border: 1px solid {{accent}}; background: repeating-linear-gradient(0deg, rgba(127,211,242,0.07) 0 1px, transparent 1px 3px), var(--j-holobg); box-shadow: 0 0 18px rgba(92,200,238,0.18); padding: 12px 14px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}; margin-bottom: 6px">HOLO-MESSAGE{{b.argSuffix}}</div>
+<div style="white-space: pre-wrap; color: var(--j-holotext)"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}">{{r.t}}</span></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isTabs}}" hint-placeholder-val="{{false}}">
+<div style="border: 1px solid var(--j-line); border-radius: 4px 14px 4px 4px; overflow: hidden">
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 2px; background: var(--j-inset); border-bottom: 1px solid var(--j-line)">
+<sc-for list="{{b.tabs}}" as="tb" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="min-height: 38px; padding: 0 14px; border: 0; border-bottom: 2px solid {{tb.line}}; background: {{tb.bg}}; color: {{tb.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; cursor: pointer">{{tb.title}}</button>
+</sc-for>
+</div>
+<div role="tabpanel" style="padding: 12px 14px; white-space: pre-wrap"><sc-for list="{{b.activeRuns}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isList}}" hint-placeholder-val="{{false}}">
+<ul style="margin: 0; padding-left: 22px">
+<sc-for list="{{b.items}}" as="it" hint-placeholder-count="2"><li style="white-space: pre-wrap"><sc-for list="{{it.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></li></sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{b.isCode}}" hint-placeholder-val="{{false}}">
+<pre style="margin: 0; padding: 10px 12px; border-radius: 4px; background: var(--j-deep); border: 1px solid var(--j-line); font: 400 13px 'Share Tech Mono', monospace; color: var(--j-text2); white-space: pre-wrap">{{b.text}}</pre>
+</sc-if>
+<sc-if value="{{b.isDice}}" hint-placeholder-val="{{false}}">
+<div style="display: inline-flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-violet); background: rgba(185,166,242,0.08); font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-violet3)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-violet)" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1"></circle><circle cx="15" cy="15" r="1"></circle><circle cx="15" cy="9" r="1"></circle><circle cx="9" cy="15" r="1"></circle></svg>
+DICE ROLL · {{b.text}} · {{b.diceTxt}}
+</div>
+</sc-if>
+<sc-if value="{{b.isImg}}" hint-placeholder-val="{{false}}">
+<div style="height: 140px; border-radius: 4px 12px 4px 4px; border: 1px dashed var(--j-line2); background: var(--j-inset); display: flex; align-items: center; justify-content: center; padding: 0 12px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted2); overflow: hidden">[ IMAGE · {{b.text}} ]</div>
+</sc-if>
+<sc-if value="{{b.isHr}}" hint-placeholder-val="{{false}}">
+<div style="height: 1px; background: linear-gradient(90deg, transparent, var(--j-line2) 20%, var(--j-line2) 80%, transparent)"></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":null,"tsType":"string"},"accent":{"editor":null,"tsType":"string"},"rolled":{"editor":null,"tsType":"boolean"},"$preview":{"width":720,"height":900}}'>
+const DEMO = '[h2]Post body renderer[/h2]\nShared by the thread view and the editor preview.\n\n[comlink=Republic Liaison]You have one standard hour.[/comlink]\n\nDalen ::glances at his chrono:: and answers: [color=var(--j-link)]"We came here to talk."[/color]\n\n[spoiler=Notes]((Ryss and Maro take point.))[/spoiler]\n\n[tabs][slide title="Objectives"]Secure the transfer.[/slide][slide title="Roster"]Ryss · Maro · Ilya[/slide][/tabs]\n\n[dice]1d20[/dice]';
+const SIZES = { 1: '12px', 2: '13px', 3: '15px', 4: '18px', 5: '22px', 6: '28px', 7: '34px' };
+const FONTS = { mono: "'Share Tech Mono', monospace", terminal: "'Share Tech Mono', monospace", datapad: "'Chakra Petch', sans-serif", serif: 'Georgia, serif' };
+const clean = (s) => (s || '').trim().replace(/^["']|["']$/g, '');
+const trimNl = (s) => s.replace(/^\n+|\n+$/g, '');
+function styleOf(st, k) {
+  const sizeArg = st.size[st.size.length - 1]; const fontArg = (st.font[st.font.length - 1] || '').toLowerCase();
+  const deco = [(st.u > 0 || st.url > 0) ? 'underline' : '', st.s > 0 ? 'line-through' : ''].filter(Boolean).join(' ') || 'none';
+  return {
+    fw: st.b > 0 ? '700' : '400',
+    fs: (st.i > 0 || k === 'action') ? 'italic' : 'normal',
+    td: deco,
+    c: k === 'ooc' ? 'var(--j-ooc)' : k === 'action' ? 'var(--j-action)' : k === 'tr' ? 'var(--j-violet2)' : st.url > 0 ? 'var(--j-link)' : (st.color[st.color.length - 1] || 'inherit'),
+    sz: sizeArg ? (SIZES[sizeArg] || (/^\d+$/.test(sizeArg) ? sizeArg + 'px' : sizeArg)) : 'inherit',
+    ff: k === 'ooc' ? "'Share Tech Mono', monospace" : (FONTS[fontArg] || (fontArg ? fontArg : 'inherit'))
+  };
+}
+function parseInline(src) {
+  const runs = []; const st = { b: 0, i: 0, u: 0, s: 0, url: 0, color: [], size: [], font: [] };
+  const push = (t) => {
+    if (!t) return;
+    t.split(/(::[^:\n]+::|\(\([^\n]*?\)\)|<<[^>\n]*>>)/).forEach((p) => {
+      if (!p) return;
+      const k = /^::.*::$/.test(p) ? 'action' : /^\(\(.*\)\)$/.test(p) ? 'ooc' : /^<<.*>>$/.test(p) ? 'tr' : null;
+      runs.push({ t: p, ...styleOf(st, k) });
+    });
+  };
+  const re = /\[(\/?)(b|i|u|s|color|size|url|font)(?:=([^\]]*))?\]/gi; let last = 0; let m;
+  while ((m = re.exec(src))) {
+    push(src.slice(last, m.index)); last = re.lastIndex;
+    const close = m[1] === '/'; const tag = m[2].toLowerCase();
+    if (['b', 'i', 'u', 's', 'url'].includes(tag)) st[tag] = Math.max(0, st[tag] + (close ? -1 : 1));
+    else if (close) st[tag].pop(); else st[tag].push(clean(m[3]));
+  }
+  push(src.slice(last));
+  return runs;
+}
+const normalize = (src) => src
+  .replace(/\[action\]([\s\S]*?)\[\/action\]/gi, '::$1::')
+  .replace(/\[ooc\]([\s\S]*?)\[\/ooc\]/gi, '(($1))')
+  .replace(/\[trans(?:=[^\]]*)?\]([\s\S]*?)\[\/trans\]/gi, '<<$1>>')
+  .replace(/\[say=([^\]]*)\]/gi, '[color=$1]').replace(/\[\/say\]/gi, '[/color]');
+function parseBlocks(raw) {
+  const src = normalize(raw); const out = [];
+  const para = (t, align) => trimNl(t).split(/\n{2,}/).forEach((p) => { p = trimNl(p); if (p.trim()) out.push({ kind: 'p', align: align || 'left', runs: parseInline(p) }); });
+  const re = /\[(quote|spoiler|fieldset|scrollbox|comlink|holo|center|right|justify|indent|h2|h3|list|tabs|accordion|code|dice|img|bimg|media|claim)(?:[= ]([^\]]*))?\]([\s\S]*?)\[\/\1\]|\[hr\]/gi; let last = 0; let m;
+  while ((m = re.exec(src))) {
+    para(src.slice(last, m.index)); last = re.lastIndex;
+    if (!m[1]) { out.push({ kind: 'hr' }); continue; }
+    const tag = m[1].toLowerCase(); const arg = clean(m[2]); const body = trimNl(m[3]);
+    if (tag === 'center' || tag === 'right' || tag === 'justify') para(body, tag);
+    else if (tag === 'indent') para(body, 'left');
+    else if (tag === 'claim') out.push({ kind: 'p', align: 'left', runs: parseInline('((' + body + '))') });
+    else if (tag === 'list') out.push({ kind: 'list', items: body.split('[*]').map((s) => s.trim()).filter(Boolean).map((s) => ({ runs: parseInline(s) })) });
+    else if (tag === 'tabs' || tag === 'accordion') { const tabs = []; const tr = /\[slide(?:\s+title=["']?([^"'\]]*)["']?)?\]([\s\S]*?)\[\/slide\]/gi; let t; while ((t = tr.exec(body))) tabs.push({ title: t[1] || 'Tab', runs: parseInline(trimNl(t[2])) }); out.push({ kind: 'tabs', tabs }); }
+    else if (tag === 'code' || tag === 'dice' || tag === 'img') out.push({ kind: tag, text: body });
+    else if (tag === 'bimg' || tag === 'media') out.push({ kind: 'img', text: (arg ? tag + ' ' + arg + ' · ' : '') + body });
+    else if (tag === 'scrollbox') out.push({ kind: 'fieldset', arg: 'Scrollbox', maxH: (parseInt(arg, 10) || 250) + 'px', runs: parseInline(body) });
+    else out.push({ kind: tag, arg, runs: parseInline(body) });
+  }
+  para(src.slice(last));
+  return out;
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { spoil: {}, tab: {} }; }
+  renderVals() {
+    const A = this.props.accent || '#5CC8EE';
+    const text = typeof this.props.text === 'string' ? this.props.text : DEMO;
+    const rolled = !!this.props.rolled;
+    const S = this.state; const set = (o) => this.setState(o);
+    let seed = 0; for (let i = 0; i < text.length; i++) seed = (seed * 31 + text.charCodeAt(i)) % 100000;
+    const blocks = parseBlocks(text).map((b, i) => {
+      const k = b.kind; const open = !!S.spoil[i]; const ti = Math.min(S.tab[i] || 0, Math.max(0, (b.tabs || []).length - 1));
+      const dm = k === 'dice' ? /^(\d*)d(\d+)/i.exec(b.text || '') : null;
+      const diceTxt = !rolled ? 'rolled by the server when posted' : dm ? 'result: ' + (1 + ((seed + i * 7) % (parseInt(dm[2], 10) || 20))) : 'invalid roll';
+      return { ...b, runs: b.runs || [], arg: b.arg || '', argSuffix: b.arg ? ' // ' + b.arg : '', text: b.text || '', items: b.items || [], maxH: b.maxH || 'none',
+        isP: k === 'p', isH: k === 'h2' || k === 'h3', hSize: k === 'h3' ? '18px' : '22px', isQuote: k === 'quote', isSpoiler: k === 'spoiler', isFieldset: k === 'fieldset',
+        isComlink: k === 'comlink', isHolo: k === 'holo', isTabs: k === 'tabs', isList: k === 'list', isCode: k === 'code', isDice: k === 'dice', isImg: k === 'img', isHr: k === 'hr',
+        diceTxt, open, chev: open ? '▾' : '▸', toggle: () => set({ spoil: { ...S.spoil, [i]: !open } }),
+        tabs: (b.tabs || []).map((t, j) => ({ title: t.title, on: j === ti, bg: j === ti ? 'var(--j-panel2)' : 'transparent', fg: j === ti ? 'var(--j-hi)' : 'var(--j-muted)', line: j === ti ? A : 'transparent', pick: () => set({ tab: { ...S.tab, [i]: j } }) })),
+        activeRuns: b.tabs && b.tabs[ti] ? b.tabs[ti].runs : [] };
+    });
+    return { accent: A, blocks, empty: blocks.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

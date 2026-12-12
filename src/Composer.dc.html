@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI Comport Post Composer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0;background:#2A2742}
+a{color:var(--j-link);text-decoration:none}a:hover{color:var(--j-linkhover)}
+textarea{color-scheme:dark}
+.jedi-root{background:linear-gradient(180deg,rgba(46,40,92,0.30) 0%,rgba(30,26,58,0.55) 55%,rgba(20,18,38,0.85) 100%),url(/_blob/373b8499e7473b429868e25ee68eafe0) center top/cover no-repeat fixed,#3A3760}
+/*jd-mobile*/
+@media (max-width: 760px){
+.jedi-root{padding:0 0 20px !important}
+.jd-wrap{flex-direction:column !important;align-items:stretch !important}
+.jd-rail{flex-direction:row !important;justify-content:center;flex-wrap:wrap;gap:6px !important;padding:8px 10px !important;margin:0 !important;background:linear-gradient(180deg,#E9ECF0,#BCC3CC);border-bottom:1px solid #7F8892}
+.jd-rail>a,.jd-rail>button{width:auto !important;height:40px !important;padding:0 12px 0 5px;gap:8px;border-radius:10px !important;border-right:1px solid #8C949E !important;box-shadow:none !important;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#1D252D !important;text-transform:uppercase}
+.jd-rail>a>span,.jd-rail>button>span{width:30px !important;height:30px !important}
+.jd-rail>a::after,.jd-rail>button::after{content:attr(data-label)}
+.jd-bezel{border-radius:0 !important;padding:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-bezel-top{display:none !important}
+.jd-screen{border-radius:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-mainnav{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;padding:10px 12px !important}
+.jd-mainnav a{padding:8px 4px !important;min-height:40px !important;justify-content:center;font-size:12px !important;letter-spacing:.08em !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%) !important}
+.jd-foot{padding:10px 12px 12px !important}
+.jd-foot nav{gap:2px 4px !important}
+.jd-foot nav a,.jd-foot nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 8px !important}
+.jd-pad{padding-left:14px !important;padding-right:14px !important}
+.jd-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jd-tabs button,.jd-tabs a{flex:none}
+}
+</style>
+</helmet>
+<div data-jtheme="{{jtheme}}" class="jedi-root" style="min-height: 100vh; padding: 40px 16px 56px; box-sizing: border-box; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.55">
+
+<div class="jd-wrap" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-start">
+
+<nav aria-label="Network" class="jd-rail" style="flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 72px; margin-right: -6px; position: relative; z-index: 1">
+<a href="Datapad.dc.html" aria-label="HoloNet" data-label="HoloNet" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9D3DC" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg>
+</span>
+</a>
+<a href="DatapadComport.dc.html" aria-label="Comport" data-label="Comport" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; box-shadow: 0 0 12px {{accent}}; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-onacc)" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+</span>
+</a>
+<a href="https://rpmod.jediholo.net" target="_blank" rel="noopener" aria-label="RPMod" data-label="RPMod" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #C9D3DC">RP</span>
+</a>
+</nav>
+
+<div class="jd-bezel" style="flex: 1 1 auto; min-width: 0; border-radius: 44px; padding: 14px; background: linear-gradient(180deg, #F2F4F7 0%, #D3D8DE 40%, #B6BDC6 100%); border: 1px solid #7F8892; box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #9AA2AC, 0 30px 60px rgba(10,8,30,0.55)">
+
+<div class="jd-bezel-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 22px 12px">
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #4A525C">JEDI ORDER · TRANSMISSION COMPOSER</span>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #7A838D"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #F7F8FA, #8C949E); border: 1px solid #6E7781"></span>
+</div>
+</div>
+
+<div class="jd-screen" style="border-radius: 32px; overflow: hidden; border: 3px solid #737C87; box-shadow: inset 0 0 0 1px #0A1118; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0px, rgba(255,255,255,{{scan}}) 1px, transparent 1px, transparent 3px), var(--j-screen)">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 14px 28px; font-family: 'Share Tech Mono', monospace; font-size: 13px; border-bottom: 1px solid var(--j-line5); color: var(--j-muted); background: var(--j-bar)">
+<span><a href="DatapadComport.dc.html">Comport</a> › <a href="DatapadComport.dc.html">Storylines &amp; Missions</a> › <span style="color: var(--j-text)">[A Soldier's Duty] 473.21 // Part II: Hostile Negotiations</span></span>
+<span>REPLY</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 24px; background: var(--j-bar); border-bottom: 1px solid var(--j-line4)"><dc-import name="ComportTabs" current="index" accent="{{accent}}" hint-size="100%,40px"></dc-import></div>
+
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: 12px; align-items: center">
+<span style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #8C949E; background: radial-gradient(circle at 35% 30%, #F2F4F7, #9AA2AC); display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: #1D252D" aria-hidden="true">DC</span>
+<div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 18px; color: var(--j-hi)">Replying as Kn. Dalen Corr</div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)">Character speech colour <span style="color: {{speech}}">■ {{speech}}</span> · set in your profile</div>
+</div>
+</div>
+<div role="group" aria-label="Editor layout" style="display: flex; border: 1px solid var(--j-line2); border-radius: 4px 12px 4px 4px; overflow: hidden">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 40px; padding: 0 16px; border: 0; background: {{m.bg}}; color: {{m.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">{{m.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+
+<sc-if value="{{showEditor}}" hint-placeholder-val="{{true}}">
+<section aria-label="Editor" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div role="toolbar" aria-label="Formatting" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9); border-bottom: 1px solid #8C949E">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="20">
+<sc-if value="{{t.sep}}" hint-placeholder-val="{{false}}"><span style="width: 1px; align-self: stretch; margin: 4px 4px; background: #8C949E" aria-hidden="true"></span></sc-if>
+<sc-if value="{{t.btn}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{t.act}}" aria-label="{{t.aria}}" title="{{t.aria}}" aria-pressed="{{t.on}}" style="min-width: 34px; height: 34px; padding: 0 8px; border-radius: 4px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: #1D252D; font-family: {{t.ff}}; font-size: 13px; font-weight: {{t.fw}}; font-style: {{t.fs}}; text-decoration: {{t.td}}; cursor: pointer">{{t.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; background: var(--j-inset); border-bottom: 1px solid var(--j-line)">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--j-muted); margin-right: 6px">{{drawerTitle}}</span>
+<sc-for list="{{drawerItems}}" as="d" hint-placeholder-count="6">
+<button type="button" onClick="{{d.act}}" title="{{d.hint}}" style="min-height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-panel2); color: {{d.color}}; font-family: {{d.ff}}; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px"><sc-if value="{{d.swatch}}" hint-placeholder-val="{{false}}"><span style="width: 14px; height: 14px; border-radius: 3px; background: {{d.color}}"></span></sc-if>{{d.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<label for="cmp" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Post content, BB code</label>
+<textarea id="cmp" value="{{text}}" onChange="{{onText}}" spellcheck="true" style="flex: 1; min-height: 520px; box-sizing: border-box; width: 100%; padding: 16px; border: 0; outline: none; background: var(--j-screen); color: var(--j-text); font: 400 14px/1.65 'Share Tech Mono', monospace; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--j-line3); font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted2)">
+<span>BB CODE · {{chars}} CHARACTERS</span>
+<span style="color: var(--j-ok)">DRAFT AUTOSAVED · 1812 GST</span>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{showPreview}}" hint-placeholder-val="{{true}}">
+<section aria-label="Preview" style="flex: 1 1 520px; min-width: 0; background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--j-line)">
+<span style="font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">Live preview</span>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)">as it will appear in the thread</span>
+</div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 0 0 150px; padding: 18px 14px; border-right: 1px solid var(--j-line3); text-align: center; background: var(--j-panel3)">
+<div style="width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%; border: 2px solid #8C949E; background: radial-gradient(circle at 35% 30%, #F2F4F7, #9AA2AC); display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: #1D252D">DC</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 600; color: {{speech}}">Kn. Dalen Corr</div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted); margin-top: 2px">::JEDI:: KNIGHT</div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-gold); margin-top: 2px">ARC COORDINATOR</div>
+</div>
+<article style="flex: 1 1 320px; min-width: 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted2)">473.21 · 1812 GST</div>
+
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="6">
+<div>
+<sc-if value="{{b.isP}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; white-space: pre-wrap; text-align: {{b.align}}"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></p>
+</sc-if>
+<sc-if value="{{b.isH}}" hint-placeholder-val="{{false}}">
+<h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: {{b.hSize}}; letter-spacing: 0.06em; color: var(--j-hi); padding-bottom: 6px; border-bottom: 1px solid var(--j-line); white-space: pre-wrap"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></h3>
+</sc-if>
+<sc-if value="{{b.isQuote}}" hint-placeholder-val="{{false}}">
+<blockquote style="margin: 0; padding: 10px 14px; border-radius: 4px 12px 4px 4px; background: var(--j-inset); border: 1px solid var(--j-line)">
+<sc-if value="{{b.arg}}" hint-placeholder-val="{{true}}"><div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{accent}}; margin-bottom: 4px">{{b.arg}} SAID:</div></sc-if>
+<div style="white-space: pre-wrap"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div>
+</blockquote>
+</sc-if>
+<sc-if value="{{b.isSpoiler}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 4px; border: 1px solid var(--j-line2); overflow: hidden">
+<button type="button" onClick="{{b.toggle}}" aria-expanded="{{b.open}}" style="width: 100%; min-height: 40px; padding: 0 12px; text-align: left; border: 0; background: var(--j-panel2); color: var(--j-text); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{b.chev}} Spoiler: {{b.arg}}</button>
+<sc-if value="{{b.open}}" hint-placeholder-val="{{false}}"><div style="padding: 10px 12px; white-space: pre-wrap; background: var(--j-inset)"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{b.isFieldset}}" hint-placeholder-val="{{false}}">
+<fieldset style="margin: 0; padding: 10px 14px 12px; border: 1px solid var(--j-line2); border-radius: 4px">
+<legend style="padding: 0 6px; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: {{accent}}">{{b.arg}}</legend>
+<div style="white-space: pre-wrap"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div>
+</fieldset>
+</sc-if>
+<sc-if value="{{b.isComlink}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 4px 14px 4px 14px; border: 1px solid var(--j-gold); background: repeating-linear-gradient(0deg, rgba(240,195,106,0.05) 0 1px, transparent 1px 3px), var(--j-comlinkbg); overflow: hidden">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; border-bottom: 1px solid rgba(240,195,106,0.4); font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--j-gold)"><span>◉ COMLINK // {{b.arg}}</span><span>ENCRYPTED</span></div>
+<div style="padding: 10px 12px; white-space: pre-wrap; font-family: 'Share Tech Mono', monospace; color: var(--j-comtext)"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}">{{r.t}}</span></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isHolo}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: 4px 14px 4px 14px; border: 1px solid {{accent}}; background: repeating-linear-gradient(0deg, rgba(127,211,242,0.07) 0 1px, transparent 1px 3px), var(--j-holobg); box-shadow: 0 0 18px rgba(92,200,238,0.18); padding: 12px 14px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}; margin-bottom: 6px">HOLO-MESSAGE // {{b.arg}}</div>
+<div style="white-space: pre-wrap; color: var(--j-holotext)"><sc-for list="{{b.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}">{{r.t}}</span></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isTabs}}" hint-placeholder-val="{{false}}">
+<div style="border: 1px solid var(--j-line); border-radius: 4px 14px 4px 4px; overflow: hidden">
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 2px; background: var(--j-inset); border-bottom: 1px solid var(--j-line)">
+<sc-for list="{{b.tabs}}" as="tb" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="min-height: 38px; padding: 0 14px; border: 0; border-bottom: 2px solid {{tb.line}}; background: {{tb.bg}}; color: {{tb.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; cursor: pointer">{{tb.title}}</button>
+</sc-for>
+</div>
+<div role="tabpanel" style="padding: 12px 14px; white-space: pre-wrap"><sc-for list="{{b.activeRuns}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isList}}" hint-placeholder-val="{{false}}">
+<ul style="margin: 0; padding-left: 22px">
+<sc-for list="{{b.items}}" as="it" hint-placeholder-count="2"><li style="white-space: pre-wrap"><sc-for list="{{it.runs}}" as="r"><span style="font-weight: {{r.fw}}; font-style: {{r.fs}}; text-decoration: {{r.td}}; color: {{r.c}}; font-size: {{r.sz}}; font-family: {{r.ff}}">{{r.t}}</span></sc-for></li></sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{b.isCode}}" hint-placeholder-val="{{false}}">
+<pre style="margin: 0; padding: 10px 12px; border-radius: 4px; background: var(--j-deep); border: 1px solid var(--j-line); font: 400 13px 'Share Tech Mono', monospace; color: var(--j-text2); white-space: pre-wrap">{{b.text}}</pre>
+</sc-if>
+<sc-if value="{{b.isDice}}" hint-placeholder-val="{{false}}">
+<div style="display: inline-flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-violet); background: rgba(185,166,242,0.08); font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-violet3)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-violet)" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1"></circle><circle cx="15" cy="15" r="1"></circle><circle cx="15" cy="9" r="1"></circle><circle cx="9" cy="15" r="1"></circle></svg>
+DICE ROLL · {{b.text}} · rolled by the server when posted
+</div>
+</sc-if>
+<sc-if value="{{b.isImg}}" hint-placeholder-val="{{false}}">
+<div style="height: 140px; border-radius: 4px 12px 4px 4px; border: 1px dashed var(--j-line2); background: var(--j-inset); display: flex; align-items: center; justify-content: center; padding: 0 12px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted2); overflow: hidden">[ IMAGE · {{b.text}} ]</div>
+</sc-if>
+<sc-if value="{{b.isHr}}" hint-placeholder-val="{{false}}">
+<div style="height: 1px; background: linear-gradient(90deg, transparent, var(--j-line2) 20%, var(--j-line2) 80%, transparent)"></div>
+</sc-if>
+</div>
+</sc-for>
+
+<sc-if value="{{appendClaim}}" hint-placeholder-val="{{false}}">
+<div style="padding-top: 10px; border-top: 1px dashed var(--j-line); font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-ooc)">(( {{claimTag}} ))</div>
+</sc-if>
+</article>
+</div>
+</section>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 4px 16px 4px 4px; border: 1px dashed var(--j-line2); background: var(--j-inset)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-muted)" stroke-width="1.7" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7L14 5.5a3.3 3.3 0 0 1 4.7 4.7L10.2 18.7a1.7 1.7 0 0 1-2.4-2.4L15.5 8.5"></path></svg>
+<span style="flex: 1 1 200px; color: var(--j-muted); font-size: 14px">Drop images or files here to attach, or</span>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 4px 10px 4px 4px; border: 1px solid #8C949E; background: linear-gradient(180deg, #F2F4F7, #BCC3CC); color: #1D252D; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Attach files</button>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-radius: 4px 16px 4px 4px; border: 1px solid var(--j-line); background: var(--j-panel2)">
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{appendClaim}}" onChange="{{toggleClaim}}" style="width: 18px; height: 18px; accent-color: {{accent}}"><span>Append my claim status <span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">(( {{claimTag}} ))</span></span></label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{copyJournal}}" onChange="{{toggleJournal}}" style="width: 18px; height: 18px; accent-color: {{accent}}"><span>Also copy to my journal</span></label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{watch}}" onChange="{{toggleWatch}}" style="width: 18px; height: 18px; accent-color: {{accent}}"><span>Watch this thread</span></label>
+</div>
+</div>
+
+<sc-if value="{{posted}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-ok); background: rgba(127,224,176,0.08)">
+<span style="color: var(--j-text)">{{postedMsg}}</span>
+<button type="button" onClick="{{reset}}" style="min-height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">RESET PROTOTYPE</button>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+<button type="button" onClick="{{undo}}" style="min-height: 48px; padding: 0 18px; border-radius: 4px 14px 4px 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 14px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Undo</button>
+<button type="button" style="min-height: 48px; padding: 0 18px; border-radius: 4px 14px 4px 4px; border: 1px solid #8C949E; background: linear-gradient(180deg, #F2F4F7, #BCC3CC); color: #1D252D; font: 600 14px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Save draft</button>
+<button type="button" onClick="{{post}}" style="min-height: 48px; padding: 0 24px; border-radius: 4px 14px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Post reply</button>
+</div>
+</div>
+</div>
+
+<div class="jd-foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 4px; font-size: 12px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.06em">
+<a href="Datapad.dc.html" style="color: #2F4A5E">HOLONET</a><a href="DatapadComport.dc.html" style="color: #2F4A5E">BOARD INDEX</a><a href="Temple.dc.html" onClick="{{footRules}}" style="color: #2F4A5E">RULES &amp; TIPS</a><a href="About.dc.html" onClick="{{footAbout}}" style="color: #2F4A5E">ABOUT JEDI</a><a href="About.dc.html" onClick="{{footLegal}}" style="color: #2F4A5E">LEGAL &amp; PRIVACY</a>
+</nav>
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5CC8EE","options":["#5CC8EE","#7FE0B0","#F0C36A","#B9A6F2"],"section":"Theme"},"speech":{"editor":"color","default":"#7FD3F2","options":["#7FD3F2","#F0C36A","#7FE0B0","#B9A6F2"],"section":"Character"},"scanlines":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":2000}}'>
+const SAMPLE = '[h2]473.21 // Hostile Negotiations[/h2]\n[center][size=2][color=var(--j-muted)]Galaxy · Outer Rim exchange point · 1500 GST[/color][/size][/center]\n\n[comlink=Republic Liaison]Jedi, the hostages are being moved to the second exchange point. You have one standard hour.[/comlink]\n\nDalen ::glances at his chrono, then back to the delegation::\n\n[color=var(--j-link)]"We came here to talk. Let\'s keep it that way."[/color]\n\nThe Volunteer Front envoy answers in Chalactan: <<You speak of talk while your Republic burns our worlds.>>\n\n[tabs][slide title="Objectives"]— Secure the hostage transfer\n— Keep the Volunteer Front at the table\n— [b]No[/b] lightsabers drawn unless fired upon[/slide][slide title="Roster"]Ryss Talon · Maro Venn · Ilya Seren · Jorun Kade[/slide][/tabs]\n\n[spoiler=Director\'s notes]((Ryss and Maro take point. Ilya, overwatch from the gantry. Roll for the envoy\'s mood below.))[/spoiler]\n\n[dice]1d20[/dice]';
+const SIZES = { 1: '12px', 2: '13px', 3: '15px', 4: '18px', 5: '22px', 6: '28px', 7: '34px' };
+const FONTS = { mono: "'Share Tech Mono', monospace", terminal: "'Share Tech Mono', monospace", datapad: "'Chakra Petch', sans-serif", serif: 'Georgia, serif' };
+const clean = (s) => (s || '').trim().replace(/^["']|["']$/g, '');
+const trimNl = (s) => s.replace(/^\n+|\n+$/g, '');
+function styleOf(st, k) {
+  const sizeArg = st.size[st.size.length - 1]; const fontArg = (st.font[st.font.length - 1] || '').toLowerCase();
+  const deco = [(st.u > 0 || st.url > 0) ? 'underline' : '', st.s > 0 ? 'line-through' : ''].filter(Boolean).join(' ') || 'none';
+  return {
+    fw: st.b > 0 ? '700' : '400',
+    fs: (st.i > 0 || k === 'action') ? 'italic' : 'normal',
+    td: deco,
+    c: k === 'ooc' ? 'var(--j-ooc)' : k === 'action' ? 'var(--j-action)' : k === 'tr' ? 'var(--j-violet2)' : st.url > 0 ? 'var(--j-link)' : (st.color[st.color.length - 1] || 'inherit'),
+    sz: sizeArg ? (SIZES[sizeArg] || (/^\d+$/.test(sizeArg) ? sizeArg + 'px' : sizeArg)) : 'inherit',
+    ff: k === 'ooc' ? "'Share Tech Mono', monospace" : (FONTS[fontArg] || (fontArg ? fontArg : 'inherit'))
+  };
+}
+function parseInline(src) {
+  const runs = []; const st = { b: 0, i: 0, u: 0, s: 0, url: 0, color: [], size: [], font: [] };
+  const push = (t) => {
+    if (!t) return;
+    t.split(/(::[^:\n]+::|\(\([^\n]*?\)\)|<<[^>\n]*>>)/).forEach((p) => {
+      if (!p) return;
+      const k = /^::.*::$/.test(p) ? 'action' : /^\(\(.*\)\)$/.test(p) ? 'ooc' : /^<<.*>>$/.test(p) ? 'tr' : null;
+      runs.push({ t: p, ...styleOf(st, k) });
+    });
+  };
+  const re = /\[(\/?)(b|i|u|s|color|size|url|font)(?:=([^\]]*))?\]/gi; let last = 0; let m;
+  while ((m = re.exec(src))) {
+    push(src.slice(last, m.index)); last = re.lastIndex;
+    const close = m[1] === '/'; const tag = m[2].toLowerCase();
+    if (['b', 'i', 'u', 's', 'url'].includes(tag)) st[tag] = Math.max(0, st[tag] + (close ? -1 : 1));
+    else if (close) st[tag].pop(); else st[tag].push(clean(m[3]));
+  }
+  push(src.slice(last));
+  return runs;
+}
+function parseBlocks(src) {
+  const out = [];
+  const para = (t, align) => trimNl(t).split(/\n{2,}/).forEach((p) => { p = trimNl(p); if (p.trim()) out.push({ kind: 'p', align: align || 'left', runs: parseInline(p) }); });
+  const re = /\[(quote|spoiler|fieldset|scrollbox|comlink|holo|center|right|h2|h3|list|tabs|accordion|code|dice|img|bimg|media)(?:[= ]([^\]]*))?\]([\s\S]*?)\[\/\1\]|\[hr\]/gi; let last = 0; let m;
+  while ((m = re.exec(src))) {
+    para(src.slice(last, m.index)); last = re.lastIndex;
+    if (!m[1]) { out.push({ kind: 'hr' }); continue; }
+    const tag = m[1].toLowerCase(); const arg = clean(m[2]); const body = trimNl(m[3]);
+    if (tag === 'center' || tag === 'right') para(body, tag);
+    else if (tag === 'list') out.push({ kind: 'list', items: body.split('[*]').map((s) => s.trim()).filter(Boolean).map((s) => ({ runs: parseInline(s) })) });
+    else if (tag === 'tabs' || tag === 'accordion') { const tabs = []; const tr = /\[slide(?:\s+title=["']?([^"'\]]*)["']?)?\]([\s\S]*?)\[\/slide\]/gi; let t; while ((t = tr.exec(body))) tabs.push({ title: t[1] || 'Tab', runs: parseInline(trimNl(t[2])) }); out.push({ kind: 'tabs', tabs }); }
+    else if (tag === 'code' || tag === 'dice' || tag === 'img') out.push({ kind: tag, text: body });
+    else if (tag === 'bimg' || tag === 'media') out.push({ kind: 'img', text: (arg ? tag + ' ' + arg + ' · ' : '') + body });
+    else if (tag === 'scrollbox') out.push({ kind: 'fieldset', arg: 'Scrollbox', runs: parseInline(body) });
+    else out.push({ kind: tag, arg, runs: parseInline(body) });
+  }
+  para(src.slice(last));
+  return out;
+}
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const themeAccent = (a, t) => t === 'light' ? 'color-mix(in srgb, ' + a + ' 46%, #10181E)' : a;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: themeRead(), text: SAMPLE, hist: [], mode: 'split', drawer: null, spoil: {}, tab: {}, appendClaim: true, copyJournal: false, watch: true, posted: false };
+  }
+  wrap(open, close, ph) {
+    const el = document.getElementById('cmp'); const t = this.state.text;
+    let s = t.length, e = t.length;
+    if (el && typeof el.selectionStart === 'number') { s = el.selectionStart; e = el.selectionEnd; }
+    const sel = t.slice(s, e) || ph || '';
+    const next = t.slice(0, s) + open + sel + close + t.slice(e);
+    this.setState({ text: next, hist: [...this.state.hist.slice(-30), t], drawer: null, posted: false });
+    setTimeout(() => { const x = document.getElementById('cmp'); if (x) { x.focus(); x.setSelectionRange(s + open.length, s + open.length + sel.length); } }, 0);
+  }
+  renderVals() {
+    const A = themeAccent(this.props.accent ?? '#5CC8EE', this.state.theme);
+    const speech = this.props.speech ?? 'var(--j-link)';
+    const scan = (this.props.scanlines ?? true) ? '0.028' : '0';
+    const S = this.state; const set = (o) => this.setState(o);
+    const w = (o, c, p) => () => this.wrap(o, c, p);
+    const drawerBtn = (id) => () => set({ drawer: S.drawer === id ? null : id });
+    const B = (label, aria, act, ext) => ({ btn: true, sep: false, label, aria, act, on: false, bg: 'linear-gradient(180deg, #F7F8FA, #D5DAE0)', border: '#8C949E', ff: "'Share Tech Mono', monospace", fw: '600', fs: 'normal', td: 'none', ...(ext || {}) });
+    const D = (label, id) => B(label + ' ▾', label, drawerBtn(id), S.drawer === id ? { on: true, bg: A, border: A } : { on: false });
+    const SEP = { btn: false, sep: true };
+    const tools = [
+      B('B', 'Bold', w('[b]', '[/b]', 'bold text'), { ff: "Verdana, Geneva, sans-serif", fw: '800' }),
+      B('I', 'Italic', w('[i]', '[/i]', 'italic text'), { ff: 'Georgia, serif', fs: 'italic' }),
+      B('U', 'Underline', w('[u]', '[/u]', 'underlined text'), { ff: "Verdana, Geneva, sans-serif", td: 'underline' }),
+      B('S', 'Strikethrough', w('[s]', '[/s]', 'struck text'), { ff: "Verdana, Geneva, sans-serif", td: 'line-through' }),
+      SEP, D('Colour', 'color'), D('Size', 'size'), D('Font', 'font'),
+      SEP, B('H', 'Heading', w('[h2]', '[/h2]', 'Heading'), { ff: "'Chakra Petch', sans-serif", fw: '700' }), B('Center', 'Center align', w('[center]', '[/center]', 'centred text')), B('Right', 'Right align', w('[right]', '[/right]', 'right-aligned text')), B('List', 'Bulleted list', w('[list]\n[*]', '\n[*]Second item\n[/list]', 'First item')),
+      SEP, B('Link', 'Insert link', w('[url=https://]', '[/url]', 'link text')), B('Img', 'Insert image', w('[img]', '[/img]', 'https://image-url')), B('Media', 'Embed media', w('[media=youtube]', '[/media]', 'video-id')),
+      SEP, B('Quote', 'Quote', w('[quote=Name]', '[/quote]', 'quoted text')), B('Spoiler', 'Spoiler', w('[spoiler=Title]', '[/spoiler]', 'hidden text')), B('Code', 'Code block', w('[code]', '[/code]', 'code')), B('—', 'Horizontal rule', w('\n[hr]\n', '', '')),
+      SEP, D('Layout', 'layout'), D('Role-play', 'rp'),
+      SEP, B('Undo', 'Undo', () => { if (S.hist.length) set({ text: S.hist[S.hist.length - 1], hist: S.hist.slice(0, -1) }); })
+    ];
+    const swatches = [['White', 'var(--j-hi)'], ['Holo', 'var(--j-link)'], ['Gold', 'var(--j-gold)'], ['Green', 'var(--j-ok)'], ['Violet', 'var(--j-violet)'], ['Ember', 'var(--j-warn)'], ['Grey', 'var(--j-muted)']];
+    const drawers = {
+      color: { title: 'COLOUR', items: swatches.map(([l, c]) => ({ label: l, hint: c, color: c, swatch: true, ff: "Verdana, Geneva, sans-serif", act: w('[color=' + c + ']', '[/color]', 'coloured text') })) },
+      size: { title: 'SIZE', items: [['Small', 2], ['Normal', 3], ['Large', 4], ['Huge', 5], ['Title', 6]].map(([l, n]) => ({ label: l, hint: '[size=' + n + ']', color: 'var(--j-text)', swatch: false, ff: "Verdana, Geneva, sans-serif", act: w('[size=' + n + ']', '[/size]', l.toLowerCase() + ' text') })) },
+      font: { title: 'FONT', items: [['Terminal', 'terminal', "'Share Tech Mono', monospace"], ['Datapad', 'datapad', "'Chakra Petch', sans-serif"], ['Serif', 'serif', 'Georgia, serif']].map(([l, k, ff]) => ({ label: l, hint: '[font=' + k + ']', color: 'var(--j-text)', swatch: false, ff, act: w('[font=' + k + ']', '[/font]', 'text') })) },
+      layout: { title: 'LAYOUT', items: [
+        { label: 'Tabs', hint: 'Tabbed panels', act: w('[tabs][slide title="Tab one"]', '[/slide][slide title="Tab two"]Second panel[/slide][/tabs]', 'First panel') },
+        { label: 'Accordion', hint: 'Collapsible slides', act: w('[accordion][slide title="Section"]', '[/slide][/accordion]', 'content') },
+        { label: 'Fieldset', hint: 'Titled box', act: w('[fieldset=Title]', '[/fieldset]', 'boxed content') },
+        { label: 'Scrollbox', hint: 'Fixed-height scrolling box', act: w('[scrollbox=200]', '[/scrollbox]', 'long content') },
+        { label: 'Table', hint: 'Table', act: w('[table]\n[tr][th]Header[/th][th]Header[/th][/tr]\n[tr][td]', '[/td][td]Cell[/td][/tr]\n[/table]', 'Cell') },
+        { label: 'Float image', hint: 'Block image, floated', act: w('[bimg width=200px float=right]', '[/bimg]', 'https://image-url') }
+      ].map((x) => ({ ...x, color: 'var(--j-text)', swatch: false, ff: "Verdana, Geneva, sans-serif" })) },
+      rp: { title: 'ROLE-PLAY', items: [
+        { label: 'Speech in my colour', hint: speech, act: w('[color=' + speech + ']"', '"[/color]', 'Dialogue') },
+        { label: '::Action::', hint: 'In-game emote style', act: w('::', '::', 'draws a slow breath') },
+        { label: '((OOC))', hint: 'Out-of-character note', act: w('((', '))', 'out of character') },
+        { label: '<<Translated>>', hint: 'Speech in another language', act: w('<<', '>>', 'translated speech') },
+        { label: 'Comlink', hint: 'Comlink transmission box', act: w('[comlink=Sender]', '[/comlink]', 'transmission') },
+        { label: 'Holo-message', hint: 'Holographic message box', act: w('[holo=Sender]', '[/holo]', 'message') },
+        { label: 'Dice roll', hint: 'Rolled by the server on post', act: w('[dice]', '[/dice]', '1d20') },
+        { label: 'Claim tag', hint: 'Journal XP claim status', act: w('\n(( ', ' ))', 'L2, M1, DIR2') }
+      ].map((x) => ({ ...x, color: 'var(--j-text)', swatch: false, ff: "Verdana, Geneva, sans-serif" })) }
+    };
+    const dr = S.drawer ? drawers[S.drawer] : null;
+
+    const blocks = parseBlocks(S.text).map((b, i) => {
+      const k = b.kind; const open = !!S.spoil[i]; const ti = Math.min(S.tab[i] || 0, Math.max(0, (b.tabs || []).length - 1));
+      return { ...b, runs: b.runs || [], arg: b.arg || '', text: b.text || '', items: b.items || [],
+        isP: k === 'p', isH: k === 'h2' || k === 'h3', hSize: k === 'h3' ? '18px' : '22px', isQuote: k === 'quote', isSpoiler: k === 'spoiler', isFieldset: k === 'fieldset',
+        isComlink: k === 'comlink', isHolo: k === 'holo', isTabs: k === 'tabs', isList: k === 'list', isCode: k === 'code', isDice: k === 'dice', isImg: k === 'img', isHr: k === 'hr',
+        open, chev: open ? '▾' : '▸', toggle: () => set({ spoil: { ...S.spoil, [i]: !open } }),
+        tabs: (b.tabs || []).map((t, j) => ({ title: t.title, on: j === ti, bg: j === ti ? 'var(--j-panel2)' : 'transparent', fg: j === ti ? 'var(--j-hi)' : 'var(--j-muted)', line: j === ti ? A : 'transparent', pick: () => set({ tab: { ...S.tab, [i]: j } }) })),
+        activeRuns: b.tabs && b.tabs[ti] ? b.tabs[ti].runs : [] };
+    });
+    const modes = [['write', 'Write'], ['split', 'Split'], ['preview', 'Preview']].map(([id, label]) => ({ label, on: S.mode === id, bg: S.mode === id ? A : 'transparent', fg: S.mode === id ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => set({ mode: id }) }));
+    return {
+      footLegal: () => { try { localStorage.setItem('jedi.about.tab', 'legal'); } catch (e) {} }, footAbout: () => { try { localStorage.setItem('jedi.about.tab', 'about'); } catch (e) {} }, footRules: () => { try { localStorage.setItem('jedi.temple.tab', 'rules'); } catch (e) {} },
+      jtheme: this.state.theme, onTheme: (t) => { if (t !== this.state.theme) this.setState({ theme: t }); },
+      accent: A, speech, scan, tools, modes,
+      showEditor: S.mode !== 'preview', showPreview: S.mode !== 'write',
+      drawerOpen: !!dr, drawerTitle: dr ? dr.title : '', drawerItems: dr ? dr.items : [],
+      text: S.text, chars: S.text.length, onText: (ev) => set({ text: ev.target.value, posted: false }),
+      blocks, claimTag: 'DIR2', appendClaim: S.appendClaim, copyJournal: S.copyJournal, watch: S.watch,
+      toggleClaim: () => set({ appendClaim: !S.appendClaim }), toggleJournal: () => set({ copyJournal: !S.copyJournal }), toggleWatch: () => set({ watch: !S.watch }),
+      undo: () => { if (S.hist.length) set({ text: S.hist[S.hist.length - 1], hist: S.hist.slice(0, -1) }); },
+      post: () => set({ posted: true }), posted: S.posted,
+      postedMsg: 'Reply posted to the thread' + (S.copyJournal ? ' and copied to your journal' : '') + '. Dice rolled server-side: 1d20 → 14.',
+      reset: () => set({ text: SAMPLE, hist: [], posted: false, spoil: {}, tab: {}, drawer: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

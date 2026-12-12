@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI Comport Classes and XP Ledger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0;background:#2A2742}
+a{color:var(--j-link);text-decoration:none}a:hover{color:var(--j-linkhover)}
+input,textarea{color-scheme:dark}
+.jedi-root{background:linear-gradient(180deg,rgba(46,40,92,0.30) 0%,rgba(30,26,58,0.55) 55%,rgba(20,18,38,0.85) 100%),url(/_blob/373b8499e7473b429868e25ee68eafe0) center top/cover no-repeat fixed,#3A3760}.jc-head{background:repeating-linear-gradient(0deg,rgba(6,12,18,0.18) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(10,20,28,0.50) 0%,rgba(10,20,28,0.86) 55%,rgba(10,20,28,0.94) 100%),url(/_blob/a31c230feba070ad1433cbea9c6247d8) center bottom/cover no-repeat,#0C1720}.jc-logo{background:url(/_blob/a31c230feba070ad1433cbea9c6247d8) center/cover no-repeat}
+/*jd-mobile*/
+@media (max-width: 760px){
+.jedi-root{padding:0 0 20px !important}
+.jd-wrap{flex-direction:column !important;align-items:stretch !important}
+.jd-rail{flex-direction:row !important;justify-content:center;flex-wrap:wrap;gap:6px !important;padding:8px 10px !important;margin:0 !important;background:linear-gradient(180deg,#E9ECF0,#BCC3CC);border-bottom:1px solid #7F8892}
+.jd-rail>a,.jd-rail>button{width:auto !important;height:40px !important;padding:0 12px 0 5px;gap:8px;border-radius:10px !important;border-right:1px solid #8C949E !important;box-shadow:none !important;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#1D252D !important;text-transform:uppercase}
+.jd-rail>a>span,.jd-rail>button>span{width:30px !important;height:30px !important}
+.jd-rail>a::after,.jd-rail>button::after{content:attr(data-label)}
+.jd-bezel{border-radius:0 !important;padding:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-bezel-top{display:none !important}
+.jd-screen{border-radius:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-mainnav{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;padding:10px 12px !important}
+.jd-mainnav a{padding:8px 4px !important;min-height:40px !important;justify-content:center;font-size:12px !important;letter-spacing:.08em !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%) !important}
+.jd-foot{padding:10px 12px 12px !important}
+.jd-foot nav{gap:2px 4px !important}
+.jd-foot nav a,.jd-foot nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 8px !important}
+.jd-pad{padding-left:14px !important;padding-right:14px !important}
+.jd-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jd-tabs button,.jd-tabs a{flex:none}
+}
+</style>
+</helmet>
+<div data-jtheme="{{jtheme}}" class="jedi-root" style="min-height: 100vh; padding: 40px 16px 56px; box-sizing: border-box; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.55">
+
+<div class="jd-wrap" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-start">
+
+<nav aria-label="Network" class="jd-rail" style="flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 72px; margin-right: -6px; position: relative; z-index: 1">
+<a href="Datapad.dc.html" aria-label="HoloNet" data-label="HoloNet" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9D3DC" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg>
+</span>
+</a>
+<a href="DatapadComport.dc.html" aria-label="Comport" data-label="Comport" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; box-shadow: 0 0 12px {{accent}}; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-onacc)" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+</span>
+</a>
+<a href="https://rpmod.jediholo.net" target="_blank" rel="noopener" aria-label="RPMod" data-label="RPMod" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #C9D3DC">RP</span>
+</a>
+</nav>
+
+<div class="jd-bezel" style="flex: 1 1 auto; min-width: 0; border-radius: 44px; padding: 14px; background: linear-gradient(180deg, #F2F4F7 0%, #D3D8DE 40%, #B6BDC6 100%); border: 1px solid #7F8892; box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #9AA2AC, 0 30px 60px rgba(10,8,30,0.55)">
+
+<div class="jd-bezel-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 22px 12px">
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #4A525C">JEDI ORDER · TRAINING LEDGER</span>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #7A838D"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #F7F8FA, #8C949E); border: 1px solid #6E7781"></span>
+</div>
+</div>
+
+<div class="jd-screen" style="border-radius: 32px; overflow: hidden; border: 3px solid #737C87; box-shadow: inset 0 0 0 1px #0A1118; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0px, rgba(255,255,255,{{scan}}) 1px, transparent 1px, transparent 3px), var(--j-screen)">
+
+<div class="jc-head" style="padding: 24px 32px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--j-line4)">
+<div>
+<a href="DatapadComport.dc.html" style="display: block"><span class="jc-logo" role="img" aria-label="JEDI Comport" style="display: block; width: min(440px, 78vw); aspect-ratio: 635 / 184; border-radius: 6px 18px 6px 6px; border: 1px solid rgba(127,211,242,0.40); box-shadow: 0 0 24px rgba(127,211,242,0.25), inset 0 0 0 1px rgba(255,255,255,0.08)"></span></a>
+<div style="margin-top: 8px; font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 0.28em; color: #8ED8F5; text-shadow: 0 0 8px rgba(0,0,0,0.8)">CLASSES &amp; XP LEDGER · MONTH 473 · DAY 21</div>
+</div>
+<div style="position: relative; z-index: 5"><dc-import name="AccountBar" accent="{{accent}}" theme="{{jtheme}}" on-theme="{{onTheme}}" on-session="{{onSession}}" force-open="{{forceLogin}}" on-close="{{closeLogin}}" hint-size="240px,44px"></dc-import></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 24px; background: var(--j-bar); border-bottom: 1px solid var(--j-line4)">
+<dc-import name="ComportTabs" current="ledger" accent="{{accent}}" hint-size="100%,40px"></dc-import>
+<div role="group" aria-label="Your tools" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted2)">YOUR TOOLS</span>
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="4"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" disabled="{{r.locked}}" title="{{r.hint}}" style="min-height: 38px; padding: 0 14px; border-radius: 4px 10px 4px 4px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: {{r.cursor}}">{{r.label}}</button></sc-for>
+</div>
+</div>
+
+<div style="padding: 24px">
+
+<sc-if value="{{ssoOut}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 560px; margin: 32px auto; text-align: center; padding: 32px 28px; border-radius: 4px 20px 4px 20px; border: 1px solid var(--j-line2); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: {{accent}}">MEMBERS ONLY</div>
+<h2 style="margin: 6px 0 8px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; color: var(--j-hi)">Log in to use Classes &amp; XP</h2>
+<p style="margin: 0 0 18px; color: var(--j-text3)">Use your Comport account. Sign-ups, attendance, mentor approvals and Council tools unlock according to your rank.</p>
+<button type="button" onClick="{{openLoginBar}}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 4px 14px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Log in</button>
+</section>
+</sc-if>
+<sc-if value="{{ssoIn}}" hint-placeholder-val="{{true}}">
+
+<sc-if value="{{isPadawan}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em; color: var(--j-hi)">Open sessions</h2>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)">Maximum student XP per activity, per the Guidelines</span>
+</div>
+<sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
+<article style="background: var(--j-panel); border: 1px solid {{c.border}}; border-radius: 4px 20px 4px 20px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<div style="flex: none; width: 76px; text-align: center; padding: 8px 0; border-radius: 4px 12px 4px 4px; background: var(--j-inset); border: 1px solid var(--j-line)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted)">473</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; color: var(--j-hi)">{{c.day}}</div>
+</div>
+<div style="flex: 999 1 260px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 2px">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; padding: 1px 7px; border-radius: 3px; border: 1px solid {{c.typeColor}}; color: {{c.typeColor}}">{{c.typeUp}}</span>
+<sc-if value="{{c.approved}}" hint-placeholder-val="{{false}}"><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; padding: 1px 7px; border-radius: 3px; border: 1px solid var(--j-gold); color: var(--j-gold)">ARC-APPROVED</span></sc-if>
+<sc-if value="{{c.pending}}" hint-placeholder-val="{{false}}"><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; padding: 1px 7px; border-radius: 3px; border: 1px dashed var(--j-gold); color: var(--j-comtext2)">APPROVAL PENDING</span></sc-if>
+<sc-if value="{{c.isNew}}" hint-placeholder-val="{{false}}"><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; padding: 1px 7px; border-radius: 3px; background: {{accent}}; color: var(--j-onacc)">NEW</span></sc-if>
+<sc-if value="{{c.dept}}" hint-placeholder-val="{{false}}"><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; padding: 1px 7px; border-radius: 3px; border: 1px solid var(--j-info); color: var(--j-info)">DEPT · {{c.dept}}</span></sc-if>
+<span style="font-size: 13px; color: var(--j-muted)">{{c.series}}</span>
+</div>
+<h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 19px; color: var(--j-hi)">{{c.title}}</h3>
+<p style="margin: 2px 0 0; font-size: 14px; color: var(--j-muted)">{{c.meta}} · run by {{c.host}}</p>
+</div>
+<div style="flex: 1 1 200px; display: flex; gap: 16px; align-items: center; justify-content: flex-end">
+<div style="text-align: right; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)">
+<div style="font-size: 18px; color: {{accent}}">up to {{c.max}} XP</div>
+<div>{{c.seats}}</div>
+</div>
+<button type="button" onClick="{{c.toggle}}" style="min-width: 128px; min-height: 44px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 1px solid {{accent}}; background: {{c.btnBg}}; color: {{c.btnFg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">{{c.btnLabel}}</button>
+</div>
+</article>
+</sc-for>
+</main>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: var(--j-panel2); border: 1px solid var(--j-line); border-radius: 4px 16px 4px 4px; padding: 16px">
+<h2 style="margin: 0 0 10px; font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">My training record</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 10px 12px; border-radius: 4px; background: var(--j-inset); border: 1px solid var(--j-line); font-family: 'Share Tech Mono', monospace; font-size: 12px">
+<span style="color: var(--j-muted)">RPMOD</span><span style="color: var(--j-ok); text-align: right">::JEDI::Tavi · linked</span>
+<span style="color: var(--j-muted)">MENTOR</span><span style="color: var(--j-hi); text-align: right">Kn. Sela Varin</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 6px">
+<span style="color: var(--j-muted); font-size: 14px">Applied this month</span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; color: var(--j-hi)">{{myTotal}} XP</span>
+</div>
+<sc-for list="{{myGrants}}" as="m" hint-placeholder-count="3">
+<div style="padding: 8px 0; border-top: 1px solid var(--j-line3); font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 10px"><span style="min-width: 0"><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-muted)">{{m.code}}</span> {{m.title}}</span><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-hi); flex: none">+{{m.xp}}</span></div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: {{m.color}}">{{m.status}}</div>
+</div>
+</sc-for>
+</section>
+<section style="background: var(--j-inset); border: 1px dashed var(--j-line2); border-radius: 4px 16px 4px 4px; padding: 16px; font-size: 14px; color: var(--j-muted)">
+<span style="font-family: 'Share Tech Mono', monospace; color: {{accent}}">HOW IT WORKS //</span> Sign up and attend. The running Knight confirms who was there and posts in your journal. Because you have a mentor, XP from other Knights' sessions goes to Kn. Sela Varin to approve before it reaches RPMod.
+</section>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isKnight}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<main style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Sessions</h2>
+<button type="button" onClick="{{openCreate}}" aria-pressed="{{kCreate}}" style="min-height: 38px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{createBtnBg}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">+ Create session</button>
+</div>
+<sc-if value="{{justCreated}}" hint-placeholder-val="{{false}}"><div role="status" style="margin: 12px 20px 0; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--j-ok); background: rgba(127,224,176,0.08); font-size: 14px; color: var(--j-text)">{{justCreated}}</div></sc-if>
+<div style="display: flex; gap: 10px; overflow-x: auto; padding: 14px 20px">
+<sc-for list="{{runList}}" as="x" hint-placeholder-count="4">
+<button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="flex: 0 0 210px; text-align: left; padding: 10px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid {{x.border}}; background: {{x.bg}}; cursor: pointer; color: var(--j-text)">
+<span style="display: flex; justify-content: space-between; gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 11px"><span style="color: {{accent}}">{{x.code}}</span><span style="color: {{x.tColor}}">{{x.typeUp}}</span></span>
+<span style="display: block; margin-top: 2px; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 15px; line-height: 1.25; color: var(--j-hi)">{{x.title}}</span>
+<span style="display: block; margin-top: 4px; font-size: 12px; color: {{x.hostColor}}">{{x.hostTxt}}</span>
+<span style="display: block; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: {{x.stColor}}">{{x.statusTxt}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{kCreate}}" hint-placeholder-val="{{false}}">
+<section aria-label="Create a session" style="background: var(--j-panel); border: 1px solid {{accent}}; border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 12px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)"><h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Create a session</h2></div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 999 1 420px; min-width: 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid var(--j-line3)">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Title<input type="text" value="{{nf.title}}" onChange="{{nfSet.title}}" placeholder="e.g. Saber Arts: Shii-Cho fundamentals" style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; height: 44px; font: 600 16px 'Chakra Petch', sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Series or arc · optional<input type="text" value="{{nf.series}}" onChange="{{nfSet.series}}" placeholder="e.g. A Soldier's Duty · Part IV" style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+<div>
+<div style="font-size: 12px; color: var(--j-muted); margin-bottom: 4px">Type</div>
+<div role="group" aria-label="Session type" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{nfTypes}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 500 12px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">{{t.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end">
+<div><div style="font-size: 12px; color: var(--j-muted); margin-bottom: 4px">Date</div><div style="display: flex; align-items: center; border: 1px solid var(--j-line2); border-radius: 4px; overflow: hidden"><button type="button" onClick="{{nfDayDown}}" aria-label="Earlier day" style="width: 34px; height: 38px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 16px; cursor: pointer">‹</button><span style="min-width: 86px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 16px; color: var(--j-hi)">{{nfDate}}</span><button type="button" onClick="{{nfDayUp}}" aria-label="Later day" style="width: 34px; height: 38px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 16px; cursor: pointer">›</button></div></div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted); flex: 0 1 120px">Time<input type="text" value="{{nf.time}}" onChange="{{nfSet.time}}" placeholder="1900 GST" style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; font-family: 'Share Tech Mono', monospace"></label>
+<div><div style="font-size: 12px; color: var(--j-muted); margin-bottom: 4px">Length</div><div style="display: flex; align-items: center; border: 1px solid var(--j-line2); border-radius: 4px; overflow: hidden"><button type="button" onClick="{{nfHoursDown}}" aria-label="Shorter" style="width: 34px; height: 38px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 16px; cursor: pointer">−</button><span style="min-width: 52px; text-align: center; font-family: 'Share Tech Mono', monospace; color: var(--j-hi)">{{nf.hours}} H</span><button type="button" onClick="{{nfHoursUp}}" aria-label="Longer" style="width: 34px; height: 38px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 16px; cursor: pointer">+</button></div></div>
+<div><div style="font-size: 12px; color: var(--j-muted); margin-bottom: 4px">Places</div><div style="display: flex; align-items: center; border: 1px solid var(--j-line2); border-radius: 4px; overflow: hidden"><button type="button" onClick="{{nfCapDown}}" aria-label="Fewer places" style="width: 34px; height: 38px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 16px; cursor: pointer">−</button><span style="min-width: 44px; text-align: center; font-family: 'Share Tech Mono', monospace; color: var(--j-hi)">{{nf.cap}}</span><button type="button" onClick="{{nfCapUp}}" aria-label="More places" style="width: 34px; height: 38px; border: 0; background: var(--j-inset); color: var(--j-text2); font-size: 16px; cursor: pointer">+</button></div></div>
+</div>
+<div>
+<div style="font-size: 12px; color: var(--j-muted); margin-bottom: 4px">Where</div>
+<div role="group" aria-label="Location" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{nfPlaces}}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="min-height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}; font: 500 12px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">{{p.label}}</button></sc-for></div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Department · optional (adds DEP)<input type="text" value="{{nf.dept}}" onChange="{{nfSet.dept}}" placeholder="e.g. Aces · leave empty if none" style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Student tracker section · where attendees' trackers file it<select value="{{nf.track}}" onChange="{{nfTrack}}" style="height: 40px; box-sizing: border-box; padding: 0 8px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif"><sc-for list="{{catOptions}}" as="o" hint-placeholder-count="8"><option value="{{o.id}}">{{o.label}}</option></sc-for></select></label>
+<sc-if value="{{nfIsMission}}" hint-placeholder-val="{{false}}">
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--j-gold); background: rgba(240,195,106,0.06); font-size: 14px; color: var(--j-comtext); cursor: pointer"><input type="checkbox" checked="{{nf.approval}}" onChange="{{nfToggleApproval}}" style="margin-top: 3px; width: 16px; height: 16px; accent-color: var(--j-gold)"><span>{{approvalLabel}}<span style="display: block; font-size: 12px; color: var(--j-comtext2)">{{approvalHint}}</span></span></label>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">Description · shown to students on sign-up<textarea rows="4" value="{{nf.desc}}" onChange="{{nfSet.desc}}" placeholder="What will you cover? What should students bring or prepare?" style="box-sizing: border-box; padding: 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; resize: vertical"></textarea></label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--j-text2); cursor: pointer"><input type="checkbox" checked="{{nf.announce}}" onChange="{{nfToggleAnnounce}}" style="width: 16px; height: 16px; accent-color: {{accent}}">Also post it in Classes &amp; Events and on the HoloNet calendar</label>
+<sc-if value="{{nfErr}}" hint-placeholder-val="{{false}}"><div role="alert" style="padding: 8px 12px; border-radius: 4px; border: 1px solid var(--j-warn); background: rgba(242,160,123,0.08); font-size: 13px; color: var(--j-warntext)">{{nfErr}}</div></sc-if>
+<div style="display: flex; gap: 8px; justify-content: flex-end">
+<button type="button" onClick="{{closeCreate}}" style="min-height: 44px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{createSession}}" style="min-height: 44px; padding: 0 20px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Create session</button>
+</div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 18px 20px; background: var(--j-screen); display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-muted)">HOW IT WILL APPEAR</div>
+<article style="border-radius: 4px 16px 4px 16px; border: 1px solid {{accent}}; background: var(--j-panel); padding: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 11px"><span style="color: {{accent}}">{{nfDate}}</span><span style="padding: 0 6px; border-radius: 3px; border: 1px solid {{nfTypeColor}}; color: {{nfTypeColor}}">{{nfTypeUp}}</span><sc-if value="{{nfApprTag}}" hint-placeholder-val="{{false}}"><span style="padding: 0 6px; border-radius: 3px; border: 1px solid var(--j-gold); color: var(--j-gold)">{{nfApprTag}}</span></sc-if></div>
+<div style="margin-top: 4px; font-size: 12px; color: var(--j-muted)">{{nf.series}}</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 18px; color: var(--j-hi)">{{nfTitleShown}}</div>
+<div style="font-size: 13px; color: var(--j-muted)">{{nfMeta}}</div>
+<p style="margin: 8px 0 0; font-size: 13px; color: var(--j-text2); white-space: pre-wrap">{{nf.desc}}</p>
+</article>
+<div style="padding: 12px; border-radius: 4px; border: 1px solid var(--j-line); background: var(--j-inset); display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: var(--j-muted)">Students can earn</span><span style="font-family: 'Share Tech Mono', monospace; color: {{accent}}">up to {{nfMax}} XP</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: var(--j-muted)">Your claim as host</span><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{nfClaim}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: var(--j-muted)">Knights taking part</span><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{nfKnightClaim}}</span></div>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{kRun}}" hint-placeholder-val="{{true}}">
+<div style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Confirm attendance</h2>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">{{session.code}} · {{session.typeUp}}{{session.apprTxt}}</span>
+</div>
+<div style="padding: 18px 20px; border-bottom: 1px solid var(--j-line3)">
+<div style="font-size: 13px; color: var(--j-muted)">{{session.series}}</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 22px; color: var(--j-hi)">{{session.title}}</div>
+<div style="font-size: 14px; color: var(--j-muted)">{{session.meta}}</div>
+</div>
+
+<sc-if value="{{runNotice}}" hint-placeholder-val="{{false}}"><div style="margin: 14px 20px 0; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--j-info); background: rgba(156,189,227,0.08); font-size: 14px; color: var(--j-info2)">{{runNotice}}</div></sc-if>
+<sc-if value="{{showSignups}}" hint-placeholder-val="{{false}}">
+<div style="padding: 14px 20px"><div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--j-muted); margin-bottom: 6px">SIGNED UP · {{signupCount}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{signupNames}}" as="n" hint-placeholder-count="3"><span style="padding: 3px 10px; border-radius: 999px; border: 1px solid var(--j-line2); font-size: 13px; color: var(--j-text)">{{n}}</span></sc-for></div></div>
+</sc-if>
+<sc-if value="{{canRun}}" hint-placeholder-val="{{true}}">
+<div>
+<div style="padding: 10px 20px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--j-muted); border-bottom: 1px solid var(--j-line3)">STUDENTS · {{session.typeUp}}, MAX {{session.max}} XP · EACH GRANT POSTED SEPARATELY</div>
+<sc-for list="{{roster}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--j-line3); opacity: {{r.dim}}">
+<div style="flex: 999 1 200px; min-width: 0">
+<div style="font-weight: 600; color: var(--j-hi)">{{r.name}}</div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{r.routeColor}}">{{r.routeTxt}}</div>
+</div>
+<button type="button" onClick="{{r.togglePresent}}" aria-pressed="{{r.present}}" style="min-height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: {{r.presBg}}; color: {{r.presFg}}; font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">{{r.presLabel}}</button>
+<div style="display: flex; align-items: center; border: 1px solid var(--j-line2); border-radius: 4px; overflow: hidden">
+<button type="button" onClick="{{r.dec}}" aria-label="Less XP for {{r.name}}" style="width: 36px; height: 36px; border: 0; background: var(--j-inset); color: var(--j-text2); font: 500 16px 'Share Tech Mono', monospace; cursor: pointer">−</button>
+<span style="width: 56px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 15px; color: {{r.xpColor}}">{{r.xp}} XP</span>
+<button type="button" onClick="{{r.inc}}" aria-label="More XP for {{r.name}}" style="width: 36px; height: 36px; border: 0; background: var(--j-inset); color: var(--j-text2); font: 500 16px 'Share Tech Mono', monospace; cursor: pointer">+</button>
+</div>
+<button type="button" onClick="{{r.toggleAssign}}" aria-pressed="{{r.assign}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid {{r.asgBorder}}; background: transparent; color: {{r.asgFg}}; font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">+1 ON ASSIGNMENT</button>
+</div>
+</sc-for>
+<sc-if value="{{rosterEmpty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 14px 20px; color: var(--j-muted); border-bottom: 1px solid var(--j-line3)">No one signed up. Add the students who attended as walk-ins below.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--j-line3)">
+<label for="walkin" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add a walk-in attendee</label>
+<input id="walkin" type="text" value="{{walkin}}" onChange="{{setWalkin}}" placeholder="Add a walk-in (character name)" style="flex: 1 1 220px; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-text); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif">
+<button type="button" onClick="{{addWalkin}}" style="height: 40px; padding: 0 16px; border-radius: 4px 10px 4px 4px; border: 1px solid #8C949E; background: linear-gradient(180deg, #F2F4F7, #BCC3CC); color: #1D252D; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Add</button>
+</div>
+<sc-if value="{{isMissionRun}}" hint-placeholder-val="{{true}}">
+<div style="padding: 10px 20px; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--j-muted); border-bottom: 1px solid var(--j-line3)">KNIGHTS &amp; MASTERS ROLE-PLAYING IN THIS MISSION</div>
+<sc-for list="{{kRoster}}" as="k" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--j-line3)">
+<span style="flex: 999 1 200px; font-weight: 600; color: var(--j-hi)">{{k.name}}</span>
+<button type="button" onClick="{{k.toggle}}" aria-pressed="{{k.present}}" style="min-height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: {{k.bg}}; color: {{k.fg}}; font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">{{k.label}}</button>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-gold)">{{k.claim}}</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; border-bottom: 1px solid var(--j-line3)">
+<label for="kadd" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add a participating Knight</label>
+<input id="kadd" type="text" value="{{kAdd}}" onChange="{{setKAdd}}" placeholder="Add a Knight or Master who took part" style="flex: 1 1 220px; min-width: 0; height: 38px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-text); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif">
+<button type="button" onClick="{{addKnight}}" style="height: 38px; padding: 0 14px; border-radius: 4px 10px 4px 4px; border: 1px solid #8C949E; background: linear-gradient(180deg, #F2F4F7, #BCC3CC); color: #1D252D; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Add</button>
+</div>
+</sc-if>
+<div style="padding: 14px 20px; border-bottom: 1px solid var(--j-line3); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--j-muted)">JOURNAL POSTS · ONE IN EACH ATTENDEE'S JOURNAL, WITH THEIR GRANT</span>
+<div role="group" aria-label="How to write the journal posts" style="display: flex; gap: 4px">
+<sc-for list="{{jmodes}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid {{m.border}}; background: {{m.bg}}; color: {{m.fg}}; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.06em; cursor: pointer">{{m.label}}</button></sc-for>
+</div>
+</div>
+<label for="notes" style="font-size: 12px; color: var(--j-muted)">{{notesLabel}}</label>
+<textarea id="notes" rows="3" value="{{notes}}" onChange="{{setNotes}}" placeholder="{{notesPh}}" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-text); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; resize: vertical"></textarea>
+<sc-if value="{{jIndividual}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)"><span>PERSONAL NOTES · {{pnWritten}} OF {{pnTotal}} WRITTEN</span><span>BB CODES WORK HERE</span></div>
+<sc-for list="{{pnotes}}" as="n" hint-placeholder-count="3">
+<div style="padding: 10px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid {{n.border}}; background: var(--j-panel3)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 6px"><label for="{{n.id}}" style="font-weight: 600; color: var(--j-hi)">{{n.name}}</label><span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{n.grantColor}}">{{n.grant}}</span></div>
+<textarea id="{{n.id}}" rows="3" value="{{n.val}}" onChange="{{n.edit}}" placeholder="{{n.ph}}" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-text); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; resize: vertical"></textarea>
+</div>
+</sc-for>
+<sc-if value="{{pnNone}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: var(--j-muted)">Mark at least one student present to write to them.</p></sc-if>
+</sc-if>
+</div>
+<sc-for list="{{knightWarnings}}" as="w" hint-placeholder-count="0">
+<div style="margin: 14px 20px 0; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--j-warn); background: rgba(242,160,123,0.08); font-size: 14px; color: var(--j-warntext)">{{w}}</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-muted)">{{summary}}</div>
+<button type="button" onClick="{{confirm}}" style="min-height: 48px; padding: 0 22px; border-radius: 4px 14px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 14px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Confirm &amp; send</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isConfirmed}}" hint-placeholder-val="{{false}}">
+<div style="padding: 18px 20px">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-ok); background: rgba(127,224,176,0.08); margin-bottom: 14px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-ok)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>
+<span style="color: var(--j-text)">Confirmed. Journal posts made, XP routed, and the session is logged for the Council.</span>
+</div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 13px; background: var(--j-inset); border: 1px solid var(--j-line); border-radius: 4px; padding: 12px 14px">
+<div style="color: var(--j-muted); margin-bottom: 6px">ROUTING // {{session.code}}</div>
+<sc-for list="{{syncLines}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 3px 0"><span style="color: var(--j-text)">{{s.who}}</span><span style="color: {{s.color}}">{{s.result}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{hasPosted}}" hint-placeholder-val="{{true}}">
+<div style="margin-top: 12px; padding: 12px 14px; border-radius: 4px; border: 1px solid var(--j-line); background: var(--j-inset)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted); margin-bottom: 6px">JOURNAL POSTS // {{postedCount}}</div>
+<sc-for list="{{posted}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 4px 0; border-top: 1px solid var(--j-line3)"><span style="color: var(--j-text)">{{p.name}} <span style="font-size: 12px; color: var(--j-muted)">{{p.kind}}</span></span><a href="Journals.dc.html" onClick="{{p.go}}" style="font-family: 'Share Tech Mono', monospace; font-size: 13px">Open their journal »</a></div>
+</sc-for>
+</div>
+</sc-if>
+<button type="button" onClick="{{reset}}" style="margin-top: 14px; min-height: 44px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Reset this session (prototype)</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</main>
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: var(--j-panel2); border: 1px solid var(--j-line); border-radius: 4px 16px 4px 4px; padding: 16px">
+<h2 style="margin: 0 0 6px; font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">My claim status · 473</h2>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 20px; color: var(--j-hi)">(( {{knightClaim.tag}} ))</div>
+<p style="margin: 6px 0 10px; font-size: 13px; color: var(--j-muted)">Kept up to date automatically. Added to your journal footer and month-end claim.</p>
+<sc-for list="{{knightClaim.lines}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--j-line3); font-size: 14px"><span style="color: var(--j-text2)"><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{l.code}}</span> {{l.label}} ×{{l.used}}</span><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-hi)">{{l.xp}}</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--j-line); font-family: 'Share Tech Mono', monospace"><span style="color: var(--j-muted)">CLAIM</span><span style="color: {{accent}}">{{knightClaim.total}} XP</span></div>
+</section>
+<section style="background: var(--j-inset); border: 1px dashed var(--j-line2); border-radius: 4px 16px 4px 4px; padding: 16px; font-size: 14px; color: var(--j-muted)">
+<span style="font-family: 'Share Tech Mono', monospace; color: {{accent}}">ROUTING //</span> Students with a mentor get your XP as a recommendation for their mentor to approve. Masterless students, and your own apprentices, are applied to RPMod directly.
+</section>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isMentor}}" hint-placeholder-val="{{false}}">
+<div role="tablist" aria-label="My apprentices" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--j-line4); padding-bottom: 12px">
+<sc-for list="{{mtabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 10px 4px 4px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">{{t.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{mTracker}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav aria-label="Students" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{trGroups}}" as="g" hint-placeholder-count="2">
+<div>
+<div style="display: flex; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{g.color}}; padding-bottom: 6px; border-bottom: 1px solid var(--j-line3)"><span>{{g.label}}</span><span>{{g.count}}</span></div>
+<sc-for list="{{g.people}}" as="p" hint-placeholder-count="2">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding: 10px 12px; border-radius: 4px 12px 4px 4px; border: 1px solid {{p.border}}; background: {{p.bg}}; cursor: pointer; text-align: left; color: var(--j-text)">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font: 700 15px 'Chakra Petch', sans-serif; letter-spacing: 0.04em; color: var(--j-hi)">{{p.name}}</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: {{p.rankColor}}">{{p.rankUp}}</span></span>
+<span style="font-size: 12px; color: var(--j-muted)">{{p.sub}}</span>
+<span aria-hidden="true" style="display: flex; gap: 3px"><sc-for list="{{p.trialDots}}" as="d" hint-placeholder-count="5"><span title="{{d.label}}" style="flex: 1; height: 5px; border-radius: 2px; background: {{d.color}}"></span></sc-for></span>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted2)">{{p.stats}}</span>
+</button>
+</sc-for>
+<sc-if value="{{g.empty}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; font-size: 13px; color: var(--j-muted)">{{g.emptyTxt}}</p></sc-if>
+</div>
+</sc-for>
+</nav>
+
+<sc-if value="{{trHasSel}}" hint-placeholder-val="{{true}}">
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<div style="min-width: 0">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">PROGRESS TRACKER · {{tr.rankUp}} · {{tr.guide}}</div>
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.06em; text-transform: uppercase; color: #1D252D">{{tr.name}}</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<a href="Journals.dc.html" onClick="{{tr.openJournal}}" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid #7F8892; background: linear-gradient(180deg, #F7F8FA, #D5DAE0); color: #1D252D; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase">Open journal</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--j-line3)">
+<sc-for list="{{tr.milestones}}" as="m" hint-placeholder-count="7">
+<div style="padding: 8px 10px; border-radius: 4px 10px 4px 4px; border: 1px solid {{m.border}}; background: {{m.bg}}">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: {{m.color}}">{{m.state}}</div>
+<div style="font: 700 13px 'Chakra Petch', sans-serif; color: var(--j-hi)">{{m.label}}</div>
+<div style="font-size: 11px; color: var(--j-muted)">{{m.when}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 20px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-muted)">
+<sc-for list="{{tr.counts}}" as="c" hint-placeholder-count="4"><span><span style="color: var(--j-hi)">{{c.n}}</span> {{c.label}}</span></sc-for>
+</div>
+</section>
+
+<sc-if value="{{hasSuggest}}" hint-placeholder-val="{{true}}">
+<section style="border: 1px solid var(--j-violet); border-radius: 4px 16px 4px 4px; background: rgba(185,166,242,0.06); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--j-violet)">FROM {{trNameUp}}'S JOURNAL · {{suggestCount}} NOT ON THE TRACKER YET</div>
+<sc-for list="{{suggest}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--j-line3)">
+<span style="flex: 1 1 220px; min-width: 0"><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-muted)">{{s.date}}</span> <span style="color: var(--j-hi); font-weight: 600">{{s.title}}</span> <span style="font-size: 12px; color: var(--j-muted)">· {{s.kind}}</span></span>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--j-muted)">File under<select value="{{s.cat}}" onChange="{{s.setCat}}" style="height: 34px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"><sc-for list="{{catOptions}}" as="o" hint-placeholder-count="8"><option value="{{o.id}}">{{o.label}}</option></sc-for></select></label>
+<sc-if value="{{s.canEdit}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{s.add}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 0; background: var(--j-violet); color: var(--j-onacc); font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.06em; cursor: pointer">ADD</button>
+<button type="button" onClick="{{s.dismiss}}" style="min-height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">IGNORE</button>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; padding: 6px 20px 14px">
+<sc-for list="{{tr.cats}}" as="c" hint-placeholder-count="6">
+<div style="padding: 10px 0; border-bottom: 1px solid var(--j-line3)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: {{c.color}}">{{c.label}}</h3><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--j-muted2)">{{c.n}}</span></div>
+<sc-for list="{{c.items}}" as="i" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 4px 0 4px 10px; border-left: 2px solid {{c.color}}; margin-top: 4px">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-muted)">{{i.date}} |</span>
+<sc-if value="{{i.hasLink}}" hint-placeholder-val="{{true}}"><a href="{{i.link}}" target="_blank" rel="noopener" style="font-size: 14px">{{i.title}}</a></sc-if>
+<sc-if value="{{i.noLink}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; color: var(--j-hi)">{{i.title}}</span></sc-if>
+<span style="padding: 0 6px; border-radius: 3px; border: 1px solid {{i.srcColor}}; font: 500 10px 'Share Tech Mono', monospace; letter-spacing: 0.06em; color: {{i.srcColor}}">{{i.src}}</span>
+<sc-if value="{{i.hasJournal}}" hint-placeholder-val="{{false}}"><span title="The student wrote about this in their journal" style="padding: 0 6px; border-radius: 3px; border: 1px solid var(--j-violet); font: 500 10px 'Share Tech Mono', monospace; color: var(--j-violet)">JOURNAL ✓</span></sc-if>
+<sc-if value="{{i.canEdit}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{i.remove}}" aria-label="Remove {{i.title}} from the tracker" title="Remove" style="margin-left: auto; width: 28px; height: 28px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-muted); cursor: pointer">✕</button></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{false}}"><div style="padding: 4px 0 0 12px; font-size: 13px; color: var(--j-muted5)">—</div></sc-if>
+</div>
+</sc-for>
+</section>
+
+<sc-if value="{{trCanEdit}}" hint-placeholder-val="{{true}}">
+<section style="background: var(--j-inset); border: 1px solid var(--j-line2); border-radius: 4px 16px 4px 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: {{accent}}">ADD TO THE TRACKER</span>
+<div role="group" aria-label="How to add" style="display: flex; gap: 4px"><sc-for list="{{addModes}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid {{m.border}}; background: {{m.bg}}; color: {{m.fg}}; font: 600 12px 'Chakra Petch', sans-serif; cursor: pointer">{{m.label}}</button></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Section<select value="{{af.cat}}" onChange="{{afCat}}" style="height: 38px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"><sc-for list="{{catOptions}}" as="o" hint-placeholder-count="8"><option value="{{o.id}}">{{o.label}}</option></sc-for></select></label>
+<sc-if value="{{afJournal}}" hint-placeholder-val="{{false}}">
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Journal entry<select value="{{af.journalId}}" onChange="{{afJournalId}}" style="height: 38px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"><option value="">Choose an entry…</option><sc-for list="{{journalOptions}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.label}}</option></sc-for></select></label>
+</sc-if>
+<sc-if value="{{afManual}}" hint-placeholder-val="{{true}}">
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Date (GST)<input type="text" value="{{af.date}}" onChange="{{afDate}}" placeholder="473.21" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Title<input type="text" value="{{af.title}}" onChange="{{afTitle}}" placeholder="e.g. Trial of Skill: the gauntlet" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px Verdana, Geneva, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Link (Comport post, optional)<input type="url" value="{{af.link}}" onChange="{{afLink}}" placeholder="https://comport.jediholo.net/viewtopic.php?p=…" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 13px Verdana, Geneva, sans-serif"></label>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span role="status" style="font-size: 13px; color: {{afMsgColor}}">{{afMsg}}</span>
+<button type="button" onClick="{{afAdd}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Add entry</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{trReadOnly}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: var(--j-muted)">You can view this tracker. Only {{tr.guideName}} and the Council can change it.</p></sc-if>
+</main>
+</sc-if>
+</div>
+<p style="margin: 14px 0 0; font-size: 12px; color: var(--j-muted2)">Sessions confirmed in Classes &amp; XP are added automatically and filed by the session's tracker section. Journal entries the student writes appear above as suggestions; trials, crystal missions and older posts can be added by hand with their Comport link.</p>
+</sc-if>
+
+<sc-if value="{{mApprovals}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<main style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Recommended XP for my apprentices</h2>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">{{queueCount}} WAITING</span>
+</div>
+<sc-if value="{{queueEmpty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 18px 20px; color: var(--j-muted)">Nothing waiting. Recommendations from other Knights appear here.</p>
+</sc-if>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--j-line3)">
+<div style="flex: 999 1 240px; min-width: 0">
+<div style="font-weight: 600; color: var(--j-hi)">{{q.name}}</div>
+<div style="font-size: 13px; color: var(--j-muted)"><span style="font-family: 'Share Tech Mono', monospace">{{q.code}}</span> {{q.title}} · recommended by {{q.by}}{{q.asg}}</div>
+</div>
+<div style="display: flex; align-items: center; border: 1px solid var(--j-line2); border-radius: 4px; overflow: hidden">
+<button type="button" onClick="{{q.dec}}" aria-label="Less XP for {{q.name}}" style="width: 36px; height: 36px; border: 0; background: var(--j-inset); color: var(--j-text2); font: 500 16px 'Share Tech Mono', monospace; cursor: pointer">−</button>
+<span style="width: 56px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 15px; color: {{accent}}">{{q.val}} XP</span>
+<button type="button" onClick="{{q.inc}}" aria-label="More XP for {{q.name}}" style="width: 36px; height: 36px; border: 0; background: var(--j-inset); color: var(--j-text2); font: 500 16px 'Share Tech Mono', monospace; cursor: pointer">+</button>
+</div>
+<button type="button" onClick="{{q.approve}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Approve &amp; apply</button>
+</div>
+</sc-for>
+</section>
+<section style="background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; padding: 6px 20px 12px">
+<h2 style="margin: 10px 0 6px; font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">Applied to my apprentices this month</h2>
+<sc-for list="{{apprenticeGrants}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--j-line3); font-size: 14px"><span style="min-width: 0"><span style="color: var(--j-hi)">{{g.name}}</span> <span style="color: var(--j-muted)">· <span style="font-family: 'Share Tech Mono', monospace">{{g.code}}</span> {{g.title}}</span></span><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-ok); flex: none">+{{g.xp}}</span></div>
+</sc-for>
+</section>
+</main>
+<aside style="flex: 1 1 280px; min-width: 0">
+<section style="background: var(--j-inset); border: 1px dashed var(--j-line2); border-radius: 4px 16px 4px 4px; padding: 16px; font-size: 14px; color: var(--j-muted)">
+<span style="font-family: 'Share Tech Mono', monospace; color: {{accent}}">GUIDELINES //</span> Other Knights note a recommended amount; you approve and apply it. You can adjust within the maximum for that activity. Each grant is applied on its own: no outstanding XP grants.
+</section>
+</aside>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isCouncil}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div role="tablist" aria-label="Council tools" style="display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--j-line4); padding-bottom: 12px">
+<sc-for list="{{ctabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 10px 4px 4px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{tabLog}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{hasApprovals}}" hint-placeholder-val="{{false}}">
+<section style="margin-bottom: 16px; background: var(--j-comlinkbg); border: 1px solid var(--j-gold); border-radius: 4px 16px 4px 4px; padding: 14px 18px">
+<h2 style="margin: 0 0 8px; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--j-gold)">Council/Arc approval requests</h2>
+<sc-for list="{{approvals}}" as="a" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid rgba(240,195,106,0.25)">
+<span style="min-width: 0"><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{a.code}}</span> <span style="font-weight: 600; color: var(--j-hi)">{{a.title}}</span> <span style="font-size: 13px; color: var(--j-comtext2)">· {{a.host}}</span></span>
+<span style="display: flex; gap: 6px"><button type="button" onClick="{{a.approve}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 0; background: var(--j-gold); color: var(--j-onacc); font: 600 12px 'Share Tech Mono', monospace; cursor: pointer">APPROVE</button><button type="button" onClick="{{a.decline}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-warn); background: transparent; color: var(--j-warn); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">DECLINE</button></span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 560px; min-width: 0; background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Session log · Month 473</h2>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">{{logCount}} SESSIONS</span>
+</div>
+<div style="overflow-x: auto">
+<sc-for list="{{logRows}}" as="l" hint-placeholder-count="5">
+<button type="button" onClick="{{l.open}}" aria-pressed="{{l.on}}" style="width: 100%; min-width: 580px; display: grid; grid-template-columns: 70px minmax(0, 1fr) 130px 120px 130px; gap: 12px; align-items: center; text-align: left; padding: 12px 18px; border: 0; border-bottom: 1px solid var(--j-line3); background: {{l.bg}}; color: var(--j-text); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; cursor: pointer">
+<span style="font-family: 'Share Tech Mono', monospace; color: var(--j-muted)">{{l.code}}</span>
+<span style="min-width: 0"><span style="display: block; font-weight: 600; color: var(--j-hi); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{l.title}}</span><span style="font-size: 12px; color: var(--j-muted)">{{l.typeLabel}} · {{l.n}} students</span></span>
+<span style="font-size: 13px; color: var(--j-text2)">{{l.host}}</span>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-gold)">{{l.claimTxt}}</span>
+<span style="justify-self: start; font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 3px; border: 1px solid {{l.chip}}; color: {{l.chip}}">{{l.status}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1 1 380px; min-width: 0; background: var(--j-panel2); border: 1px solid var(--j-line); border-radius: 4px 16px 4px 4px; padding: 16px">
+<sc-if value="{{noSel}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; color: var(--j-muted); font-size: 14px">Select a session to review its grants, the mentor claims it generated, and any warnings.</p>
+</sc-if>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{accent}}">{{sel.code}} // {{sel.typeUp}}</div>
+<h2 style="margin: 2px 0 4px; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 20px; color: var(--j-hi)">{{sel.title}}</h2>
+<p style="margin: 0 0 12px; font-size: 13px; color: var(--j-muted)">Run by {{sel.host}}</p>
+<sc-for list="{{selWarnings}}" as="w" hint-placeholder-count="0">
+<div style="margin-bottom: 8px; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--j-warn); background: rgba(242,160,123,0.08); font-size: 13px; color: var(--j-warntext)">{{w}}</div>
+</sc-for>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--j-muted); margin: 10px 0 2px">STUDENT GRANTS</div>
+<sc-for list="{{selRows}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--j-line3)">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; color: var(--j-hi)">{{a.name}}</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: {{a.color}}">{{a.status}}</span></span>
+<input type="number" min="0" value="{{a.val}}" onChange="{{a.edit}}" aria-label="XP for {{a.name}}" style="width: 70px; height: 36px; box-sizing: border-box; padding: 0 8px; border-radius: 4px; border: 1px solid {{a.border}}; background: var(--j-inset); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace; text-align: right">
+</div>
+</sc-for>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--j-muted); margin: 12px 0 2px">MENTOR CLAIMS FROM THIS SESSION</div>
+<sc-for list="{{selClaims}}" as="c" hint-placeholder-count="2">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--j-line3); font-size: 14px"><span style="color: var(--j-text2)">{{c.who}}</span><span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{c.code}}</span></div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+<button type="button" onClick="{{saveAmend}}" style="min-height: 44px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Save amendment</button>
+<button type="button" onClick="{{flag}}" style="min-height: 44px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-warn); background: transparent; color: var(--j-warn); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">{{flagLabel}}</button>
+</div>
+<div style="margin-top: 16px; font-family: 'Share Tech Mono', monospace; font-size: 12px">
+<div style="color: var(--j-muted); margin-bottom: 4px; letter-spacing: 0.1em">AUDIT TRAIL</div>
+<sc-for list="{{sel.audit}}" as="au" hint-placeholder-count="2">
+<div style="padding: 3px 0; color: var(--j-text2)">› {{au}}</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tabClaims}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 12px 16px; border: 1px solid var(--j-line2); border-radius: 4px 16px 4px 16px; background: var(--j-inset); font-size: 14px; color: var(--j-text2)"><span style="font-family: 'Share Tech Mono', monospace; color: {{accent}}">COUNCIL SECRETARY DROID //</span> Claims are compiled from the ledger and submitted automatically on 473.31. Late claims close after 474.05. Caps are applied per the Mentor Experience Guidelines.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{claims}}" as="k" hint-placeholder-count="3">
+<section style="flex: 1 1 340px; min-width: 0; background: var(--j-panel); border: 1px solid {{k.border}}; border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: #1D252D">{{k.name}}</h2>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #3A424B">{{k.roleTxt}}</span>
+</div>
+<div style="padding: 12px 16px">
+<sc-for list="{{k.lines}}" as="l" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 48px minmax(0, 1fr) 54px; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--j-line3); font-size: 14px">
+<span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{l.code}}</span>
+<span style="color: var(--j-text2)">{{l.label}} ×{{l.used}} <span style="color: var(--j-warn); font-size: 12px">{{l.capTxt}}</span></span>
+<span style="font-family: 'Share Tech Mono', monospace; color: var(--j-hi); text-align: right">{{l.xp}}</span>
+</div>
+</sc-for>
+<div style="margin-top: 10px; padding: 10px 12px; border-radius: 4px; background: var(--j-inset); border: 1px solid var(--j-line); font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--j-hi)">(( {{k.claimStr}}<br>New total: {{k.newTotal}} XP ))</div>
+<div style="margin-top: 6px; font-size: 12px; color: var(--j-muted)">Current RPMod total is sample data.</div>
+<sc-for list="{{k.issues}}" as="i" hint-placeholder-count="0">
+<div style="margin-top: 8px; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--j-warn); background: rgba(242,160,123,0.08); font-size: 13px; color: var(--j-warntext)">{{i}}</div>
+</sc-for>
+<sc-if value="{{k.open}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+<button type="button" onClick="{{k.approve}}" style="min-height: 44px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Approve claim</button>
+<button type="button" onClick="{{k.konly}}" style="min-height: 44px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-warn); background: transparent; color: var(--j-warn); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">K grant only</button>
+</div>
+</sc-if>
+<sc-if value="{{k.decided}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-family: 'Share Tech Mono', monospace; font-size: 13px">
+<span style="color: var(--j-ok)">{{k.decisionTxt}}</span>
+<button type="button" onClick="{{k.undo}}" style="min-height: 36px; padding: 0 10px; border: 1px solid var(--j-line2); border-radius: 4px; background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">UNDO</button>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tabRules}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 1 1 360px; min-width: 0; background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 12px 18px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)"><h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Granting XP to students</h2></div>
+<p style="margin: 0; padding: 12px 18px; font-size: 13px; color: var(--j-muted); border-bottom: 1px solid var(--j-line)">Maximum per activity. Each grant is applied separately.</p>
+<sc-for list="{{sgFields}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid var(--j-line3)">
+<label for="{{f.id}}" style="color: var(--j-text); font-size: 14px">{{f.label}}</label>
+<input id="{{f.id}}" type="number" min="0" value="{{f.val}}" onChange="{{f.edit}}" style="width: 70px; height: 36px; box-sizing: border-box; padding: 0 8px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace; text-align: right">
+</div>
+</sc-for>
+</section>
+<section style="flex: 999 1 520px; min-width: 0; background: var(--j-panel); border: 1px solid var(--j-line); border-radius: 4px 20px 4px 4px; overflow: hidden">
+<div style="padding: 12px 18px; background: linear-gradient(180deg, #E9ECF0, #B9C0C9)"><h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1D252D">Mentor monthly grants</h2></div>
+<div style="overflow-x: auto">
+<div style="min-width: 460px">
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 80px 80px; gap: 10px; padding: 10px 18px; font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--j-muted); border-bottom: 1px solid var(--j-line)"><span>CODE</span><span>GRANT</span><span>XP</span><span>MAX/MO</span></div>
+<sc-for list="{{mcFields}}" as="f" hint-placeholder-count="10">
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 80px 80px; gap: 10px; align-items: center; padding: 8px 18px; border-bottom: 1px solid var(--j-line3)">
+<span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">{{f.code}}</span>
+<span style="font-size: 14px; color: var(--j-text)">{{f.label}}</span>
+<input type="number" min="0" value="{{f.xp}}" onChange="{{f.editXp}}" aria-label="{{f.code}} XP" style="width: 70px; height: 34px; box-sizing: border-box; padding: 0 8px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace; text-align: right">
+<input type="number" min="0" value="{{f.cap}}" onChange="{{f.editCap}}" aria-label="{{f.code}} monthly maximum" style="width: 70px; height: 34px; box-sizing: border-box; padding: 0 8px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace; text-align: right">
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+</div>
+</div>
+
+<div class="jd-foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 4px; font-size: 12px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.06em">
+<a href="Datapad.dc.html" style="color: #2F4A5E">HOLONET</a><a href="DatapadComport.dc.html" style="color: #2F4A5E">BOARD INDEX</a><a href="Temple.dc.html" onClick="{{footRules}}" style="color: #2F4A5E">RULES &amp; TIPS</a><a href="About.dc.html" onClick="{{footAbout}}" style="color: #2F4A5E">ABOUT JEDI</a><a href="About.dc.html" onClick="{{footLegal}}" style="color: #2F4A5E">LEGAL &amp; PRIVACY</a>
+</nav>
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5CC8EE","options":["#5CC8EE","#7FE0B0","#F0C36A","#B9A6F2"],"section":"Theme"},"scanlines":{"editor":"boolean","default":true,"section":"Theme"},"startAs":{"editor":"enum","options":["padawan","knight","mentor","council"],"default":"padawan","section":"Prototype"},"$preview":{"width":1440,"height":2000}}'>
+const ME = 'Tavi Renn';
+const RUNNER = 'Kn. Dalen Corr';
+const MENTOR = 'Kn. Sela Varin';
+const STUDENTS = {
+  'Tavi Renn': { acct: '::JEDI::Tavi', mentor: 'Kn. Sela Varin' },
+  'Ryss Talon': { acct: '::JEDI::Ryss', mentor: 'Kn. Aron Telv' },
+  'Maro Venn': { acct: '::JEDI::Maro', mentor: null, overseer: 'Kn. Dalen Corr' },
+  'Ilya Seren': { acct: '::JEDI::Ilya', mentor: 'Kn. Sela Varin' },
+  'Jorun Kade': { acct: '::JEDI::Jorun', mentor: null, overseer: 'Kn. Dalen Corr' }
+};
+const KNIGHTS = {
+  'Kn. Dalen Corr': { total: 422, overseer: true, role: 'ARC COORDINATOR · OVERSEER' },
+  'Kn. Sela Varin': { total: 410, role: 'MENTOR' },
+  'Kn. Aron Telv': { total: 388, hod: 'Aces', role: 'HEAD OF ACES' }
+};
+const ORDER = ['K', 'P', 'O', 'L', 'C', 'M', 'EM', 'DIR', 'HOD', 'DEP'];
+const ACTS = ['L', 'C', 'M', 'EM', 'DIR', 'DEP'];
+const CLASSES = [
+  { id: 'c1', code: '473.21', day: '21', title: 'Hostile Negotiations', series: "A Soldier's Duty · Part II", type: 'Mission', approved: true, dept: '', hours: 3, where: 'Galaxy', time: '1500 GST', host: RUNNER, cap: 8 },
+  { id: 'c2', code: '473.27', day: '27', title: 'The Spooky Box', series: 'JEDI Halloween Event', type: 'Event', approved: false, dept: '', hours: 4, where: 'Temple', time: '1930 GST', host: 'Kn. Sela Varin', cap: 16 },
+  { id: 'c3', code: '473.30', day: '30', title: 'Inspecting the Troops', series: "A Soldier's Duty · Part III", type: 'Mission', approved: true, dept: '', hours: 3, where: 'Galaxy', time: '1600 GST', host: RUNNER, cap: 8 },
+  { id: 'c4', code: '473.—', day: 'TBC', title: 'Common Ship Systems · Part 3', series: 'Lecture series', type: 'Class', approved: false, dept: 'Aces', hours: 1, where: 'Main Classroom', time: 'Time TBC', host: 'Kn. Aron Telv', cap: 12 }
+];
+const seedLog = () => ([
+  { id: 'L1', code: '473.07', title: 'Grief Seminar', type: 'Class', track: 'topics', approved: false, dept: '', host: 'Kn. Sela Varin', knights: [], journalMissing: false,
+    students: [{ name: 'Maro Venn', xp: 1, status: 'Applied' }, { name: 'Ilya Seren', xp: 1, status: 'Applied' }, { name: 'Tavi Renn', xp: 1, status: 'Applied' }],
+    audit: ['473.07 · Confirmed by Kn. Sela Varin · 3 journal posts'] },
+  { id: 'L2', code: '473.11', title: 'Common Ship Systems · Part 2', type: 'Class', track: 'other', approved: false, dept: 'Aces', host: 'Kn. Aron Telv', knights: [], journalMissing: false,
+    students: [{ name: 'Jorun Kade', xp: 1, status: 'Applied' }, { name: 'Tavi Renn', xp: 1, status: 'Mentor approved' }],
+    audit: ['473.11 · Confirmed by Kn. Aron Telv', '473.12 · Kn. Sela Varin approved 1 XP for Tavi Renn'] },
+  { id: 'L3', code: '473.16', title: 'Capture the Flag', type: 'Outing', approved: false, dept: '', host: 'Kn. Aron Telv', knights: [], journalMissing: false,
+    students: [{ name: 'Ryss Talon', xp: 2, status: 'Applied' }, { name: 'Maro Venn', xp: 2, status: 'Applied' }, { name: 'Jorun Kade', xp: 2, status: 'Applied' }, { name: 'Ilya Seren', xp: 2, status: 'Mentor approved' }],
+    audit: ['473.16 · Confirmed by Kn. Aron Telv'] },
+  { id: 'L4', code: '473.18', title: "A Soldier's Duty I: Briefing", type: 'Mission', approved: true, dept: '', host: RUNNER, knights: ['Kn. Aron Telv'], journalMissing: true,
+    students: [{ name: 'Ryss Talon', xp: 3, status: 'Mentor approved' }, { name: 'Maro Venn', xp: 3, status: 'Applied' }, { name: 'Ilya Seren', xp: 3, status: 'Awaiting Kn. Sela Varin' }, { name: 'Wren (walk-in)', xp: 3, status: 'Held · no RPMod account' }],
+    audit: ['473.18 · Confirmed by Kn. Dalen Corr', '473.19 · Kn. Aron Telv approved 3 XP for Ryss Talon'] }
+]);
+const CHIP = { Applied: 'var(--j-ok)', Amended: 'var(--j-gold)', Held: 'var(--j-warn)', Flagged: 'var(--j-warn)', 'Awaiting mentor': 'var(--j-info)' };
+const stColor = (s) => s.startsWith('Held') ? 'var(--j-warn)' : s.startsWith('Awaiting') ? 'var(--j-info)' : s === 'Amended by Council' ? 'var(--j-gold)' : 'var(--j-ok)';
+const apprentices = (k) => Object.keys(STUDENTS).filter((s) => STUDENTS[s].mentor === k);
+const isMis = (t) => t === 'Mission' || t === 'Event';
+const JSTORE = 'jedi.journal.v1';
+const TSTORE = 'jedi.tracker.v1';
+const TRACK_CATS = [
+  ['lst', 'LS&T Classes/Assignments', 'var(--j-link)'], ['fmt', 'FM&T Classes/Assignments', 'var(--j-violet)'], ['med', 'MED Classes/Assignments', 'var(--j-ok)'], ['other', 'Other Classes/Assignments', 'var(--j-text2)'],
+  ['topics', 'Covered Topics', 'var(--j-info)'], ['missions', 'Mission Experiences', 'var(--j-gold)'],
+  ['t_skill', 'Trial of Skill', 'var(--j-warn)'], ['t_courage', 'Trial of Courage', 'var(--j-warn)'], ['t_spirit', 'Trial of Spirit', 'var(--j-warn)'], ['t_flesh', 'Trial of Flesh', 'var(--j-warn)'], ['t_insight', 'Trial of Insight', 'var(--j-warn)'],
+  ['crystal', 'Lightsaber Crystal Mission', 'var(--j-gold2)'], ['construct', 'Lightsaber Construction', 'var(--j-gold2)'], ['teaching', 'Teaching Experiences', 'var(--j-info)'], ['misc', 'Misc Achievements', 'var(--j-ok)']
+];
+const MILESTONES = [['t_skill', 'Skill'], ['t_courage', 'Courage'], ['t_spirit', 'Spirit'], ['t_flesh', 'Flesh'], ['t_insight', 'Insight'], ['crystal', 'Crystal'], ['construct', 'Lightsaber']];
+const CP = 'https://comport.jediholo.net/viewtopic.php?p=';
+const ex = (cat, list) => list.map(([d, t, p]) => ({ id: 'seed-' + p, cat, date: d, title: t, link: p ? CP + p + '#p' + p : '', src: 'import', by: 'Imported' }));
+// Example progress record shared by the Council (sample student in this prototype).
+const SAMPLE_TRACK = { 'Maro Venn': { manual: [].concat(
+  ex('lst', [['466.26', 'Shii-Cho Fundamentals', 183693], ['466.26', 'Materials Resistant to Lightsabers', 183713], ['467.18', 'Rings of Defense', 184131], ['467.27', 'The Body Target Zones', 184551], ['468.14', 'Makashi Part 1 - Fundamentals', 185244], ['468.15', 'Form II: The Basics', 184893], ['468.28', 'The Classical Forms (I-VI)', 185317], ['469.03', 'Shimi Shuffle', 185595], ['469.20', 'Blaster Deflection & Reflection', 186050], ['469.20', 'Form III: Soresu', 186089], ['469.23', 'Defense and Awareness', 186159], ['470.06', "Rhuacca's Gauntlet", 186633], ['470.28', 'Form V: Djem So', 187452], ['471.30', 'Intermediate Djem So', 188750]]),
+  ex('fmt', [['464.01', 'Jedi Code: Mantra', 182559], ['464.03', 'Intro to Prima Vitae', 182585], ['464.04', 'Inner Discovery: Enhance Attribute', 182601], ['466.31', 'Jump I', 183823], ['467.02', 'Telekinesis: Push and Pull', 183841], ['467.11', 'Intro to Mental Defense', 183958], ['468.02', 'Sensory Abilities', 184512], ['468.15', 'Introduction to the Force through Meditation', 184876], ['468.17', 'Precognition : Basic Blaster Deflection', 184947], ['468.18', 'Mediation, and its applications as a Jedi', 184990], ['469.17', 'Extending our Senses', 185963], ['470.15', 'Lightsaber Crystals', 186999], ['470.21', 'Augmentation: Speed', 187173], ['471.03', 'The Force', 187766], ['471.16', 'Force-sensitive Species', 188212], ['471.16', 'What is a Vergence in the Force?', 188228]]),
+  ex('med', [['468.03', 'First Aid Class', 184541], ['470.21', 'Medical Evaluations After Assignments', 187180]]),
+  ex('other', [['466.31', 'Jedi Utility Belt', 183799], ['467.08', 'Melee Weapons in history', 183922], ['467.10', 'Jedi Philosophy Introduction', 183934], ['467.26', 'The Imperial Knights', 184404], ['468.04', 'Blaster Carbine Training', 184559], ['468.14', 'Introduction to Slicing', 184942], ['468.20', 'Sentinel Specialization: Investigators', 185032], ['470.17', 'Tauntaun Riding and Formations', 187027], ['470.19', 'Boxing class', 187107], ['470.20', 'Counters to Common Weapons in the Galaxy', 187163], ['470.31', 'Kinetic Communication', 187672], ['471.08', 'Jedi Toolbelt', 187944], ['471.25', 'Art of Movement', 188565]]),
+  ex('topics', [['464.06', 'Form Zero', 182633], ['467.14', 'Culture and Philosophy of the Ithorian People', 184031], ['468.10', 'Bounding Overwatch and Advancing to Cover', 184803], ['468.16', 'The Peaceful Life Of The Agricultural Corps', 184930], ['469.05', 'Introduction to Security Specializations', 185607]]),
+  ex('missions', [['467.29', "Little Trouble in Ro'dyn", 184382], ['471.18', 'Bacta Transportation Assignment', 188346], ['472.05', 'Hidden In', 188930]]),
+  ex('misc', [['467.29', 'Shii-Cho Exam Passing', 184364], ['468.02', 'Initiate Trials Passing', 184480]])
+), hidden: [], dismissed: [] } };
+const tLoad = () => { try { const v = JSON.parse(localStorage.getItem(TSTORE) || 'null'); return v && typeof v === 'object' ? v : JSON.parse(JSON.stringify(SAMPLE_TRACK)); } catch (e) { return JSON.parse(JSON.stringify(SAMPLE_TRACK)); } };
+const tSave = (v) => { try { localStorage.setItem(TSTORE, JSON.stringify(v)); } catch (e) {} };
+const guessCat = (text, fallback) => { const t = (text || '').toLowerCase();
+  if (/trial of skill/.test(t)) return 't_skill'; if (/trial of courage/.test(t)) return 't_courage'; if (/trial of spirit/.test(t)) return 't_spirit'; if (/trial of (the )?flesh/.test(t)) return 't_flesh'; if (/trial of insight/.test(t)) return 't_insight';
+  if (/crystal/.test(t) && /mission|ilum|cave|quest/.test(t)) return 'crystal'; if (/construct|build(ing)? (my|a|the) (light)?saber/.test(t)) return 'construct';
+  if (/saber|form [ivx0]|shii-cho|makashi|soresu|ataru|djem|niman|juyo|blaster deflect|gauntlet|duel|spar/.test(t)) return 'lst';
+  if (/force|meditat|telekin|mind|sens(e|ory)|precog|jump|augment|vergence/.test(t)) return 'fmt';
+  if (/medic|first aid|heal|bacta|triage/.test(t)) return 'med';
+  if (/mission|briefing|negotiat|assignment|escort/.test(t)) return 'missions';
+  return fallback || 'other'; };
+const sessionCat = (e) => e.track || (isMis(e.type) ? 'missions' : /ls&t|lightsaber/i.test(e.dept || '') ? 'lst' : /fm&t|force/i.test(e.dept || '') ? 'fmt' : /med/i.test(e.dept || '') ? 'med' : guessCat(e.title, 'other'));
+const gstNum = (d) => { const m = /^(\d+)\.(\d+)/.exec(d || ''); return m ? parseInt(m[1], 10) * 100 + parseInt(m[2], 10) : 0; };
+const jLoad = () => { try { const v = JSON.parse(localStorage.getItem(JSTORE) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const jSave = (l) => { try { localStorage.setItem(JSTORE, JSON.stringify(l)); } catch (e) {} };
+const SSO_KEY = 'jedi.sso.v1';
+const SSO_LEVEL = { admin: 5, council: 4, master: 3, knight: 2, padawan: 1, initiate: 1, hopeful: 0 };
+const ssoRead = () => { try { const s = JSON.parse(localStorage.getItem(SSO_KEY) || 'null'); return s && s.name ? s : null; } catch (e) { return null; } };
+const ssoLevel = (s) => s ? (SSO_LEVEL[s.role] || 0) : 0;
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const themeAccent = (a, t) => t === 'light' ? 'color-mix(in srgb, ' + a + ' 46%, #10181E)' : a;
+class Component extends DCLogic {
+  ssoSet(s) { if (JSON.stringify(s) !== JSON.stringify(this.state.session)) this.setState({ session: s }); }
+  constructor(props) {
+    super(props);
+    this.state = { theme: themeRead(), session: ssoRead(), loginOpen: false, sessions: CLASSES.map((c) => ({ ...c })), runId: 'c1', kmode: 'run', nf: null, nfErr: '', justCreated: '', confirmedIds: {}, kAdds: [], kAdd: '',
+      role: props.startAs || 'padawan', ctab: 'log',
+      signups: { c1: ['Ryss Talon', 'Maro Venn', 'Ilya Seren', 'Jorun Kade'], c2: ['Maro Venn', 'Ilya Seren'], c3: [], c4: ['Jorun Kade'] },
+      walkins: [], walkin: '', pres: {}, gx: {}, asg: {}, kpres: {}, md: {}, jmode: 'shared', pn: {}, posted: {}, mtab: 'tracker', trSel: null, trk: tLoad(), exportOpen: false, copied: false, sugCat: {}, af: { mode: 'manual', cat: 'lst', date: '473.21', title: '', link: '', journalId: '' }, afMsg: '',
+      notes: 'Steady work at the negotiating table. Ryss read the room well; watch your tempers at the second exchange.', confirmed: false,
+      log: seedLog(), sel: null, draft: {}, decisions: {},
+      rules: { sg: { class: 1, outing: 2, mission: 3, assign: 1 },
+        mc: { K: { xp: 25, cap: 1, label: 'Knight/Master base' }, P: { xp: 5, cap: 2, label: 'Padawan' }, O: { xp: 2, cap: 1, label: 'Overseer' },
+          L: { xp: 2, cap: 6, label: 'Lesson (1–2 students)' }, C: { xp: 3, cap: 4, label: 'Class (3+ students)' }, M: { xp: 5, cap: 2, label: 'Mission (Council/Arc)' },
+          EM: { xp: 3, cap: 3, label: 'Extra mission' }, DIR: { xp: 5, cap: 4, label: 'Director' }, HOD: { xp: 5, cap: 1, label: 'Head of Department' }, DEP: { xp: 1, cap: 5, label: 'Department activity' } } }
+    };
+  }
+  renderVals() {
+    const A = themeAccent(this.props.accent ?? '#5CC8EE', this.state.theme);
+    const scan = (this.props.scanlines ?? true) ? '0.028' : '0';
+    const S = this.state; const R = S.rules; const set = (o) => this.setState(o);
+    const typeMax = (t) => t === 'Class' ? R.sg.class : t === 'Outing' ? R.sg.outing : R.sg.mission;
+    const typeLabel = { Class: 'Class / lesson', Outing: 'Outing / simulation', Mission: 'Mission', Event: 'Event' };
+    const typeColor = { Mission: 'var(--j-gold)', Event: 'var(--j-violet)', Class: 'var(--j-ok)', Outing: 'var(--j-info)' };
+    const route = (n, host) => { const st = STUDENTS[n]; if (!st) return 'held'; if (!st.mentor || st.mentor === host) return 'rpmod'; return 'mentor'; };
+    const hostClaims = (e) => {
+      if (isMis(e.type)) return e.dept ? ['DIR', 'DEP'] : ['DIR'];
+      const names = e.students.map((s) => s.name); const app = apprentices(e.host);
+      if (names.length && names.every((n) => app.includes(n))) return [];
+      if (e.dept && KNIGHTS[e.host] && KNIGHTS[e.host].hod === e.dept) return ['HOD'];
+      const c = names.length <= 2 ? 'L' : 'C'; return e.dept ? [c, 'DEP'] : [c];
+    };
+    const entryClaims = (e) => {
+      const out = hostClaims(e).map((c) => ({ who: e.host, c }));
+      if (isMis(e.type)) (e.knights || []).forEach((k) => out.push({ who: k, c: e.approved ? 'M' : 'EM' }));
+      return out;
+    };
+    const overlapWarn = (e, log) => {
+      if (!isMis(e.type)) return null;
+      const names = e.students.map((s) => s.name);
+      const prior = log.filter((o) => o.id !== e.id && o.host === e.host && isMis(o.type));
+      for (const o of prior) { const same = o.students.map((s) => s.name).filter((n) => names.includes(n)); if (same.length) return 'Same participants as ' + o.code + ' (' + same.join(', ') + '). Guidelines: hosting more than one mission for the same person does not earn multiple DIR claims. Check DIR eligibility.'; }
+      return null;
+    };
+    const monthClaim = (k, log) => {
+      const cnt = { K: 1, P: apprentices(k).length, O: 0, L: 0, C: 0, M: 0, EM: 0, DIR: 0, HOD: 0, DEP: 0 };
+      if (KNIGHTS[k] && KNIGHTS[k].overseer && log.some((e) => (e.host === k || (e.knights || []).includes(k)) && e.students.some((s) => STUDENTS[s.name] && STUDENTS[s.name].overseer === k))) cnt.O = 1;
+      log.forEach((e) => entryClaims(e).forEach((x) => { if (x.who === k) cnt[x.c]++; }));
+      const lines = ORDER.filter((c) => cnt[c] > 0).map((c) => { const m = R.mc[c]; const used = Math.min(cnt[c], m.cap); return { code: c, label: m.label, n: cnt[c], used, xp: used * m.xp, capTxt: cnt[c] > m.cap ? '(' + cnt[c] + ' logged, capped)' : '' }; });
+      const total = lines.reduce((s, l) => s + l.xp, 0);
+      const claimStr = lines.map((l) => l.used > 1 ? l.code + l.used : l.code).join(' + ') + ' = ' + total + ' XP';
+      const tag = lines.filter((l) => ACTS.includes(l.code)).map((l) => l.code + l.used).join(', ') || 'none yet';
+      const issues = log.filter((e) => e.host === k && e.journalMissing).map((e) => e.code + ': ' + (isMis(e.type) ? 'OOC directorial' : 'IC') + ' journal entry missing. Guidelines allow the K grant only when a claim has errors.');
+      return { lines, total, claimStr, tag, issues };
+    };
+    const entryStatus = (e) => e.flag ? 'Flagged' : e.amended ? 'Amended' : e.students.some((s) => s.status.startsWith('Held')) ? 'Held' : e.students.some((s) => s.status.startsWith('Awaiting')) ? 'Awaiting mentor' : 'Applied';
+
+    const lvl = ssoLevel(S.session);
+    const NEED = { padawan: 1, knight: 2, mentor: 2, council: 4 };
+    const NEEDTXT = { padawan: 'a JEDI account', knight: 'Knight rank or above', mentor: 'Knight rank or above, with an apprentice', council: 'a Council account' };
+    const view = lvl >= NEED[S.role] ? S.role : 'padawan';
+    const roles = [['padawan', 'My training'], ['knight', 'Run a session'], ['mentor', 'My apprentices'], ['council', 'Council']].map(([id, label]) => {
+      const locked = lvl < NEED[id]; const on = !!S.session && view === id;
+      return { label: locked ? label + ' · locked' : label, on, locked, hint: locked ? 'Requires ' + NEEDTXT[id] : '',
+        bg: on ? A : 'transparent', fg: on ? 'var(--j-onacc)' : (locked ? 'var(--j-muted3)' : 'var(--j-text2)'), border: on ? A : (locked ? 'var(--j-line6)' : 'var(--j-line2)'), cursor: locked ? 'not-allowed' : 'pointer',
+        pick: () => { if (!locked) set({ role: id }); } };
+    });
+    const who = S.session ? S.session.name : '';
+
+    const dayNum = (c) => (/^\d+$/.test(String(c.day)) ? parseInt(c.day, 10) : 99);
+    const classes = [...S.sessions].sort((a, b) => dayNum(a) - dayNum(b)).map((c) => {
+      const list = S.signups[c.id] || []; const mine = list.includes(ME);
+      return { ...c, pending: !!c.pending, isNew: !!c.isNew, typeUp: typeLabel[c.type].toUpperCase(), typeColor: typeColor[c.type], meta: c.time + ' · ' + c.where, max: typeMax(c.type),
+        seats: list.length + '/' + c.cap + ' signed up', border: mine ? A : 'var(--j-line)', btnLabel: mine ? 'Signed up ✓' : 'Sign up',
+        btnBg: mine ? 'transparent' : A, btnFg: mine ? A : 'var(--j-onacc)',
+        toggle: () => set({ signups: { ...S.signups, [c.id]: mine ? list.filter((n) => n !== ME) : [...list, ME] } }) };
+    });
+    const myGrants = [];
+    S.log.forEach((e) => e.students.forEach((s) => { if (s.name === ME) myGrants.push({ code: e.code, title: e.title, xp: s.xp, status: s.status.startsWith('Awaiting') ? 'Waiting for your mentor to approve' : s.status === 'Mentor approved' ? 'Approved by your mentor · applied' : 'Applied to RPMod', color: stColor(s.status), applied: !s.status.startsWith('Awaiting') && !s.status.startsWith('Held') }); }));
+    const myTotal = myGrants.filter((g) => g.applied).reduce((s, g) => s + g.xp, 0);
+
+    const me = S.session ? S.session.name : 'Sivren Veyr';
+    const TODAY = 21;
+    const s1 = S.sessions.find((c) => c.id === S.runId) || S.sessions[0]; const max1 = typeMax(s1.type); const HOST = s1.host;
+    const isHost = HOST === me; const canConfirm = isHost || lvl >= 4;
+    const opened = dayNum(s1) <= TODAY; const done = !!S.confirmedIds[s1.id];
+    const runNotice = done ? '' : !opened ? 'Scheduled for ' + s1.code + '. Attendance opens on the day; until then you can see who signed up.' : !canConfirm ? 'Only the host (' + HOST + ') or the Council can confirm attendance for this session.' : '';
+    const names = [...(S.signups[s1.id] || []), ...S.walkins];
+    const roster = names.map((n) => {
+      const present = S.pres[n] !== false; const v = Math.min(S.gx[n] ?? max1, max1); const assign = !!S.asg[n]; const r = route(n, HOST); const st = STUDENTS[n];
+      const routeTxt = r === 'rpmod' ? (st.mentor ? 'The host\'s apprentice · applied to RPMod' : 'Masterless · applied to RPMod ' + st.acct) : r === 'mentor' ? 'Recommendation → ' + st.mentor : 'No RPMod account · held for Council';
+      return { name: n, present, xp: present ? v : 0, assign, r, routeTxt, routeColor: r === 'rpmod' ? 'var(--j-ok)' : r === 'mentor' ? 'var(--j-info)' : 'var(--j-warn)',
+        dim: present ? '1' : '0.5', xpColor: present ? A : 'var(--j-muted2)', presLabel: present ? 'PRESENT' : 'ABSENT', presBg: present ? A : 'transparent', presFg: present ? 'var(--j-onacc)' : 'var(--j-text2)',
+        asgBorder: assign ? 'var(--j-gold)' : 'var(--j-line2)', asgFg: assign ? 'var(--j-gold)' : 'var(--j-muted)',
+        togglePresent: () => set({ pres: { ...S.pres, [n]: !present } }),
+        dec: () => set({ gx: { ...S.gx, [n]: Math.max(0, v - 1) } }), inc: () => set({ gx: { ...S.gx, [n]: Math.min(max1, v + 1) } }),
+        toggleAssign: () => set({ asg: { ...S.asg, [n]: !assign } }) };
+    });
+    const presentRows = roster.filter((r) => r.present);
+    const kNames = [...(s1.id === 'c1' ? ['Kn. Aron Telv'] : []), ...S.kAdds];
+    const kRoster = kNames.map((k) => { const p = S.kpres[k] !== false; return { name: k, present: p, label: p ? 'PRESENT' : 'ABSENT', bg: p ? A : 'transparent', fg: p ? 'var(--j-onacc)' : 'var(--j-text2)', claim: p ? (s1.approved ? 'M +' + R.mc.M.xp : 'EM +' + R.mc.EM.xp) : '—', toggle: () => set({ kpres: { ...S.kpres, [k]: !p } }) }; });
+    const draftEntry = { id: s1.id, code: s1.code, title: (s1.series ? s1.series.replace(' · ', ' ') + ': ' : '') + s1.title, type: s1.type, approved: !!s1.approved, dept: s1.dept, track: s1.track, host: HOST,
+      knights: isMis(s1.type) ? kRoster.filter((k) => k.present).map((k) => k.name) : [], journalMissing: false,
+      students: presentRows.map((r) => ({ name: r.name, xp: r.xp, assign: r.assign, status: r.r === 'rpmod' ? 'Applied' : r.r === 'mentor' ? 'Awaiting ' + STUDENTS[r.name].mentor : 'Held · no RPMod account' })) };
+    const hostCodes = hostClaims(draftEntry);
+    const ow = overlapWarn(draftEntry, S.log);
+    const knightWarnings = ow ? [ow] : [];
+    const nRp = presentRows.filter((r) => r.r === 'rpmod').length, nM = presentRows.filter((r) => r.r === 'mentor').length, nH = presentRows.filter((r) => r.r === 'held').length;
+    const summary = presentRows.length + ' students · ' + nRp + ' applied now · ' + nM + ' to mentors' + (nH ? ' · ' + nH + ' held' : '') + ' · host claim: ' + (hostCodes.join(' + ') || 'none');
+    const indiv = S.jmode === 'individual';
+    const grantTxt = (r) => r.r === 'rpmod' ? '+' + r.xp + ' XP · applied to RPMod (' + STUDENTS[r.name].acct + ')' : r.r === 'mentor' ? r.xp + ' XP recommended · awaiting ' + STUDENTS[r.name].mentor : r.xp + ' XP · held for the Council (no RPMod account)';
+    const postBody = (r) => { const own = indiv ? (S.pn[r.name] || '').trim() : ''; const parts = [S.notes.trim(), own].filter(Boolean);
+      return (parts.length ? parts.join('\n\n') + '\n\n' : '') + '((Session ' + s1.code + ' · ' + s1.title + ' · ' + grantTxt(r) + (r.assign ? ' · +1 pending assignment' : '') + ' · confirmed by ' + me + '))'; };
+    const pnWritten = presentRows.filter((r) => (S.pn[r.name] || '').trim()).length;
+    const pnotes = presentRows.map((r) => { const v = S.pn[r.name] || ''; return { name: r.name, id: 'pn-' + r.name.replace(/[^A-Za-z0-9]/g, ''), val: v, ph: 'Just for ' + r.name.split(' ')[0] + ': what they did well, what to work on…',
+      grant: grantTxt(r), grantColor: r.routeColor, border: v.trim() ? A : 'var(--j-line)', edit: (ev) => set({ pn: { ...S.pn, [r.name]: ev.target.value } }) }; });
+    const confirm = () => {
+      if (!canConfirm || !opened) return;
+      const audit = ['473.21 · Confirmed by ' + me + ' · ' + presentRows.length + ' journal posts' + (indiv ? ' (' + pnWritten + ' personal)' : '')];
+      if (ow) audit.push('473.21 · Auto-check: DIR eligibility needs Council review');
+      const stamp = Date.now(); const sessTitle = (s1.series ? s1.series + ': ' : '') + s1.title;
+      const posts = presentRows.map((r, i) => ({ id: 'L' + s1.id + '-' + i + '-' + stamp.toString(36), ledgerSession: s1.id, owner: r.name, author: me, type: 'guest', status: 'published', vis: 'order',
+        day: dayNum(s1) <= 31 ? dayNum(s1) : TODAY, sessionId: null, sessionText: s1.code + ' ' + sessTitle, title: 'Session record: ' + s1.title, mood: 'calm', notes: [], created: stamp + i,
+        body: postBody(r), bodyFull: postBody(r) }));
+      jSave(jLoad().filter((e) => e.ledgerSession !== s1.id).concat(posts));
+      set({ confirmedIds: { ...S.confirmedIds, [s1.id]: true }, log: [...S.log.filter((l) => l.id !== s1.id), { ...draftEntry, audit }], posted: { ...S.posted, [s1.id]: presentRows.map((r) => ({ name: r.name, personal: indiv && !!(S.pn[r.name] || '').trim() })) } });
+    };
+    const syncLines = presentRows.map((r) => ({ who: r.name, result: (r.r === 'rpmod' ? '+' + r.xp + ' XP → ' + STUDENTS[r.name].acct + ' ✓' : r.r === 'mentor' ? r.xp + ' XP recommended → ' + STUDENTS[r.name].mentor : 'HELD · no account') + (r.assign ? ' · +1 pending assignment' : ''), color: r.r === 'rpmod' ? 'var(--j-ok)' : r.r === 'mentor' ? 'var(--j-info)' : 'var(--j-warn)' }))
+      .concat(draftEntry.knights.map((k) => ({ who: k, result: (s1.approved ? 'M' : 'EM') + ' added to claim status', color: 'var(--j-gold)' })))
+      .concat(hostCodes.length ? [{ who: HOST, result: hostCodes.join(' + ') + ' added to claim status', color: 'var(--j-gold)' }] : []);
+    const switchTo = (id) => set({ runId: id, kmode: 'run', pres: {}, gx: {}, asg: {}, walkins: [], kpres: {}, kAdds: [], kAdd: '', walkin: '', notes: '', pn: {}, justCreated: '' });
+    const runList = [...S.sessions].sort((a, b) => (b.host === me) - (a.host === me) || dayNum(a) - dayNum(b)).map((c) => { const on = S.kmode === 'run' && c.id === s1.id; const fin = !!S.confirmedIds[c.id];
+      return { code: c.code, title: c.title, typeUp: typeLabel[c.type].toUpperCase(), tColor: typeColor[c.type], on, border: on ? A : 'var(--j-line)', bg: on ? 'rgba(92,200,238,0.12)' : 'var(--j-panel3)',
+        hostTxt: c.host === me ? 'Hosted by you' : 'Host: ' + c.host, hostColor: c.host === me ? 'var(--j-ok)' : 'var(--j-muted)',
+        statusTxt: fin ? 'CONFIRMED ✓' : c.pending ? 'APPROVAL PENDING' : dayNum(c) <= TODAY ? 'READY TO CONFIRM' : 'SIGN-UPS OPEN · ' + (S.signups[c.id] || []).length + '/' + c.cap,
+        stColor: fin ? 'var(--j-ok)' : c.pending ? 'var(--j-comtext2)' : dayNum(c) <= TODAY ? A : 'var(--j-muted)', pick: () => switchTo(c.id) }; });
+    // ---- create session form ----
+    const NF0 = { title: '', series: '', type: 'Class', day: TODAY, time: '', hours: 1, cap: 10, where: 'Temple', dept: '', approval: false, desc: '', announce: true, track: 'other' };
+    const nf = S.nf || NF0;
+    const nfUpd = (o) => set({ nf: { ...nf, ...o }, nfErr: '' });
+    const nfSet = {}; ['title', 'series', 'time', 'dept', 'desc'].forEach((k) => { nfSet[k] = (ev) => nfUpd({ [k]: ev.target.value }); });
+    const nfMis = isMis(nf.type);
+    const nfHostClaim = nfMis ? ['DIR'] : ['L or C (by class size)']; if (nf.dept.trim()) nfHostClaim.push('DEP');
+    const nfCodes = (nfMis ? 'DIR' : 'L (1–2) or C (3+)') + (nf.dept.trim() ? ' + DEP' : '');
+    const nfApproved = nfMis && nf.approval;
+    const createSession = () => {
+      if (!nf.title.trim()) { set({ nfErr: 'Give the session a title.' }); return; }
+      if (!nf.time.trim()) { set({ nfErr: 'Add a start time, e.g. 1900 GST.' }); return; }
+      const id = 'n' + (S.sessions.length + 1); const dd = String(nf.day).padStart(2, '0');
+      const approvedNow = nfApproved && lvl >= 4; const pending = nfApproved && lvl < 4;
+      const sess = { id, code: '473.' + dd, day: dd, title: nf.title.trim(), series: nf.series.trim(), type: nf.type, approved: approvedNow, pending, dept: nf.dept.trim(), track: nf.track || (isMis(nf.type) ? 'missions' : 'other'), hours: nf.hours, where: nf.where, time: nf.time.trim(), host: me, cap: nf.cap, desc: nf.desc.trim(), isNew: true };
+      set({ sessions: [...S.sessions, sess], signups: { ...S.signups, [id]: [] }, runId: id, kmode: 'run', nf: null, nfErr: '', pres: {}, gx: {}, asg: {}, walkins: [], kpres: {}, kAdds: [], notes: '',
+        justCreated: 'Session ' + sess.code + ' created. Students can sign up under My training' + (nf.announce ? '; it is also posted in Classes & Events and on the HoloNet calendar' : '') + (pending ? '. Council/Arc approval requested.' : '.') });
+    };
+    const approvals = S.sessions.filter((c) => c.pending).map((c) => ({ code: c.code, title: c.title, host: c.host,
+      approve: () => set({ sessions: S.sessions.map((x) => x.id === c.id ? { ...x, pending: false, approved: true } : x) }),
+      decline: () => set({ sessions: S.sessions.map((x) => x.id === c.id ? { ...x, pending: false, approved: false } : x) }) }));
+    const knightClaim = monthClaim(me, S.log);
+
+    const queue = [];
+    S.log.forEach((e) => e.students.forEach((s) => {
+      if (s.status !== 'Awaiting ' + MENTOR) return;
+      const key = e.id + '|' + s.name; const mx = typeMax(e.type); const val = Math.min(S.md[key] ?? s.xp, mx);
+      queue.push({ name: s.name, code: e.code, title: e.title, by: e.host, val, asg: s.assign ? ' · +1 pending assignment' : '',
+        dec: () => set({ md: { ...S.md, [key]: Math.max(0, val - 1) } }), inc: () => set({ md: { ...S.md, [key]: Math.min(mx, val + 1) } }),
+        approve: () => set({ log: S.log.map((l) => l.id !== e.id ? l : { ...l, students: l.students.map((x) => x.name === s.name ? { ...x, xp: val, status: 'Mentor approved' } : x), audit: [...l.audit, '473.21 · ' + MENTOR + ' approved ' + val + ' XP for ' + s.name + ' · applied to RPMod'] }) }) });
+    }));
+    const apprenticeGrants = [];
+    S.log.forEach((e) => e.students.forEach((s) => { if (apprentices(MENTOR).includes(s.name) && !s.status.startsWith('Awaiting')) apprenticeGrants.push({ name: s.name, code: e.code, title: e.title, xp: s.xp }); }));
+
+    const ctabs = [['log', 'Session log'], ['claims', 'Month-end claims'], ['rules', 'XP rules']].map(([id, label]) => ({ label, on: S.ctab === id,
+      bg: S.ctab === id ? A : 'transparent', fg: S.ctab === id ? 'var(--j-onacc)' : 'var(--j-text2)', border: S.ctab === id ? A : 'var(--j-line2)', pick: () => set({ ctab: id }) }));
+    const logRows = S.log.map((e) => ({ ...e, typeLabel: typeLabel[e.type], n: e.students.length, status: entryStatus(e), chip: CHIP[entryStatus(e)], on: S.sel === e.id,
+      claimTxt: entryClaims(e).map((x) => x.c).join(' · ') || '—', bg: S.sel === e.id ? 'rgba(92,200,238,0.10)' : 'transparent', open: () => set({ sel: e.id, draft: {} }) }));
+    const selE = S.log.find((l) => l.id === S.sel) || null;
+    const selRows = selE ? selE.students.map((a) => { const val = S.draft[a.name] ?? String(a.xp);
+      return { name: a.name, val, status: a.status, color: stColor(a.status), border: String(a.xp) !== String(val) ? 'var(--j-gold)' : 'var(--j-line2)', edit: (ev) => set({ draft: { ...S.draft, [a.name]: ev.target.value } }) }; }) : [];
+    const selClaims = selE ? entryClaims(selE).map((x) => ({ who: x.who, code: x.c + ' +' + R.mc[x.c].xp })) : [];
+    if (selE && !selClaims.length) selClaims.push({ who: selE.host, code: 'No claim (own apprentices)' });
+    const selWarnings = selE ? [selE.journalMissing ? selE.code + ': host journal entry missing.' : null, overlapWarn(selE, S.log)].filter(Boolean) : [];
+    const patch = (fn) => set({ log: S.log.map((l) => l.id === S.sel ? fn(l) : l) });
+    const saveAmend = () => {
+      if (!selE) return; const changes = [];
+      const students = selE.students.map((a) => { const d = S.draft[a.name]; if (d === undefined || d === '' || Number(d) === a.xp) return a; changes.push(a.name + ' ' + a.xp + ' → ' + Number(d)); return { ...a, xp: Number(d), status: 'Amended by Council' }; });
+      if (!changes.length) return;
+      patch((l) => ({ ...l, students, amended: true, audit: [...l.audit, ...changes.map((c) => '473.21 · Council amended ' + c + ' · RPMod resynced · journal note posted')] }));
+      set({ draft: {} });
+    };
+    const flagged = !!(selE && selE.flag);
+    const flag = () => patch((l) => ({ ...l, flag: !flagged, audit: [...l.audit, flagged ? '473.21 · Flag cleared by Council' : '473.21 · Flagged by Council for follow-up'] }));
+
+    const claimKnights = [...new Set([...Object.keys(KNIGHTS), ...S.log.map((e) => e.host)])];
+    const claims = claimKnights.map((k) => {
+      const c = monthClaim(k, S.log); const d = S.decisions[k]; const kOnly = R.mc.K.xp;
+      const granted = d === 'full' ? c.total : d === 'konly' ? kOnly : 0;
+      return { name: k, roleTxt: KNIGHTS[k] ? KNIGHTS[k].role : 'KNIGHT', ...c, newTotal: (KNIGHTS[k] ? KNIGHTS[k].total : 0) + (d === 'konly' ? kOnly : c.total), open: !d, decided: !!d,
+        border: c.issues.length && !d ? 'var(--j-warn)' : 'var(--j-line)',
+        decisionTxt: d ? (d === 'full' ? 'Approved · +' + granted + ' XP applied' : 'K grant only · +' + granted + ' XP applied') : '',
+        approve: () => set({ decisions: { ...S.decisions, [k]: 'full' } }), konly: () => set({ decisions: { ...S.decisions, [k]: 'konly' } }),
+        undo: () => { const n = { ...S.decisions }; delete n[k]; set({ decisions: n }); } };
+    });
+    const sgFields = [['class', 'Standard class, lesson or exercise'], ['outing', 'Outing or simulation (practical)'], ['mission', 'Mission or key character event'], ['assign', 'Bonus on completing an assignment']].map(([k, label]) => ({
+      id: 'sg-' + k, label, val: String(R.sg[k]), edit: (ev) => set({ rules: { ...R, sg: { ...R.sg, [k]: Number(ev.target.value) || 0 } } }) }));
+    const mcFields = ORDER.map((c) => ({ code: c, label: R.mc[c].label, xp: String(R.mc[c].xp), cap: String(R.mc[c].cap),
+      editXp: (ev) => set({ rules: { ...R, mc: { ...R.mc, [c]: { ...R.mc[c], xp: Number(ev.target.value) || 0 } } } }),
+      editCap: (ev) => set({ rules: { ...R, mc: { ...R.mc, [c]: { ...R.mc[c], cap: Number(ev.target.value) || 0 } } } }) }));
+
+    // ---------- student progress tracker ----------
+    const TR = S.trk || {};
+    const accts = (() => { try { const a = JSON.parse(localStorage.getItem('jedi.accounts.v1') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();
+    const myName = who || 'Sivren Veyr';
+    const guideFor = Object.keys(STUDENTS).some((n) => STUDENTS[n].mentor === myName) ? myName : MENTOR;
+    const pupils = Object.keys(STUDENTS).map((n) => ({ name: n, mentor: STUDENTS[n].mentor, overseer: STUDENTS[n].overseer || '', rank: 'Padawan' }))
+      .concat(accts.filter((a) => (a.role === 'initiate' || a.role === 'padawan') && !STUDENTS[a.name]).map((a) => ({ name: a.name, mentor: null, overseer: '', rank: a.role === 'initiate' ? 'Initiate' : 'Padawan', fresh: true })));
+    const journals = jLoad();
+    const recFor = (n) => TR[n] || { manual: [], hidden: [], dismissed: [] };
+    const autoFor = (n) => S.log.filter((e) => e.students.some((x) => x.name === n && !String(x.status).startsWith('Held'))).map((e) => ({ id: 'log:' + e.id, cat: sessionCat(e), date: e.code, title: e.title, link: '', src: 'session log', by: e.host, logId: e.id, auto: true }));
+    const entriesFor = (n) => { const r = recFor(n); const hidden = r.hidden || []; return autoFor(n).filter((x) => !hidden.includes(x.id)).concat(r.manual || []); };
+    const jOf = (n) => journals.filter((j) => j.owner === n && j.status === 'published');
+    const canEditFor = (p) => lvl >= 4 || p.mentor === myName || p.mentor === guideFor || p.overseer === myName || !p.mentor;
+    const sel = pupils.find((p) => p.name === S.trSel) || pupils.find((p) => p.mentor === guideFor) || pupils[0];
+    const trialDone = (n) => { const ents = entriesFor(n); return MILESTONES.map(([id, label]) => { const hit = ents.filter((e) => e.cat === id).sort((a, b) => gstNum(a.date) - gstNum(b.date))[0]; return { id, label, hit }; }); };
+    const pupilRow = (p) => { const ents = entriesFor(p.name); const td = trialDone(p.name); const last = ents.map((e) => e.date).sort((a, b) => gstNum(b) - gstNum(a))[0];
+      const on = sel && sel.name === p.name;
+      return { name: p.name, on, rankUp: p.mentor ? 'PADAWAN LEARNER' : p.rank === 'Initiate' ? 'INITIATE' : 'MASTERLESS', rankColor: p.mentor ? 'var(--j-ok)' : 'var(--j-gold)',
+        sub: p.mentor ? 'Mentor: ' + p.mentor : p.overseer ? 'Overseer: ' + p.overseer : p.fresh ? 'New from Applications · no overseer yet' : 'No overseer assigned',
+        trialDots: td.slice(0, 5).map((t) => ({ label: 'Trial of ' + t.label + (t.hit ? ' ✓' : ''), color: t.hit ? 'var(--j-ok)' : 'var(--j-line2)' })),
+        stats: ents.length + ' ENTRIES · TRIALS ' + td.slice(0, 5).filter((t) => t.hit).length + '/5' + (last ? ' · LAST ' + last : ''),
+        border: on ? A : 'var(--j-line)', bg: on ? 'rgba(92,200,238,0.10)' : 'var(--j-panel)', pick: () => set({ trSel: p.name, exportOpen: false, copied: false, afMsg: '' }) }; };
+    const mine2 = pupils.filter((p) => p.mentor === guideFor);
+    const masterless = pupils.filter((p) => !p.mentor);
+    const trGroups = [
+      { label: guideFor === myName ? 'YOUR APPRENTICES' : 'APPRENTICES OF ' + guideFor.toUpperCase() + ' (SAMPLE)', color: 'var(--j-ok)', people: mine2.map(pupilRow), count: String(mine2.length), empty: mine2.length === 0, emptyTxt: 'No apprentices yet.' },
+      { label: 'MASTERLESS PADAWANS & INITIATES', color: 'var(--j-gold)', people: masterless.map(pupilRow), count: String(masterless.length), empty: masterless.length === 0, emptyTxt: 'Every student has a mentor.' }
+    ];
+    const updRec = (n, fn) => { const next = { ...TR, [n]: fn(recFor(n)) }; tSave(next); set({ trk: next }); };
+    let tr = { name: '', rankUp: '', guide: '', guideName: '', milestones: [], counts: [], cats: [], openJournal: () => {} };
+    let suggest = [], exportText = '', journalOptions = [], trCanEdit = false;
+    if (sel) {
+      const n = sel.name; const ents = entriesFor(n); const canEdit = canEditFor(sel); trCanEdit = canEdit;
+      const jl = jOf(n);
+      const journalFor = (e) => e.logId ? jl.some((j) => j.ledgerSession === e.logId || (j.sessionText || '').indexOf(e.title) >= 0 || (j.title || '').indexOf(e.title) >= 0) : !!e.journalId;
+      const byCat = (id) => ents.filter((e) => e.cat === id).sort((a, b) => gstNum(a.date) - gstNum(b.date));
+      const td = trialDone(n);
+      tr = { name: n, rankUp: pupilRow(sel).rankUp, guide: sel.mentor ? 'MENTOR ' + sel.mentor.toUpperCase() : sel.overseer ? 'OVERSEER ' + sel.overseer.toUpperCase() : 'NO OVERSEER', guideName: sel.mentor || sel.overseer || 'the Council',
+        openJournal: () => { try { localStorage.setItem('jedi.journal.view', n); } catch (e) {} },
+        milestones: td.map((t) => ({ label: t.label === 'Crystal' ? 'Crystal mission' : t.label === 'Lightsaber' ? 'Construction' : 'Trial of ' + t.label, state: t.hit ? 'COMPLETE' : 'NOT YET', when: t.hit ? t.hit.date : '—', color: t.hit ? 'var(--j-ok)' : 'var(--j-muted)', border: t.hit ? 'var(--j-ok)' : 'var(--j-line2)', bg: t.hit ? 'rgba(127,224,176,0.08)' : 'var(--j-panel3)' })),
+        counts: [['lst', 'LS&T'], ['fmt', 'FM&T'], ['med', 'MED'], ['other', 'other classes'], ['topics', 'topics'], ['missions', 'missions']].map(([id, label]) => ({ n: String(byCat(id).length), label })),
+        cats: TRACK_CATS.map(([id, label, color]) => { const items = byCat(id).map((e) => ({ date: e.date, title: e.title, link: e.link || '', hasLink: !!e.link, noLink: !e.link,
+          src: e.auto ? 'SESSION LOG' : e.src === 'journal' ? 'JOURNAL' : e.src === 'import' ? 'IMPORTED' : 'ADDED BY ' + (e.by || '').toUpperCase(), srcColor: e.auto ? 'var(--j-info)' : e.src === 'journal' ? 'var(--j-violet)' : 'var(--j-muted)',
+          hasJournal: !!e.auto && journalFor(e), canEdit,
+          remove: () => updRec(n, (r) => e.auto ? { ...r, hidden: [...(r.hidden || []), e.id] } : { ...r, manual: (r.manual || []).filter((x) => x.id !== e.id) }) }));
+          return { label, color, items, n: String(items.length), empty: items.length === 0 }; }) };
+      const linkedJ = new Set(ents.filter((e) => e.journalId).map((e) => e.journalId));
+      const r = recFor(n);
+      const sugList = jl.filter((j) => !linkedJ.has(j.id) && !(r.dismissed || []).includes(j.id) && !j.ledgerSession && (j.type === 'report' || j.type === 'training' || j.type === 'directorial' || j.type === 'guest' || /trial|crystal|mission/i.test(j.title || '')));
+      suggest = sugList.map((j) => { const cat = S.sugCat[j.id] || guessCat((j.title || '') + ' ' + (j.sessionText || '') + ' ' + (j.body || '').slice(0, 300), j.type === 'report' ? 'other' : 'misc');
+        return { date: '473.' + String(j.day || 21).padStart(2, '0'), title: j.title || 'Untitled entry', kind: j.author && j.author !== j.owner ? 'written by ' + j.author : (j.type || 'entry'), cat, canEdit,
+          setCat: (ev) => set({ sugCat: { ...S.sugCat, [j.id]: ev.target.value } }),
+          add: () => updRec(n, (rr) => ({ ...rr, manual: [...(rr.manual || []), { id: 'j:' + j.id, journalId: j.id, cat, date: '473.' + String(j.day || 21).padStart(2, '0'), title: j.title || 'Journal entry', link: '', src: 'journal', by: myName }] })),
+          dismiss: () => updRec(n, (rr) => ({ ...rr, dismissed: [...(rr.dismissed || []), j.id] })) }; });
+      journalOptions = jl.filter((j) => !linkedJ.has(j.id)).map((j) => ({ id: j.id, label: '473.' + String(j.day || 21).padStart(2, '0') + ' · ' + (j.title || 'Untitled') }));
+      exportText = '[b][size=4]' + n + ' · Training record[/size][/b]\n' + (sel.mentor ? 'Mentor: ' + sel.mentor : 'Masterless' + (sel.overseer ? ' · Overseer: ' + sel.overseer : '')) + '\n\n' +
+        TRACK_CATS.map(([id, label]) => { const it = byCat(id); return '[b]' + (id.indexOf('t_') === 0 || id === 'crystal' || id === 'construct' || id === 'topics' || id === 'missions' || id === 'teaching' || id === 'misc' ? label.toUpperCase() : label) + ':[/b]\n[list]\n' +
+          (it.length ? it.map((e) => '[*]' + (e.link ? '[url=' + e.link + ']' + e.date + ' | ' + e.title + '[/url]' : e.date + ' | ' + e.title)).join('\n') : '[*]') + '\n[/list]'; }).join('\n\n');
+    }
+    const af = S.af;
+    const catOptions = TRACK_CATS.map(([id, label]) => ({ id, label }));
+    const afAdd = () => {
+      if (!sel || !trCanEdit) return;
+      if (af.mode === 'journal') {
+        const j = jOf(sel.name).find((x) => x.id === af.journalId); if (!j) { set({ afMsg: 'Choose a journal entry to link.' }); return; }
+        updRec(sel.name, (r) => ({ ...r, manual: [...(r.manual || []), { id: 'j:' + j.id, journalId: j.id, cat: af.cat, date: '473.' + String(j.day || 21).padStart(2, '0'), title: j.title || 'Journal entry', link: '', src: 'journal', by: myName }] }));
+        set({ af: { ...af, journalId: '' }, afMsg: 'Linked "' + (j.title || 'entry') + '".' }); return;
+      }
+      if (!/^\d{3}\.\d{1,2}$/.test(af.date.trim())) { set({ afMsg: 'Use a GST date like 473.21.' }); return; }
+      if (!af.title.trim()) { set({ afMsg: 'Give the entry a title.' }); return; }
+      if (af.link.trim() && !/^https?:\/\//.test(af.link.trim())) { set({ afMsg: 'Links should start with https://' }); return; }
+      updRec(sel.name, (r) => ({ ...r, manual: [...(r.manual || []), { id: 'm' + Date.now().toString(36), cat: af.cat, date: af.date.trim(), title: af.title.trim(), link: af.link.trim(), src: 'manual', by: myName }] }));
+      set({ af: { ...af, title: '', link: '' }, afMsg: 'Added to ' + (TRACK_CATS.find((c) => c[0] === af.cat) || [0, ''])[1] + '.' });
+    };
+    const afSet = (k) => (ev) => set({ af: { ...S.af, [k]: ev.target.value }, afMsg: '' });
+
+    return {
+      footLegal: () => { try { localStorage.setItem('jedi.about.tab', 'legal'); } catch (e) {} }, footAbout: () => { try { localStorage.setItem('jedi.about.tab', 'about'); } catch (e) {} }, footRules: () => { try { localStorage.setItem('jedi.temple.tab', 'rules'); } catch (e) {} },
+      mtabs: [['tracker', 'Student tracker'], ['approvals', 'XP approvals' + (queue.length ? ' (' + queue.length + ')' : '')]].map(([id, label]) => { const on = S.mtab === id; return { label, on, bg: on ? A : 'transparent', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', border: on ? A : 'var(--j-line2)', pick: () => set({ mtab: id }) }; }),
+      mTracker: S.mtab === 'tracker', mApprovals: S.mtab === 'approvals',
+      trGroups, trHasSel: !!sel, tr, trNameUp: sel ? sel.name.toUpperCase() : '', trCanEdit, trReadOnly: !!sel && !trCanEdit,
+      exportOpen: S.exportOpen, toggleExport: () => set({ exportOpen: !S.exportOpen, copied: false }), exportText, copyLabel: S.copied ? 'COPIED ✓' : 'COPY',
+      copyExport: () => { try { navigator.clipboard.writeText(exportText); } catch (e) {} set({ copied: true }); },
+      hasSuggest: suggest.length > 0, suggest, suggestCount: String(suggest.length), catOptions, journalOptions,
+      addModes: [['manual', 'Enter by hand'], ['journal', 'Link a journal entry']].map(([id, label]) => { const on = af.mode === id; return { label, on, bg: on ? A : 'transparent', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', border: on ? A : 'var(--j-line2)', pick: () => set({ af: { ...S.af, mode: id }, afMsg: '' }) }; }),
+      af, afCat: afSet('cat'), afDate: afSet('date'), afTitle: afSet('title'), afLink: afSet('link'), afJournalId: afSet('journalId'), afManual: af.mode === 'manual', afJournal: af.mode === 'journal',
+      afAdd, afMsg: S.afMsg, afMsgColor: /^(Added|Linked)/.test(S.afMsg) ? 'var(--j-ok)' : 'var(--j-warn)',
+      nfTrack: (ev) => set({ nf: { ...(S.nf || NF0), track: ev.target.value } }),
+      jtheme: this.state.theme, onTheme: (t) => { if (t !== this.state.theme) this.setState({ theme: t }); },
+      onSession: (s) => this.ssoSet(s), forceLogin: !!this.state.loginOpen, closeLogin: () => this.setState({ loginOpen: false }), openLoginBar: () => this.setState({ loginOpen: true }),
+            accent: A, scan, roles, who,
+      ssoIn: !!S.session, ssoOut: !S.session, isPadawan: view === 'padawan', isKnight: view === 'knight', isMentor: view === 'mentor', isCouncil: view === 'council',
+      classes, myGrants, myTotal,
+      session: { ...s1, max: max1, typeUp: typeLabel[s1.type].toUpperCase(), apprTxt: s1.approved ? ' · ARC-APPROVED' : s1.pending ? ' · APPROVAL PENDING' : '', meta: s1.time + ' · ' + s1.hours + 'h · ' + s1.where + ' · host: ' + (isHost ? 'you' : HOST) },
+      kCreate: S.kmode === 'create', kRun: S.kmode !== 'create', runList, justCreated: S.justCreated, createBtnBg: S.kmode === 'create' ? 'var(--j-hi)' : A,
+      openCreate: () => set({ kmode: 'create', nf: S.nf || NF0, nfErr: '', justCreated: '' }), closeCreate: () => set({ kmode: 'run', nf: null, nfErr: '' }),
+      nf, nfSet, nfErr: S.nfErr, createSession, nfIsMission: nfMis,
+      nfTypes: ['Class', 'Outing', 'Mission', 'Event'].map((t) => ({ label: typeLabel[t].toUpperCase(), on: nf.type === t, border: nf.type === t ? typeColor[t] : 'var(--j-line2)', bg: nf.type === t ? typeColor[t] : 'transparent', fg: nf.type === t ? 'var(--j-onacc)' : typeColor[t], pick: () => nfUpd({ type: t, hours: t === 'Mission' || t === 'Event' ? Math.max(nf.hours, 2) : nf.hours }) })),
+      nfPlaces: ['Temple', 'Temple Grounds', 'Region', 'Galaxy', 'Main Classroom'].map((p) => ({ label: p.toUpperCase(), on: nf.where === p, border: nf.where === p ? A : 'var(--j-line2)', bg: nf.where === p ? A : 'transparent', fg: nf.where === p ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => nfUpd({ where: p }) })),
+      nfDate: '473.' + String(nf.day).padStart(2, '0'), nfDayDown: () => nfUpd({ day: Math.max(1, nf.day - 1) }), nfDayUp: () => nfUpd({ day: Math.min(31, nf.day + 1) }),
+      nfHoursDown: () => nfUpd({ hours: Math.max(1, nf.hours - 1) }), nfHoursUp: () => nfUpd({ hours: Math.min(8, nf.hours + 1) }),
+      nfCapDown: () => nfUpd({ cap: Math.max(1, nf.cap - 1) }), nfCapUp: () => nfUpd({ cap: Math.min(40, nf.cap + 1) }),
+      nfToggleApproval: () => nfUpd({ approval: !nf.approval }), nfToggleAnnounce: () => nfUpd({ announce: !nf.announce }),
+      approvalLabel: lvl >= 4 ? 'Mark as a Council/Arc-approved mission' : 'Request Council/Arc approval',
+      approvalHint: 'Approved missions are written and directed by the Council or an Arc Coordinator. Knights taking part claim M instead of EM.',
+      nfTypeUp: typeLabel[nf.type].toUpperCase(), nfTypeColor: typeColor[nf.type], nfApprTag: nfApproved ? (lvl >= 4 ? 'ARC-APPROVED' : 'APPROVAL REQUESTED') : '',
+      nfTitleShown: nf.title.trim() || 'Untitled session', nfMeta: (nf.time.trim() || '[time]') + ' · ' + nf.hours + 'h · ' + nf.where + ' · ' + nf.cap + ' places · host: ' + me,
+      nfMax: String(typeMax(nf.type)), nfClaim: nfCodes, nfKnightClaim: nfMis ? (nfApproved ? 'M' : 'EM') : '—',
+      runNotice, canRun: !done && opened && canConfirm, showSignups: !done && !opened, signupCount: (S.signups[s1.id] || []).length + '/' + s1.cap, signupNames: (S.signups[s1.id] || []).length ? S.signups[s1.id] : ['No sign-ups yet'],
+      rosterEmpty: roster.length === 0, isMissionRun: isMis(s1.type), kAdd: S.kAdd, setKAdd: (ev) => set({ kAdd: ev.target.value }),
+      addKnight: () => { const k = S.kAdd.trim(); if (k && !kNames.includes(k)) set({ kAdds: [...S.kAdds, k], kAdd: '' }); },
+      approvals, hasApprovals: lvl >= 4 && approvals.length > 0,
+      roster, kRoster, notes: S.notes, setNotes: (ev) => set({ notes: ev.target.value }), walkin: S.walkin, setWalkin: (ev) => set({ walkin: ev.target.value }),
+      addWalkin: () => { const n = S.walkin.trim(); if (n && !names.includes(n)) set({ walkins: [...S.walkins, n], walkin: '' }); },
+      knightWarnings, summary, confirm, notConfirmed: !done, isConfirmed: done, syncLines, knightClaim,
+      jmodes: [['shared', 'Same post for everyone'], ['individual', 'Write to each student']].map(([id, label]) => { const on = S.jmode === id; return { label, on, border: on ? A : 'var(--j-line2)', bg: on ? A : 'transparent', fg: on ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => set({ jmode: id }) }; }),
+      jIndividual: indiv, pnotes, pnWritten: String(pnWritten), pnTotal: String(presentRows.length), pnNone: indiv && presentRows.length === 0,
+      notesLabel: indiv ? 'Opening for everyone (optional): goes above each personal note' : 'Feedback for everyone who attended',
+      notesPh: indiv ? 'e.g. Thank you all for your focus today.' : 'What the group did well, and what to work on.',
+      hasPosted: (S.posted[s1.id] || []).length > 0, postedCount: String((S.posted[s1.id] || []).length) + ' POSTED',
+      posted: (S.posted[s1.id] || []).map((p) => ({ name: p.name, kind: p.personal ? '· personal note' : '· shared post', go: () => { try { localStorage.setItem('jedi.journal.view', p.name); } catch (e) {} } })),
+      reset: () => { jSave(jLoad().filter((e) => e.ledgerSession !== s1.id)); const c = { ...S.confirmedIds }; delete c[s1.id]; set({ confirmedIds: c, log: S.log.filter((l) => l.id !== s1.id), walkins: [], pres: {}, gx: {}, asg: {}, kpres: {}, kAdds: [] }); },
+      queue, queueCount: queue.length, queueEmpty: queue.length === 0, apprenticeGrants,
+      ctabs, tabLog: S.ctab === 'log', tabClaims: S.ctab === 'claims', tabRules: S.ctab === 'rules',
+      logRows, logCount: S.log.length, noSel: !selE, hasSel: !!selE,
+      sel: selE ? { ...selE, typeUp: typeLabel[selE.type].toUpperCase() } : { code: '', typeUp: '', title: '', host: '', audit: [] },
+      selRows, selClaims, selWarnings, saveAmend, flag, flagLabel: flagged ? 'Clear flag' : 'Flag',
+      claims, sgFields, mcFields
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI HoloNet Residents</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0;background:#2A2742}
+a{color:var(--j-link);text-decoration:none}a:hover{color:var(--j-linkhover)}
+input{color-scheme:dark}
+.jedi-root{background:linear-gradient(180deg,rgba(46,40,92,0.30) 0%,rgba(30,26,58,0.55) 55%,rgba(20,18,38,0.85) 100%),url(/_blob/373b8499e7473b429868e25ee68eafe0) center top/cover no-repeat fixed,#3A3760}.jh-hero{background:repeating-linear-gradient(0deg,rgba(6,12,18,0.16) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(12,23,32,0.10) 0%,rgba(12,23,32,0) 38%,var(--j-screen) 100%),url(/_blob/c5ff1fc96dc12848c6261247b0789d54) center 42%/cover no-repeat,#4B4A7E}
+/*jd-mobile*/
+@media (max-width: 760px){
+.jedi-root{padding:0 0 20px !important}
+.jd-wrap{flex-direction:column !important;align-items:stretch !important}
+.jd-rail{flex-direction:row !important;justify-content:center;flex-wrap:wrap;gap:6px !important;padding:8px 10px !important;margin:0 !important;background:linear-gradient(180deg,#E9ECF0,#BCC3CC);border-bottom:1px solid #7F8892}
+.jd-rail>a,.jd-rail>button{width:auto !important;height:40px !important;padding:0 12px 0 5px;gap:8px;border-radius:10px !important;border-right:1px solid #8C949E !important;box-shadow:none !important;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#1D252D !important;text-transform:uppercase}
+.jd-rail>a>span,.jd-rail>button>span{width:30px !important;height:30px !important}
+.jd-rail>a::after,.jd-rail>button::after{content:attr(data-label)}
+.jd-bezel{border-radius:0 !important;padding:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-bezel-top{display:none !important}
+.jd-screen{border-radius:0 !important;border-left:0 !important;border-right:0 !important;box-shadow:none !important}
+.jd-mainnav{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important;padding:10px 12px !important}
+.jd-mainnav a{padding:8px 4px !important;min-height:40px !important;justify-content:center;font-size:12px !important;letter-spacing:.08em !important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%) !important}
+.jd-foot{padding:10px 12px 12px !important}
+.jd-foot nav{gap:2px 4px !important}
+.jd-foot nav a,.jd-foot nav button{display:inline-flex;align-items:center;min-height:40px;padding:0 8px !important}
+.jd-pad{padding-left:14px !important;padding-right:14px !important}
+.jd-tabs{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jd-tabs button,.jd-tabs a{flex:none}
+}
+</style>
+</helmet>
+<div data-jtheme="{{jtheme}}" class="jedi-root" style="min-height: 100vh; padding: 40px 16px 56px; box-sizing: border-box; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.55">
+
+<div class="jd-wrap" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: flex-start">
+
+<nav aria-label="Network" class="jd-rail" style="flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 72px; margin-right: -6px; position: relative; z-index: 1">
+<a href="Datapad.dc.html" aria-label="HoloNet" data-label="HoloNet" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px {{accent}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-onacc)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg>
+</span>
+</a>
+<a href="DatapadComport.dc.html" aria-label="Comport" data-label="Comport" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9D3DC" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+</span>
+</a>
+<a href="https://rpmod.jediholo.net" target="_blank" rel="noopener" aria-label="RPMod" data-label="RPMod" style="width: 56px; height: 56px; border-radius: 14px 0 0 14px; background: linear-gradient(180deg, #F3F5F8, #BCC3CC); box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; border: 1px solid #8C949E; border-right: 0">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: #2B3640; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #C9D3DC">RP</span>
+</a>
+</nav>
+
+<div class="jd-bezel" style="flex: 1 1 auto; min-width: 0; border-radius: 44px; padding: 14px; background: linear-gradient(180deg, #F2F4F7 0%, #D3D8DE 40%, #B6BDC6 100%); border: 1px solid #7F8892; box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 #9AA2AC, 0 30px 60px rgba(10,8,30,0.55)">
+
+<div class="jd-bezel-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 22px 12px">
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span><span style="width: 5px; height: 18px; border-radius: 3px; background: #5F6872"></span>
+</div>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #4A525C">JEDI ORDER · HOLONET TERMINAL</span>
+<div style="display: flex; gap: 8px; align-items: center" aria-hidden="true">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #7A838D"></span>
+<span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 35%, #F7F8FA, #8C949E); border: 1px solid #6E7781"></span>
+</div>
+</div>
+
+<div class="jd-screen" style="border-radius: 32px; overflow: hidden; border: 3px solid #737C87; box-shadow: inset 0 0 0 1px #0A1118; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0px, rgba(255,255,255,{{scan}}) 1px, transparent 1px, transparent 3px), var(--j-screen)">
+
+<div class="jh-hero" style="position: relative; min-height: 220px; border-bottom: 1px solid var(--j-line4); display: flex; flex-direction: column; box-sizing: border-box">
+<div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 18px 0">
+<span aria-hidden="true"></span>
+<div style="margin-left: auto; max-width: 100%"><dc-import name="AccountBar" accent="{{accent}}" theme="{{jtheme}}" on-theme="{{onTheme}}" on-session="{{onSession}}" force-open="{{forceLogin}}" on-close="{{closeLogin}}" hint-size="240px,44px"></dc-import></div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 32px; box-sizing: border-box">
+<a href="Datapad.dc.html" style="display: block; width: 100%; max-width: 520px">
+<img src="/_blob/5e9c48817c3c7f2d7fabf3f9e0e6ec2a" alt="JEDI HoloNet: The JEDI Holonet" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 0 14px rgba(127,211,242,0.45))">
+</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 18px 16px">
+<div style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14)">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">HOLONET // SECTION</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #7FE0B0; box-shadow: 0 0 6px #7FE0B0"></span>Residents</div>
+</div>
+<div role="status" style="font-family: 'Share Tech Mono', monospace; color: #E6EDF3; padding: 6px 10px; border-radius: 4px; background: rgba(8,14,22,0.35); border: 1px solid rgba(220,230,238,0.14); text-align: right; margin-left: auto">
+<div style="font-size: 9px; letter-spacing: 0.22em; color: #AFC0CE">GALACTIC STANDARD</div>
+<div style="font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">473.21 ABY · 1442/33 GST</div>
+</div>
+</div>
+</div>
+
+<nav aria-label="Main" class="jd-mainnav" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--j-bar); border-bottom: 1px solid var(--j-line4)">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" aria-current="{{n.current}}" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding: 10px 26px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; background: {{n.bg}}; color: {{n.fg}}">{{n.label}}</a>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 28px; font-family: 'Share Tech Mono', monospace; font-size: 13px; border-bottom: 1px solid var(--j-line5); color: var(--j-muted)">
+<span><a href="Datapad.dc.html">HoloNet</a> › <span style="color: var(--j-text)">Residents</span></span>
+<span style="font-size: 12px; letter-spacing: 0.06em; color: {{accessColor}}">{{accessNote}}</span>
+</div>
+
+<div style="padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 22px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 999 1 420px">
+<label for="rq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search residents</label>
+<input id="rq" type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Find a Jedi by name, species or title" style="flex: 1 1 240px; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-text); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif">
+<div role="group" aria-label="Filter by rank" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{rankChips}}" as="r" hint-placeholder-count="6">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; font: 500 11px 'Share Tech Mono', monospace; letter-spacing: 0.08em; cursor: pointer">{{r.label}} · {{r.n}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{council}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{toggleLog}}" aria-pressed="{{showLog}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">CHANGE LOG</button>
+<button type="button" onClick="{{addResident}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">+ Add resident</button>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showLogPanel}}" hint-placeholder-val="{{false}}">
+<section style="background: var(--j-panel2); border: 1px solid var(--j-line); border-radius: 4px 16px 4px 4px; padding: 14px 16px">
+<h2 style="margin: 0 0 8px; font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">Roster change log</h2>
+<sc-if value="{{noLog}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: var(--j-muted)">No changes yet. Every edit, promotion, link, biography update and archive is recorded here.</p></sc-if>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="3"><div style="padding: 5px 0; border-top: 1px solid var(--j-line3); font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-text2)">› {{l}}</div></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{noResults}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 20px; border: 1px dashed var(--j-line2); border-radius: 4px; color: var(--j-muted)">No residents match that search.</p></sc-if>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+<sc-if value="{{g.show}}" hint-placeholder-val="{{true}}">
+<section aria-label="{{g.label}}">
+<h2 style="margin: 0 0 14px; display: flex; align-items: center; gap: 14px; font-family: 'Chakra Petch', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--j-hi)"><span style="flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--j-line2))"></span>{{g.label}}<span style="flex: 1; height: 1px; background: linear-gradient(90deg, var(--j-line2), transparent)"></span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 24px">
+<sc-for list="{{g.members}}" as="m" hint-placeholder-count="6">
+<button type="button" onClick="{{m.open}}" aria-label="Open {{m.name}}'s resident file" style="display: flex; align-items: center; gap: 4px; padding: 6px 4px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; color: var(--j-text); text-align: center">
+<span aria-hidden="true" style="flex: none; position: relative; width: 132px; height: 48px; clip-path: polygon(24% 0, 100% 0, 76% 100%, 0 100%); background: {{m.bg}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{m.showInit}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; color: rgba(255,255,255,0.92); text-shadow: 0 1px 4px rgba(0,0,0,0.5)">{{m.init}}</span></sc-if>
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: {{m.color}}"></span>
+</span>
+<span style="flex: 1; min-width: 0; line-height: 1.35">
+<span style="display: block; font-weight: 700; font-size: 14px; color: var(--j-hi); text-decoration: underline dotted; text-underline-offset: 3px">{{m.name}}</span>
+<span style="display: block; font-size: 13px; color: var(--j-text2)">{{m.species}}</span>
+<span style="display: block; font-size: 13px; color: var(--j-text2)">{{m.title}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+</sc-for>
+
+<sc-if value="{{showArchive}}" hint-placeholder-val="{{false}}">
+<section style="background: var(--j-deep2); border: 1px dashed var(--j-line2); border-radius: 4px 20px 4px 4px; padding: 14px 18px">
+<h2 style="margin: 0 0 8px; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--j-muted)">Archived residents · Council only</h2>
+<sc-for list="{{archived}}" as="a" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--j-line3)">
+<span><span style="font-weight: 600; color: var(--j-text2)">{{a.name}}</span> <span style="font-size: 13px; color: var(--j-muted2)">· was {{a.rank}} · {{a.reason}}</span></span>
+<button type="button" onClick="{{a.restore}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">RESTORE</button>
+</div>
+</sc-for>
+</section>
+</sc-if>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeModal}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(4,8,14,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<section role="dialog" aria-modal="true" aria-label="{{sel.name}}" onClick="{{stop}}" style="width: 100%; max-width: 780px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; border-radius: 6px 22px 6px 22px; border: 1px solid var(--j-line2); background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scan}}) 0 1px, transparent 1px 3px), var(--j-panel); box-shadow: 0 30px 80px rgba(0,0,0,0.6); overflow: hidden">
+<div style="padding: 16px 20px 0; text-align: center">
+<div style="display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap">
+<span aria-hidden="true" style="position: relative; width: 190px; height: 70px; clip-path: polygon(24% 0, 100% 0, 76% 100%, 0 100%); background: {{sel.bg}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{sel.showInit}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.08em; color: rgba(255,255,255,0.92)">{{sel.init}}</span></sc-if><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: {{sel.color}}"></span></span>
+<div style="text-align: left">
+<h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--j-hi)">{{sel.name}}</h2>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: {{sel.color}}">{{sel.rankLine}}</div>
+</div>
+</div>
+<div role="tablist" aria-label="Resident file" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--j-line)">
+<sc-for list="{{mtabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-width: 130px; min-height: 34px; padding: 0 14px; border-radius: 3px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex: 1; overflow-y: auto; padding: 18px 22px">
+<sc-if value="{{tabOverview}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 10px 14px; border-radius: 4px; background: var(--j-panel2); text-align: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: var(--j-hi)">{{sel.rankLine}}</div>
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 24px; padding: 12px 14px; border-radius: 4px; background: var(--j-panel2)">
+<sc-for list="{{sel.facts}}" as="f" hint-placeholder-count="4"><div style="font-size: 14px"><span style="font-weight: 700; color: var(--j-hi)">{{f.k}}:</span> <span style="color: var(--j-text2)">{{f.v}}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{goBio}}" style="min-height: 40px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Read biography</button>
+<a href="Journals.dc.html" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase">Journal on the Comport</a>
+<sc-if value="{{council}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{startEdit}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">EDIT FILE</button>
+<button type="button" onClick="{{promote}}" disabled="{{sel.top}}" style="min-height: 40px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-ok); background: transparent; color: var(--j-ok); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer; opacity: {{sel.topOp}}">▲ PROMOTE</button>
+<button type="button" onClick="{{demote}}" disabled="{{sel.bottom}}" style="min-height: 40px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-info); background: transparent; color: var(--j-info); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer; opacity: {{sel.bottomOp}}">▼ DEMOTE</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isEditing}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 12px 14px; border-radius: 4px; border: 1px dashed var(--j-line2); background: var(--j-panel2)">
+<span aria-hidden="true" style="flex: none; position: relative; width: 190px; height: 70px; clip-path: polygon(24% 0, 100% 0, 76% 100%, 0 100%); background: {{iconPreviewBg}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{iconPreviewInit}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 24px; color: rgba(255,255,255,0.92)">{{sel.init}}</span></sc-if><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: {{sel.color}}"></span></span>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: var(--j-hi)">Resident icon</div>
+<div style="font-size: 12px; color: var(--j-muted)">PNG, JPG or WebP up to 5 MB. It's cropped into the diamond frame for you. A wide head-and-shoulders shot works best.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<label style="position: relative; overflow: hidden; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 4px 10px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 600 12px 'Share Tech Mono', monospace; letter-spacing: 0.08em; cursor: pointer">{{uploadLabel}}<input type="file" accept="image/png,image/jpeg,image/webp" onChange="{{uploadIcon}}" aria-label="Upload resident icon" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+<sc-if value="{{draftHasIcon}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{removeIcon}}" style="min-height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-warn); background: transparent; color: var(--j-warn); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">REMOVE ICON</button></sc-if>
+</div>
+<sc-if value="{{iconErr}}" hint-placeholder-val="{{false}}"><div role="alert" style="font-size: 12px; color: var(--j-warn)">{{iconErr}}</div></sc-if>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="5">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">{{f.label}}<input type="text" value="{{f.val}}" onChange="{{f.edit}}" placeholder="{{f.ph}}" style="height: 40px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-hi); font: 400 15px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+</sc-for>
+</div>
+<div role="group" aria-label="Rank" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{rankPick}}" as="r" hint-placeholder-count="5"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid {{r.color}}; background: {{r.bg}}; color: {{r.fg}}; font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">{{r.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{saveEdit}}" style="min-height: 42px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Save</button>
+<button type="button" onClick="{{cancelEdit}}" style="min-height: 42px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Cancel</button>
+</div>
+<div style="padding-top: 10px; border-top: 1px dashed var(--j-line)">
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--j-muted); margin-bottom: 6px">ARCHIVE THIS RESIDENT</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{archiveReasons}}" as="a" hint-placeholder-count="3"><button type="button" onClick="{{a.pick}}" style="min-height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-warn); background: transparent; color: var(--j-warn); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">{{a.label}}</button></sc-for></div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{tabBio}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="text-align: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--j-hi); padding-bottom: 8px; border-bottom: 1px solid var(--j-line3)">Biography</div>
+<sc-if value="{{bioView}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{hasBio}}" hint-placeholder-val="{{false}}"><div style="font-size: 15px"><dc-import name="PostBody" text="{{bioText}}" accent="{{accent}}" hint-size="100%,200px"></dc-import></div></sc-if>
+<sc-if value="{{noBio}}" hint-placeholder-val="{{true}}"><div style="padding: 24px; text-align: center; border: 1px dashed var(--j-line2); border-radius: 4px; color: var(--j-muted)">No biography on file yet.<span style="display: block; margin-top: 4px; font-size: 13px">{{noBioHint}}</span></div></sc-if>
+<sc-if value="{{canEditBio}}" hint-placeholder-val="{{false}}"><div><button type="button" onClick="{{startBio}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">{{bioEditLabel}}</button></div></sc-if>
+</sc-if>
+<sc-if value="{{bioEditing}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 13px; color: var(--j-muted)">Write in third person. Use [h3]Headings[/h3] for sections such as Early Life or Discovery. All Comport BB code works.</p>
+<label for="biotext" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Biography</label>
+<textarea id="biotext" rows="12" value="{{bioDraft}}" onChange="{{setBioDraft}}" placeholder="[h3]Early Life[/h3]&#10;Born on …" style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-inset); color: var(--j-text); font: 400 15px/1.6 Georgia, serif; resize: vertical"></textarea>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--j-muted)">PREVIEW</div>
+<div style="padding: 12px 14px; border-radius: 4px; border: 1px solid var(--j-line); background: var(--j-panel2)"><dc-import name="PostBody" text="{{bioDraft}}" accent="{{accent}}" hint-size="100%,120px"></dc-import></div>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{saveBio}}" style="min-height: 40px; padding: 0 16px; border-radius: 4px 12px 4px 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Save biography</button>
+<button type="button" onClick="{{cancelBio}}" style="min-height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">CANCEL</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{tabAccount}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="text-align: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--j-hi); padding-bottom: 8px; border-bottom: 1px solid var(--j-line3)">Character profile · RPMod</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 4px; border: 1px solid {{sel.linkColor}}; background: var(--j-inset)">
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--j-muted)">RPMOD ACCOUNT</span>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{sel.linkColor}}">{{sel.linkState}}</span>
+</div>
+<sc-if value="{{sel.isLinked}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; padding: 12px 14px; border-radius: 4px; background: var(--j-panel2); font-size: 14px">
+<sc-for list="{{sel.profile}}" as="p" hint-placeholder-count="8"><span style="font-weight: 700; color: var(--j-hi)">{{p.k}}:</span><span style="font-family: 'Share Tech Mono', monospace; color: {{p.color}}">{{p.v}}</span></sc-for>
+</div>
+<div style="padding: 12px 14px; border-radius: 4px; background: var(--j-panel2)">
+<div style="text-align: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--j-hi); margin-bottom: 6px">Force template</div>
+<p style="margin: 0; text-align: center; font-size: 13px; color: var(--j-muted)">[Assigned XP and Force power levels, read live from RPMod]</p>
+</div>
+</sc-if>
+<sc-if value="{{sel.notLinked}}" hint-placeholder-val="{{true}}"><p style="margin: 0; padding: 16px; text-align: center; border: 1px dashed var(--j-line2); border-radius: 4px; color: var(--j-muted)">{{sel.unlinkedTxt}}</p></sc-if>
+<sc-if value="{{sel.isPending}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: var(--j-text2)">Waiting for the member to type <span style="font-family: 'Share Tech Mono', monospace; color: var(--j-gold)">/link {{sel.code}}</span> in-game.</p></sc-if>
+<sc-if value="{{council}}" hint-placeholder-val="{{false}}">
+<div style="padding-top: 12px; border-top: 1px dashed var(--j-line); display: flex; flex-direction: column; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--j-muted)">RPMod account name<input type="text" value="{{acctInput}}" onChange="{{setAcct}}" placeholder="In-game account name" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px 'Share Tech Mono', monospace"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<button type="button" onClick="{{sendCode}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 0; background: {{accent}}; color: var(--j-onacc); font: 600 12px 'Share Tech Mono', monospace; cursor: pointer">SEND LINK CODE</button>
+<sc-if value="{{sel.isPending}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{markVerified}}" title="Prototype: simulates the member entering the code in-game" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-ok); background: transparent; color: var(--j-ok); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">SIMULATE /LINK IN-GAME</button></sc-if>
+<button type="button" onClick="{{linkManual}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-gold); background: transparent; color: var(--j-gold); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">LINK WITHOUT CODE</button>
+<sc-if value="{{sel.canUnlink}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{unlink}}" style="min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-warn); background: transparent; color: var(--j-warn); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">UNLINK</button></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--j-line); background: var(--j-panel2); font-family: 'Share Tech Mono', monospace; font-size: 12px">
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" onClick="{{prevRes}}" style="min-height: 32px; padding: 0 10px; border: 0; background: transparent; color: var(--j-link); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">‹ PREVIOUS</button>
+<button type="button" onClick="{{nextRes}}" style="min-height: 32px; padding: 0 10px; border: 0; background: transparent; color: var(--j-link); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">NEXT ›</button>
+<span style="color: var(--j-muted)">{{posTxt}}</span>
+</div>
+<span style="color: var(--j-hi); font-weight: 600">{{sel.name}}</span>
+<button type="button" onClick="{{closeModal}}" style="min-height: 32px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">CLOSE ×</button>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+
+<div class="jd-foot" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 4px; font-size: 12px">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.06em">
+<a href="Datapad.dc.html" style="color: #2F4A5E">HOLONEWS</a><a href="DatapadComport.dc.html" style="color: #2F4A5E">COMPORT</a><a href="Data.dc.html" style="color: #2F4A5E">DATA</a><a href="About.dc.html" onClick="{{footAbout}}" style="color: #2F4A5E">ABOUT JEDI</a><a href="ClassLedger.dc.html" style="color: #2F4A5E">EVENTS CALENDAR</a><a href="About.dc.html" onClick="{{footLegal}}" style="color: #2F4A5E">LEGAL &amp; PRIVACY</a>
+</nav>
+<div style="display: flex; gap: 5px" aria-hidden="true">
+<span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span><span style="width: 22px; height: 5px; border-radius: 3px; background: #5F6872"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5CC8EE","options":["#5CC8EE","#7FE0B0","#F0C36A","#B9A6F2"],"section":"Theme"},"scanlines":{"editor":"boolean","default":true,"section":"Theme"},"startAsCouncil":{"editor":"boolean","default":false,"section":"Prototype"},"$preview":{"width":1440,"height":3000}}'>
+const RANKS = ['Council', 'Master', 'Knight', 'Padawan', 'Initiate'];
+const RC = { Council: 'var(--j-gold)', Master: 'var(--j-info)', Knight: 'var(--j-ok)', Padawan: 'var(--j-text)', Initiate: 'var(--j-violet)' };
+const RDARK = { Council: '#B8862C', Master: '#4C78A8', Knight: '#2E8A5E', Padawan: '#5F6872', Initiate: '#6E58B8' };
+const SEED = {
+  Council: [['Azar Ahlan', 'Mirialan', 'Councilor'], ['Kuuroc', 'Rodian', 'High Councilor'], ['Lira Erys', 'Human', 'High Councilor'], ['Mirkal', 'Chistori', 'Councilor'], ['Nil Zendu', 'Human', 'Councilor'], ['Varlo Racktor', 'Korun', 'Councilor']],
+  Master: [['Aranna Vaan', 'Togruta', 'Master'], ['Ber-til Keztor', 'Human', 'Sentinel'], ['Cassius Huerter', 'Ubese', 'Master Archivist'], ["Delmi N'jork", 'Nelvaan', 'Consular'], ['Kadvarr Tirladdik', 'Cathar', 'Former Councilor'], ['Kenta', 'Chistori', 'Investigator'], ['Rhuacca', 'Wookiee', 'Watchman'], ['Soh Raun', 'Human', 'Former High Councilor']],
+  Knight: [['Amani Tokoya', 'Mirialan', 'Sage Master'], ['Aren Kelpor', 'Human', 'Ace'], ['Dosuki Mishima', 'Atrisian', 'Weapons Master'], ['Eluna Mioni', 'Sephi', 'Sentinel'], ['Grruvahk', 'Noghri', 'Guardian'], ['Harren Tokh', 'Novgari', 'Guardian'], ['Kaddigan Thorne', 'Human', 'Branch Ambassador'], ['Linken Anderson', 'Human/Zelosian', 'Master Artisan'], ['Nulin Sulor', 'Nautolan', 'Master Healer'], ['Rizka Zendu', 'Ubese', 'Knight'], ['Shu Ra', 'Kel Dor', 'Astronomer'], ['Sivren Veyr', 'Evereni', 'Jedi Adept'], ['Vakin Helios', 'Echani/Human', 'Gate Master'], ['Vane Horne', 'Human', 'Battlemaster'], ['Vira Izu', 'Echani/Human', 'Guardian'], ['Vosden Palooran', 'Pantoran', 'Ace Commander'], ['Vriddhym Samadhi', 'Caamasi', 'Sentinel']],
+  Padawan: ['Akira Shizuku|Human', 'Arisa Itesak|Dathomirian', 'Atok Kainyn|Miraluka', 'Avery Seidiger|Arkanian', 'Azern Ochil|Pantoran', 'Drakon Thul|Karkarodon', 'Draven Skarr|Zabrak', 'Gaxett Kovir|Kiffar', 'Jekt Solarr|Twi\'lek', 'Johan Tooler|Human', "Jolese'a Danilli|Human", 'Kesruma|Zabrak', 'Lesca Thorn|Human', "Lev'kahn Ivor|Miraluka/Arkanian", "Redd'ros'syaara|Chiss", 'Sa-Fira Zeryyt|Zabrak', "Sae'lin Jaxx|Twi'lek", "San'ago|Gand", 'Sion Enes|Mirialan', 'Teya Giltspire|Human/Borneck', 'Thala|Mon Calamari', 'Vaela Serein|Mirialan', 'Vallick Uriel|Human', 'Vytorin Blackheart|Echani', 'Yda Hys|Kage'].map((s) => s.split('|')),
+  Initiate: ['Aether Dyshep|Human', "Kara Sol'fyre|Human/Zeltron", 'Lyssla Surr|Vahla', 'Shadd Khaan|Cathar', 'Tivani Orielle|Sylphe'].map((s) => s.split('|'))
+};
+// Old HoloNet profile slug and portrait path for each resident (wp-content/uploads/...), for the live site to load.
+const PORTRAIT_SRC = `Azar Ahlan|azar-ahlan|2026/09/azarresident.png
+Kuuroc|kuuroc|2026/07/kuuroc_bio_icon.png
+Lira Erys|lira-erys|2026/10/icon_lira.png
+Mirkal|mirkal|2018/02/Mirk02.png
+Nil Zendu|nil-zendu|2026/06/icon_nil10.png
+Varlo Racktor|varlo-racktor|2026/06/icon_varlo10.png
+Aranna Vaan|aranna-vaan|2022/07/icon_aranna.png
+Ber-til Keztor|ber-til-keztor|2025/10/bertil_icon2.png
+Cassius Huerter|cassius-huerter|2025/07/icon_cassius.png
+Delmi N'jork|delmi|2026/07/Icon_delmi222.png
+Kadvarr Tirladdik|kadvarr-tirladdik|2025/08/kadvarr-residents-thumbnail.png
+Kenta|kenta|2025/09/icon_kenta5.png
+Rhuacca|rhuacca|2026/08/rhuacca3_bio_icon.png
+Soh Raun|soh|2009/06/soh_icon.png
+Amani Tokoya|amani-tokoya|2026/04/icon_amani002.png
+Aren Kelpor|aren-kelpor|2023/10/icon_aren002.png
+Dosuki Mishima|dosuki-mishima|2026/04/dosuki1.png
+Eluna Mioni|eluna-mioni|2023/11/eluna_Icon002.png
+Grruvahk|grruvahk-bakhtor|2022/02/icon_grruvahk001.png
+Harren Tokh|harren-kyavich-tokh|2026/01/harren.png
+Kaddigan Thorne|kaddigan-thorne|2026/06/icon_kaddigan10.png
+Linken Anderson|linken-anderson|2026/09/linkenresident.png
+Nulin Sulor|nulin-sulor|2025/11/Nulin_Holonet.png
+Rizka Zendu|rizka-barrow|2026/05/rizka-residents-thumbnail.png
+Shu Ra|shu-ra|2018/09/Shu_icon.png
+Sivren Veyr|sivren-veyr|2026/10/sivrenicon.png
+Vakin Helios|vakin-helios|2026/04/vakin_icon.png
+Vane Horne|vane-horne|2026/06/icon_vane10.png
+Vira Izu|vira-izu|2026/09/viraresident.png
+Vosden Palooran|vosden-palooran|2026/06/icon_vosden10.png
+Vriddhym Samadhi|vriddhym-samadhi|2026/09/vriddresident.png
+Akira Shizuku|akira-shizuku|2026/09/akiraresident2.png
+Arisa Itesak|arisa-itesak|2026/06/icon_arisa10.png
+Atok Kainyn|atok-kainyn|2026/09/icon_atok4.png
+Avery Seidiger|avery-seidiger|2026/08/icon_avery2.png
+Azern Ochil|azern-ochil|2026/04/azern_icon.png
+Drakon Thul|drakon-thul|2026/09/drakonresident2.png
+Draven Skarr|draven-skarr|2026/08/dravenresident.png
+Gaxett Kovir|gaxett-kovir|2026/08/icon_gaxett2.png
+Jekt Solarr|jekt-solarr|2026/06/icon_jekt10.png
+Johan Tooler|johan-tooler|2026/08/johan_bio_icon.png
+Jolese'a Danilli|jolesea-danilli|2026/09/jol_icon.png
+Kesruma|kesruma|2026/08/kesruma_bio_icon.png
+Lesca Thorn|lesca-thorn|2026/04/lesca_icon.png
+Lev'kahn Ivor|levkahn-ivor|2026/09/levresident4.png
+Redd'ros'syaara|reddrossyaara|2026/10/reddresident.png
+Sa-Fira Zeryyt|sa-fira-zeryyt|2026/07/icon_safira222.png
+Sae'lin Jaxx|saelin-jaxx|2026/07/saelin_bio_icon.png
+San'ago|sanago|2026/07/Icon_San222.png
+Sion Enes|sion-enes|2026/07/sion_bio_icon.png
+Teya Giltspire|teya-giltspire|2026/08/teya_bio_icon.png
+Thala|thala-bathiss|2026/08/thala_bio_icon.png
+Vaela Serein|vaela-serein|2026/09/vaelaresident.png
+Vallick Uriel|vallick-uriel|2026/04/valick-residents-thumbnail2.png
+Vytorin Blackheart|vytorin-blackheart|2026/07/Icon_vytorin222.png
+Yda Hys|yda-hys|2026/10/Ydaholo.png
+Aether Dyshep|aether-dyshep|2026/04/aether_icon.png
+Kara Sol'fyre|kara-solfyre|2026/08/kararesident.png
+Lyssla Surr|lyssla-surr|2026/09/lysslaresident.png
+Shadd Khaan|shadd-khaan|2026/08/shaddresident.png
+Tivani Orielle|tivani-orielle|2026/07/tivani_bio_icon.png`.split('\n').reduce((m, l) => { const [n, slug, img] = l.split('|'); m[n.trim().replace(/’/g, "'")] = { slug, img }; return m; }, {});
+const seed = () => { let i = 0; const out = []; RANKS.forEach((r) => SEED[r].forEach(([name, species, title]) => { const p = PORTRAIT_SRC[name] || {}; out.push({ id: 'r' + (++i), name, species, rank: r, title: title || '', homeworld: '', mentor: '', bio: '', slug: p.slug || '', portrait: p.img || '', acct: '', link: 'none', code: '', linkedAt: '' }); })); return out; };
+const RANK_LINE = { Council: 'Jedi Council', Master: 'Jedi Master', Knight: 'Jedi Knight', Padawan: 'Padawan', Initiate: 'Initiate' };
+const hueOf = (n) => { let h = 0; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const portraitBg = (img, name, w) => { if (img) return 'url("' + img + '") center / cover no-repeat'; const h = hueOf(name); const st = w || 6; return 'repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 ' + st + 'px, transparent ' + st + 'px ' + (st * 2) + 'px), linear-gradient(115deg, hsl(' + h + ' 42% 38%), hsl(' + ((h + 50) % 360) + ' 48% 16%))'; };
+const tones = (n) => { const h = hueOf(n); return ['hsl(' + h + ' 42% 38%)', 'hsl(' + ((h + 50) % 360) + ' 48% 16%)']; };
+const initials = (n) => { const w = n.replace(/['-]/g, ' ').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : (w[0] || '?')[1] || '')).toUpperCase(); };
+const NOW = '473.21';
+const fromApps = () => { try { const apps = JSON.parse(localStorage.getItem('jedi.apps.v1') || '[]'); return apps.filter((a) => a.status === 'accepted' && a.rpmod).map((a) => ({ id: 'app-' + a.id, name: a.name, species: a.species || '', rank: a.rank === 'Padawan' ? 'Padawan' : 'Initiate', title: a.rank === 'Padawan' ? 'Padawan' : 'Initiate', homeworld: a.homeworld || '', mentor: '', bio: a.bio || '', slug: '', portrait: '', acct: a.rpmod.acct, link: 'linked', code: '', linkedAt: a.decidedAt || NOW, fromApp: a.id })); } catch (e) { return []; } };
+const SSO_KEY = 'jedi.sso.v1';
+const SSO_LEVEL = { admin: 5, council: 4, master: 3, knight: 2, padawan: 1, initiate: 1, hopeful: 0 };
+const ssoRead = () => { try { const s = JSON.parse(localStorage.getItem(SSO_KEY) || 'null'); return s && s.name ? s : null; } catch (e) { return null; } };
+const ssoLevel = (s) => s ? (SSO_LEVEL[s.role] || 0) : 0;
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const themeAccent = (a, t) => t === 'light' ? 'color-mix(in srgb, ' + a + ' 46%, #10181E)' : a;
+class Component extends DCLogic {
+  ssoSet(s) { if (JSON.stringify(s) !== JSON.stringify(this.state.session)) this.setState({ session: s }); }
+  constructor(props) {
+    super(props);
+    this.state = { theme: themeRead(), session: ssoRead(), loginOpen: false, res: seed().concat(fromApps()), archived: [], sel: null, council: !!props.startAsCouncil, editing: false, draft: null, q: '', rankF: 'All', linkedOnly: false, log: fromApps().map((r) => NOW + ' · Council · Added ' + r.name + ' from application ' + r.fromApp + ' · RPMod ' + r.acct + ' linked'), acctInput: '', nextId: 1000, mtab: 'overview', bioDraft: null, showLog: false };
+  }
+  renderVals() {
+    const A = themeAccent(this.props.accent ?? '#5CC8EE', this.state.theme);
+    const scan = (this.props.scanlines ?? true) ? '0.028' : '0';
+    const S = this.state; const set = (o) => this.setState(o);
+    const addLog = (msg) => [NOW + ' · ' + (S.session ? S.session.name : '—') + ' · ' + msg, ...S.log].slice(0, 40);
+    const isLinked = (r) => r.link === 'verified' || r.link === 'manual';
+    const q = S.q.trim().toLowerCase();
+    const match = (r) => !q || (r.name + ' ' + r.species + ' ' + r.title).toLowerCase().includes(q);
+    const linkInfo = (r) => r.link === 'verified' ? ['RPMOD ✓ ' + r.acct, 'var(--j-ok)'] : r.link === 'manual' ? ['RPMOD ' + r.acct + ' · UNVERIFIED', 'var(--j-gold)'] : r.link === 'pending' ? ['RPMOD · CODE SENT', 'var(--j-info)'] : ['RPMOD NOT LINKED', 'var(--j-muted4)'];
+    const filtered = S.res.filter(match);
+    const groups = RANKS.map((rank) => {
+      const ms = filtered.filter((r) => r.rank === rank && (S.rankF === 'All' || S.rankF === rank)).sort((a, b) => a.name.localeCompare(b.name));
+      return { label: rank === 'Council' ? 'Council' : rank + 's', dark: RDARK[rank], count: ms.length + (ms.length === 1 ? ' RESIDENT' : ' RESIDENTS'), show: ms.length > 0,
+        members: ms.map((r) => { const [c1, c2] = tones(r.name);
+          return { name: r.name, init: initials(r.name), color: RC[r.rank], species: r.species, title: r.title || r.rank, c1, c2, bg: portraitBg(r.portraitData, r.name, 6), showInit: !r.portraitData,
+            open: () => set({ sel: r.id, editing: false, draft: null, acctInput: r.acct, mtab: 'overview', bioDraft: null }) }; }) };
+    });
+    const rankChips = ['All', ...RANKS].map((r) => { const on = S.rankF === r; const n = r === 'All' ? S.res.length : S.res.filter((x) => x.rank === r).length;
+      return { label: r.toUpperCase(), n, on, bg: on ? A : 'transparent', fg: on ? 'var(--j-onacc)' : (RC[r] || 'var(--j-text2)'), border: on ? A : 'var(--j-line2)', pick: () => set({ rankF: r }) }; });
+    const linkedCount = S.res.filter(isLinked).length;
+
+    const selR = S.res.find((r) => r.id === S.sel) || null;
+    const patchSel = (fn, msg) => { if (!selR) return; set({ res: S.res.map((r) => r.id === selR.id ? fn(r) : r), log: msg ? addLog(msg) : S.log }); };
+    const ri = selR ? RANKS.indexOf(selR.rank) : -1;
+    const me = S.session ? S.session.name : '';
+    const council = ssoLevel(S.session) >= 4;
+    let sel = { name: '', init: '', color: 'var(--j-line2)', c1: '#333', c2: '#111', rankLine: '', facts: [], profile: [], linkColor: 'var(--j-line2)', linkState: '', isLinked: false, notLinked: true, unlinkedTxt: '', isPending: false, canUnlink: false, code: '', top: true, bottom: true, topOp: '0.4', bottomOp: '0.4' };
+    if (selR) {
+      const [, lc] = linkInfo(selR); const [c1, c2] = tones(selR.name); const linked = isLinked(selR);
+      sel = { name: selR.name, init: initials(selR.name), color: RC[selR.rank], c1, c2, bg: portraitBg(selR.portraitData, selR.name, 7), showInit: !selR.portraitData,
+        rankLine: RANK_LINE[selR.rank] + (selR.title && selR.title !== selR.rank ? ' · ' + selR.title : ''),
+        facts: [{ k: 'Homeworld', v: selR.homeworld || '—' }, { k: 'Species', v: selR.species || '—' }, { k: 'Mentor(s)', v: selR.mentor || '—' }, { k: 'Title', v: selR.title || '—' }],
+        profile: [['User', selR.acct, true], ['Full name', selR.name, true], ['Class', '[from RPMod]'], ['XP', '[from RPMod]'], ['Level', '[from RPMod]'], ['Rank', selR.rank, true], ['Admin rank', '[from RPMod]'], ['Model scale', '[from RPMod]'], ['Force regen time', '[from RPMod]'], ['Skin', '[from RPMod]'], ['Linked', selR.linkedAt || '—', true]].map(([k, v, real]) => ({ k, v, color: real ? 'var(--j-text)' : 'var(--j-muted)' })),
+        linkColor: lc, linkState: { verified: 'VERIFIED · ' + selR.acct, manual: 'LINKED · UNVERIFIED · ' + selR.acct, pending: 'AWAITING IN-GAME CODE', none: 'NOT LINKED' }[selR.link],
+        isLinked: linked, notLinked: !linked, unlinkedTxt: council ? 'No RPMod account linked yet. Link one below.' : 'This character hasn\'t linked an RPMod account yet.',
+        isPending: selR.link === 'pending', canUnlink: selR.link !== 'none', code: selR.code,
+        top: ri === 0, bottom: ri === RANKS.length - 1, topOp: ri === 0 ? '0.4' : '1', bottomOp: ri === RANKS.length - 1 ? '0.4' : '1' };
+    }
+    // previous / next within the resident's rank (as on the old HoloNet)
+    const peers = selR ? S.res.filter((r) => r.rank === selR.rank).sort((x, y) => x.name.localeCompare(y.name)) : [];
+    const pi = selR ? peers.findIndex((r) => r.id === selR.id) : -1;
+    const goPeer = (d) => () => { if (!peers.length) return; const r = peers[(pi + d + peers.length) % peers.length]; set({ sel: r.id, editing: false, draft: null, acctInput: r.acct, bioDraft: null }); };
+    const mtab = S.mtab;
+    const mtabs = [['overview', 'Overview'], ['bio', 'Biography'], ['account', 'Account info']].map(([id, label]) => ({ label, on: mtab === id, border: mtab === id ? A : 'var(--j-line2)', bg: mtab === id ? A : 'var(--j-panel2)', fg: mtab === id ? 'var(--j-onacc)' : 'var(--j-text2)', pick: () => set({ mtab: id, editing: false, draft: null, bioDraft: null }) }));
+    const canEditBio = !!selR && (council || (!!me && me === selR.name));
+    const acct = S.acctInput.trim();
+    const sendCode = () => { if (!selR || !acct) return; let h = 0; for (const ch of acct + selR.id) h = (h * 33 + ch.charCodeAt(0)) % 1679616; const code = 'JEDI-' + h.toString(36).toUpperCase().padStart(4, '0');
+      patchSel((r) => ({ ...r, acct, link: 'pending', code }), 'Link code ' + code + ' sent for ' + selR.name + ' → ' + acct); };
+    const markVerified = () => patchSel((r) => ({ ...r, link: 'verified', linkedAt: NOW }), selR ? selR.name + ' confirmed /link in-game · ' + selR.acct + ' verified' : '');
+    const linkManual = () => { if (!selR || !acct) return; patchSel((r) => ({ ...r, acct, link: 'manual', code: '', linkedAt: NOW }), 'Council linked ' + selR.name + ' → ' + acct + ' without in-game code'); };
+    const unlink = () => patchSel((r) => ({ ...r, link: 'none', code: '', linkedAt: '' }), selR ? 'Unlinked ' + selR.name + ' from ' + (selR.acct || 'RPMod') : '');
+    const move = (d) => () => { if (!selR) return; const ni = ri + d; if (ni < 0 || ni >= RANKS.length) return; const nr = RANKS[ni];
+      patchSel((r) => ({ ...r, rank: nr }), (d < 0 ? 'Promoted ' : 'Demoted ') + selR.name + ': ' + selR.rank + ' → ' + nr + ' · RPMod rank sync queued'); };
+
+    const D = S.draft;
+    const fieldDefs = [['name', 'Character name', ''], ['species', 'Species', 'e.g. Togruta'], ['homeworld', 'Homeworld', 'e.g. Taskeed'], ['title', 'Title / role', 'e.g. Sentinel, Master Healer'], ['mentor', 'Mentor(s)', 'Leave empty if none']];
+    const fields = D ? fieldDefs.map(([k, label, ph]) => ({ label, ph, val: D[k] || '', edit: (ev) => set({ draft: { ...S.draft, [k]: ev.target.value } }) })) : [];
+    const rankPick = D ? RANKS.map((r) => ({ label: r.toUpperCase(), on: D.rank === r, color: RC[r], bg: D.rank === r ? RC[r] : 'transparent', fg: D.rank === r ? 'var(--j-onacc)' : RC[r], pick: () => set({ draft: { ...S.draft, rank: r } }) })) : [];
+    const saveEdit = () => {
+      if (!selR || !D) return; const nm = (D.name || '').trim(); if (!nm) return;
+      const changes = ['name', 'species', 'homeworld', 'title', 'mentor', 'rank'].filter((k) => (D[k] || '') !== (selR[k] || '')).map((k) => k + ': "' + (selR[k] || '—') + '" → "' + (D[k] || '—') + '"');
+      if ((D.portraitData || '') !== (selR.portraitData || '')) changes.push(D.portraitData ? 'icon updated' : 'icon removed');
+      set({ res: S.res.map((r) => r.id === selR.id ? { ...r, ...D, name: nm } : r), editing: false, draft: null, log: changes.length ? addLog('Edited ' + nm + ' · ' + changes.join(', ')) : S.log });
+    };
+    const uploadIcon = (ev) => {
+      const file = ev && ev.target && ev.target.files && ev.target.files[0]; if (!file) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { set({ iconErr: 'Use a PNG, JPG or WebP image.' }); return; }
+      if (file.size > 5 * 1024 * 1024) { set({ iconErr: 'That image is over 5 MB. Try a smaller one.' }); return; }
+      const reader = new FileReader();
+      reader.onload = () => { const img = new Image(); img.onload = () => {
+        try { const W = 264, H = 96; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+          const scale = Math.max(W / img.width, H / img.height); const dw = img.width * scale, dh = img.height * scale;
+          g.drawImage(img, (W - dw) / 2, Math.min(0, (H - dh) * 0.3), dw, dh);
+          this.setState({ draft: { ...this.state.draft, portraitData: c.toDataURL('image/png') }, iconErr: '' });
+        } catch (e) { this.setState({ iconErr: 'Could not read that image.' }); } };
+        img.onerror = () => this.setState({ iconErr: 'Could not read that image.' }); img.src = reader.result; };
+      reader.readAsDataURL(file); try { ev.target.value = ''; } catch (e) {}
+    };
+    const archiveReasons = ['Left the community', 'Inactive', 'Character retired', 'Character deceased'].map((reason) => ({ label: reason.toUpperCase(), pick: () => {
+      if (!selR) return; set({ res: S.res.filter((r) => r.id !== selR.id), archived: [{ ...selR, reason }, ...S.archived], sel: null, editing: false, draft: null, log: addLog('Archived ' + selR.name + ' (' + reason + ')') }); } }));
+    const archived = S.archived.map((a) => ({ name: a.name, rank: a.rank, reason: a.reason.toLowerCase(), restore: () => set({ archived: S.archived.filter((x) => x.id !== a.id), res: [...S.res, { ...a, reason: undefined }], log: addLog('Restored ' + a.name + ' to the roster') }) }));
+    const addResident = () => { const id = 'r' + S.nextId; const r = { id, name: 'New resident', species: '', rank: 'Initiate', title: '', homeworld: '', mentor: '', bio: '', slug: '', portrait: '', acct: '', link: 'none', code: '', linkedAt: '' };
+      set({ res: [...S.res, r], nextId: S.nextId + 1, sel: id, mtab: 'overview', bioDraft: null, editing: true, draft: { ...r, name: '' }, acctInput: '', rankF: 'All', q: '', log: addLog('Added a new resident file') }); };
+
+    const navItems = [['HoloNews', 'Datapad.dc.html'], ['Temple', 'Temple.dc.html'], ['Archives', 'Archives.dc.html'], ['Residents', '#'], ['Data', 'Data.dc.html'], ['About', 'About.dc.html']];
+    const nav = navItems.map(([l, href]) => ({ label: l, href, current: l === 'Residents' ? 'page' : 'false', bg: l === 'Residents' ? A : 'linear-gradient(180deg, #E9ECF0, #B9C0C9)', fg: l === 'Residents' ? 'var(--j-onacc)' : '#1D252D' }));
+    const accessNote = council ? 'COUNCIL TOOLS UNLOCKED · ' + S.session.name.toUpperCase() : S.session ? 'SIGNED IN AS ' + S.session.name.toUpperCase() + ' · COUNCIL TOOLS NEED A COUNCIL ACCOUNT' : 'COUNCILLORS: LOG IN TO MANAGE THE ROSTER';
+    const accessColor = council ? 'var(--j-ok)' : 'var(--j-muted)';
+
+    return {
+      footLegal: () => { try { localStorage.setItem('jedi.about.tab', 'legal'); } catch (e) {} }, footAbout: () => { try { localStorage.setItem('jedi.about.tab', 'about'); } catch (e) {} }, footRules: () => { try { localStorage.setItem('jedi.temple.tab', 'rules'); } catch (e) {} },
+      jtheme: this.state.theme, onTheme: (t) => { if (t !== this.state.theme) this.setState({ theme: t }); },
+      onSession: (s) => this.ssoSet(s), forceLogin: !!this.state.loginOpen, closeLogin: () => this.setState({ loginOpen: false }), openLoginBar: () => this.setState({ loginOpen: true }),
+            accent: A, scan, nav, council, accessNote, accessColor,
+      total: S.res.length,
+      q: S.q, setQ: (ev) => set({ q: ev.target.value }), rankChips,
+      showLog: S.showLog, showLogPanel: council && S.showLog, toggleLog: () => set({ showLog: !S.showLog }),
+      mtabs, tabOverview: mtab === 'overview', tabBio: mtab === 'bio', tabAccount: mtab === 'account',
+      goBio: () => set({ mtab: 'bio', editing: false, draft: null }),
+      closeModal: () => set({ sel: null, editing: false, draft: null, bioDraft: null }), stop: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); },
+      prevRes: goPeer(-1), nextRes: goPeer(1), posTxt: selR ? (pi + 1) + ' / ' + peers.length + ' · ' + (selR.rank === 'Council' ? 'COUNCIL' : selR.rank.toUpperCase() + 'S') : '',
+      bioView: S.bioDraft === null, bioEditing: S.bioDraft !== null, hasBio: !!(selR && selR.bio.trim()), noBio: !(selR && selR.bio.trim()), bioText: selR ? selR.bio : '',
+      noBioHint: canEditBio ? 'Add one below.' : 'Biographies are written by the member and approved by the Council.',
+      canEditBio, bioEditLabel: selR && selR.bio.trim() ? 'EDIT BIOGRAPHY' : 'WRITE BIOGRAPHY',
+      startBio: () => selR && set({ bioDraft: selR.bio || '' }), cancelBio: () => set({ bioDraft: null }),
+      bioDraft: S.bioDraft || '', setBioDraft: (ev) => set({ bioDraft: ev.target.value }),
+      saveBio: () => { if (!selR) return; patchSel((r) => ({ ...r, bio: S.bioDraft || '' }), 'Biography updated for ' + selR.name); set({ bioDraft: null }); },
+      groups, noResults: filtered.length === 0,
+      noSel: !selR, hasSel: !!selR, sel, notEditing: !(council && S.editing), isEditing: council && S.editing && !!D,
+      acctInput: S.acctInput, setAcct: (ev) => set({ acctInput: ev.target.value }), sendCode, markVerified, linkManual, unlink,
+      promote: move(-1), demote: move(1), startEdit: () => selR && set({ editing: true, draft: { ...selR }, iconErr: '' }), cancelEdit: () => set({ editing: false, draft: null, iconErr: '' }),
+      fields, rankPick, saveEdit, archiveReasons, addResident, uploadIcon, iconErr: S.iconErr || '',
+      removeIcon: () => set({ draft: { ...S.draft, portraitData: '' } }), draftHasIcon: !!(D && D.portraitData), uploadLabel: D && D.portraitData ? 'REPLACE ICON' : 'UPLOAD ICON',
+      iconPreviewBg: selR ? portraitBg(D ? D.portraitData : selR.portraitData, selR.name, 7) : 'transparent', iconPreviewInit: !(D ? D.portraitData : selR && selR.portraitData),
+      showArchive: council && S.archived.length > 0, archived,
+      log: S.log, noLog: S.log.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

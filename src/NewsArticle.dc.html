@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HoloNews article</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+.na-art-temple{background:url(/_blob/c5ff1fc96dc12848c6261247b0789d54) center 40%/cover no-repeat,#4B4A7E}.na-art-sunrise{background:url(/_blob/373b8499e7473b429868e25ee68eafe0) center 30%/cover no-repeat,#3A3760}.na-art-comport{background:url(/_blob/a31c230feba070ad1433cbea9c6247d8) center bottom/cover no-repeat,#0C1720}
+body{margin:0}
+</style>
+</helmet>
+<article style="position: relative; display: flex; flex-direction: column; border: 1px solid {{a.border}}; background: {{a.bg}}; border-radius: {{a.radius}}; overflow: hidden; color: var(--j-text); font-family: {{a.bodyFont}}; font-size: 14px; line-height: 1.6; box-shadow: {{a.glow}}">
+<sc-if value="{{a.hasBand}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 7px 16px; background: {{a.bandBg}}; color: {{a.bandFg}}; font: 700 12px 'Share Tech Mono', monospace; letter-spacing: 0.2em"><span>{{a.bandLabel}}</span><span>{{a.date}} GST</span></div>
+</sc-if>
+<sc-if value="{{a.hasCover}}" hint-placeholder-val="{{true}}">
+<div class="{{a.coverClass}}" role="img" aria-label="{{a.coverAlt}}" style="position: relative; height: {{a.coverH}}; background: {{a.coverBg}}; border-bottom: 1px solid {{a.border}}">
+<sc-if value="{{a.scan}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(6,12,18,0.22) 0 1px, transparent 1px 3px)"></span></sc-if>
+<sc-if value="{{a.duo}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position: absolute; inset: 0; background: {{a.accentC}}; mix-blend-mode: color; opacity: 0.75"></span></sc-if>
+<sc-if value="{{a.titleOnCover}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px {{a.padX}} 16px; background: linear-gradient(180deg, transparent, rgba(6,12,18,0.92))">
+<div style="font: 400 12px 'Share Tech Mono', monospace; letter-spacing: 0.14em; color: {{a.accentC}}; text-shadow: 0 0 8px rgba(0,0,0,0.8)">{{a.kicker}}</div>
+<h2 style="margin: 4px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: {{a.titleSize}}; line-height: 1.15; letter-spacing: 0.02em; text-transform: {{a.titleCase}}; color: #F4F8FB; text-shadow: 0 2px 12px rgba(0,0,0,0.85)">{{a.title}}</h2>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: {{a.padY}} {{a.padX}}; text-align: {{a.align}}">
+<sc-if value="{{a.isNotice}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="align-self: center; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--j-gold); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px rgba(240,195,106,0.3)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="stroke: var(--j-gold)" stroke-width="1.4"><path d="M12 2v20M7 7c-2 2-2 8 2 11M17 7c2 2 2 8-2 11M9 5l3-3 3 3"></path></svg></div>
+</sc-if>
+<sc-if value="{{a.titleBelow}}" hint-placeholder-val="{{true}}">
+<div style="font: 400 12px 'Share Tech Mono', monospace; letter-spacing: 0.14em; color: {{a.accentC}}">{{a.kicker}}</div>
+<h2 style="margin: 0; font-family: {{a.titleFont}}; font-weight: 700; font-size: {{a.titleSize}}; line-height: 1.2; letter-spacing: {{a.titleTrack}}; text-transform: {{a.titleCase}}; color: var(--j-hi)">{{a.title}}</h2>
+</sc-if>
+<sc-if value="{{a.hasDek}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: {{a.dekSize}}; color: var(--j-text2)">{{a.dek}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: {{a.justify}}; font: 400 12px 'Share Tech Mono', monospace; color: var(--j-muted)"><span>BY <span style="color: var(--j-text2)">{{a.byline}}</span></span><sc-if value="{{a.hasDateline}}" hint-placeholder-val="{{true}}"><span>{{a.datelineUp}}</span></sc-if><span style="color: {{a.catColor}}">◆ {{a.catUp}}</span></div>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; color: var(--j-text2)">{{a.excerpt}}</p>
+<div style="display: flex; justify-content: {{a.justify}}"><button type="button" onClick="{{open}}" style="min-height: 38px; padding: 0 14px; border-radius: 4px 12px 4px 4px; border: 1px solid {{a.accentC}}; background: transparent; color: var(--j-hi); font: 600 12px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Read transmission »</button></div>
+</sc-if>
+
+<sc-if value="{{isFull}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px; text-align: left; padding-top: 4px; border-top: 1px dashed {{a.border}}">
+<sc-for list="{{a.blocks}}" as="b" hint-placeholder-count="3">
+<div>
+<sc-if value="{{b.isText}}" hint-placeholder-val="{{true}}"><div style="font-family: {{a.bodyFont}}"><dc-import name="PostBody" text="{{b.text}}" accent="{{a.accentC}}" rolled="{{true}}" hint-size="100%,80px"></dc-import></div></sc-if>
+<sc-if value="{{b.isHeading}}" hint-placeholder-val="{{false}}"><h3 style="margin: 4px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.06em; text-transform: uppercase; color: {{a.accentC}}">{{b.text}}</h3></sc-if>
+<sc-if value="{{b.isQuote}}" hint-placeholder-val="{{false}}"><figure style="margin: 0; padding: 6px 0 6px 18px; border-left: 4px solid {{a.accentC}}"><blockquote style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 22px; line-height: 1.35; color: var(--j-hi)">“{{b.text}}”</blockquote><sc-if value="{{b.who}}" hint-placeholder-val="{{true}}"><figcaption style="margin-top: 6px; font: 400 12px 'Share Tech Mono', monospace; letter-spacing: 0.1em; color: var(--j-muted)">— {{b.who}}</figcaption></sc-if></figure></sc-if>
+<sc-if value="{{b.isImage}}" hint-placeholder-val="{{false}}"><figure style="margin: 0"><sc-if value="{{b.hasSrc}}" hint-placeholder-val="{{true}}"><img src="{{b.src}}" alt="{{b.alt}}" style="display: block; width: 100%; max-height: 460px; object-fit: cover; border-radius: 4px 14px 4px 14px; border: 1px solid {{a.border}}"></sc-if><sc-if value="{{b.noSrc}}" hint-placeholder-val="{{false}}"><div style="height: 160px; border-radius: 4px 14px 4px 14px; border: 1px dashed var(--j-line2); display: flex; align-items: center; justify-content: center; font: 400 12px 'Share Tech Mono', monospace; color: var(--j-muted2)">[ ADD AN IMAGE ]</div></sc-if><sc-if value="{{b.caption}}" hint-placeholder-val="{{true}}"><figcaption style="margin-top: 6px; font-size: 12px; color: var(--j-muted)">{{b.caption}}</figcaption></sc-if></figure></sc-if>
+<sc-if value="{{b.isHolo}}" hint-placeholder-val="{{false}}"><div style="padding: 14px 16px; border-radius: 4px 14px 4px 14px; border: 1px solid #7FD3F2; background: repeating-linear-gradient(0deg, rgba(127,211,242,0.08) 0 1px, transparent 1px 3px), var(--j-holobg); box-shadow: 0 0 22px rgba(92,200,238,0.2)"><div style="font: 400 12px 'Share Tech Mono', monospace; letter-spacing: 0.12em; color: #7FD3F2; margin-bottom: 6px">◈ HOLO-TRANSMISSION{{b.fromSuffix}}</div><div style="white-space: pre-wrap; color: var(--j-holotext)">{{b.text}}</div></div></sc-if>
+<sc-if value="{{b.isComlink}}" hint-placeholder-val="{{false}}"><div style="border-radius: 4px 14px 4px 14px; border: 1px solid var(--j-gold); background: repeating-linear-gradient(0deg, rgba(240,195,106,0.05) 0 1px, transparent 1px 3px), var(--j-comlinkbg); overflow: hidden"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; border-bottom: 1px solid rgba(240,195,106,0.4); font: 400 12px 'Share Tech Mono', monospace; letter-spacing: 0.1em; color: var(--j-gold)"><span>◉ INTERCEPTED COMLINK{{b.fromSuffix}}</span><span>DECRYPTED</span></div><div style="padding: 10px 12px; white-space: pre-wrap; font-family: 'Share Tech Mono', monospace; color: var(--j-comtext)">{{b.text}}</div></div></sc-if>
+<sc-if value="{{b.isFacts}}" hint-placeholder-val="{{false}}"><aside style="padding: 12px 14px; border-radius: 4px 14px 4px 4px; border: 1px solid {{a.accentC}}; background: var(--j-inset)"><div style="font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: {{a.accentC}}; margin-bottom: 6px">{{b.title}}</div><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--j-line3); font-size: 13px"><span style="color: var(--j-muted)">{{r.k}}</span><span style="color: var(--j-hi); text-align: right">{{r.v}}</span></div></sc-for></aside></sc-if>
+<sc-if value="{{b.isQa}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; color: {{a.accentC}}">Q · {{b.q}}</div><div style="padding-left: 14px; border-left: 2px solid var(--j-line2); white-space: pre-wrap; color: var(--j-text)"><span style="font-weight: 700; color: var(--j-hi)">{{b.who}}:</span> {{b.a}}</div></div></sc-if>
+<sc-if value="{{b.isDivider}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="display: flex; align-items: center; gap: 10px; color: {{a.accentC}}"><span style="flex: 1; height: 1px; background: linear-gradient(90deg, transparent, {{a.accentC}})"></span>◆<span style="flex: 1; height: 1px; background: linear-gradient(90deg, {{a.accentC}}, transparent)"></span></div></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{a.isNotice}}" hint-placeholder-val="{{false}}"><div style="padding-top: 10px; border-top: 1px solid var(--j-goldline); text-align: center; font: 400 12px 'Share Tech Mono', monospace; letter-spacing: 0.18em; color: var(--j-gold)">BY ORDER OF THE JEDI COUNCIL · MAY THE FORCE BE WITH YOU</div></sc-if>
+</sc-if>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"article":{"editor":null,"tsType":"any"},"mode":{"editor":"enum","options":["full","hero","card"],"default":"full"},"accent":{"editor":null,"tsType":"string"},"onOpen":{"editor":null,"tsType":"any"},"$preview":{"width":760,"height":900}}'>
+// Shared article renderer for HoloNews: front-page cards, the full article and the newsroom preview.
+const TPL = {
+  feature: { band: '', bandBg: '', titleOnCover: true },
+  bulletin: { band: 'BREAKING · HOLONET BULLETIN', bandBg: '#C8442E', bandFg: '#FFF4EE' },
+  notice: { band: 'OFFICIAL NOTICE · THE JEDI COUNCIL', bandBg: 'linear-gradient(90deg, #6B5320, #B8862C, #6B5320)', bandFg: '#FFF6DF' },
+  dispatch: { band: 'FIELD DISPATCH · TRANSMISSION RECEIVED', bandBg: '#14322A', bandFg: '#7FE0B0' },
+  interview: { band: 'HOLO-INTERVIEW', bandBg: 'linear-gradient(90deg, #2C2450, #4B3F8C)', bandFg: '#E3DBFF' }
+};
+const CATS = { galactic: ['Galactic', 'var(--j-violet)'], regional: ['Regional', 'var(--j-info)'], jedi: ['Jedi', 'var(--j-link)'], business: ['Business', 'var(--j-gold)'], science: ['Science & Technology', 'var(--j-ok)'], arts: ['Entertainment & Arts', 'var(--j-warn)'], sports: ['Sports', 'var(--j-gold2)'] };
+const PRESETS = {
+  nebula: 'radial-gradient(ellipse at 30% 40%, #8E6CD8 0%, transparent 55%), radial-gradient(ellipse at 75% 60%, #2E8AB8 0%, transparent 50%), #0B0F24',
+  coruscant: 'linear-gradient(180deg, #F2A07B 0%, #8E5A9A 45%, #1B1E3A 100%)',
+  desert: 'linear-gradient(170deg, #F6D79B 0%, #D98F4E 55%, #5A3220 100%)',
+  ice: 'linear-gradient(160deg, #EAF6FF 0%, #9CC9E3 45%, #2F5872 100%)',
+  red: 'radial-gradient(ellipse at 50% 120%, #FF5A3C 0%, transparent 60%), linear-gradient(180deg, #240A0A, #4A1410)',
+  void: 'radial-gradient(circle at 70% 30%, #F4F8FB 0 1px, transparent 2px), radial-gradient(circle at 20% 70%, #F4F8FB 0 1px, transparent 2px), radial-gradient(circle at 45% 50%, #9CBDE3 0 1px, transparent 2px), #05070D'
+};
+const ART = { temple: 'na-art-temple', sunrise: 'na-art-sunrise', comport: 'na-art-comport' };
+const DEMO = { id: 'demo', title: 'Chalacta "Volunteer Front" pledges to protect the Mid Rim', dek: 'An armed militia declares itself from a seized HoloNet centre.', cat: 'galactic', dateline: 'Chalacta', date: '473.21', byline: 'HoloNet Galactic Desk', template: 'feature', accent: '#5CC8EE', cover: { kind: 'art', value: 'sunrise' }, overlay: 'scan',
+  blocks: [{ id: 'b1', type: 'text', text: '[b]CHALACTA, 473.21[/b] — An armed group calling itself the [b]Anti-Piracy Volunteer Front[/b] has declared a citizens\' militia.' }, { id: 'b2', type: 'quote', text: 'We will not wait for Coruscant to remember us.', who: 'Front spokesperson' }] };
+const strip = (t) => (t || '').replace(/\[\/?[a-z0-9*]+(?:=[^\]]*)?\]/gi, '').replace(/\s+/g, ' ').trim();
+class Component extends DCLogic {
+  renderVals() {
+    const art = this.props.article || DEMO;
+    const mode = this.props.mode || 'full';
+    const T = TPL[art.template] || TPL.feature;
+    const accent = art.accent || this.props.accent || '#5CC8EE';
+    const cat = CATS[art.cat] || CATS.galactic;
+    const cv = art.cover || { kind: 'none' };
+    const hasCover = cv.kind !== 'none' && !(cv.kind === 'image' && !cv.value);
+    const big = mode === 'hero' || mode === 'full';
+    const titleOnCover = hasCover && art.template === 'feature' && mode !== 'card';
+    const notice = art.template === 'notice';
+    const firstText = (art.blocks || []).find((b) => b.type === 'text');
+    const ex = strip(firstText ? firstText.text : art.dek || '');
+    const filled = (b) => b.type === 'divider' || !!((b.type === 'image' ? b.src : b.type === 'qa' ? (b.q || '') + (b.a || '') : b.type === 'facts' ? b.rowsText : b.text) || '').trim();
+    const blocks = (art.blocks || []).filter(filled).map((b) => ({ ...b, text: b.text || '', who: b.who || '', caption: b.caption || '', alt: b.caption || 'Article image', src: b.src || '', hasSrc: !!b.src, noSrc: !b.src, fromSuffix: b.from ? ' // ' + b.from.toUpperCase() : '', title: b.title || 'Fact file', q: b.q || '', a: b.a || '',
+      rows: (b.rowsText || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf(':'); return i > 0 ? { k: l.slice(0, i).trim(), v: l.slice(i + 1).trim() } : { k: l, v: '' }; }),
+      isText: b.type === 'text', isHeading: b.type === 'heading', isQuote: b.type === 'quote', isImage: b.type === 'image', isHolo: b.type === 'holo', isComlink: b.type === 'comlink', isFacts: b.type === 'facts', isQa: b.type === 'qa', isDivider: b.type === 'divider' }));
+    const a = {
+      title: art.title || 'Untitled transmission', dek: art.dek || '', hasDek: !!art.dek && mode !== 'card' || (!!art.dek && !ex),
+      kicker: (art.date || '473.21') + ' // ' + cat[0].toUpperCase() + (art.dateline ? ' // ' + art.dateline.toUpperCase() : ''),
+      byline: (art.byline || 'HoloNet News').toUpperCase(), hasDateline: false, datelineUp: '', catUp: cat[0].toUpperCase(), catColor: cat[1], date: art.date || '473.21',
+      hasBand: !!T.band, bandLabel: T.band, bandBg: T.bandBg, bandFg: T.bandFg || '#fff',
+      hasCover, coverClass: cv.kind === 'art' ? (ART[cv.value] || '') : '', coverAlt: 'Cover image for ' + (art.title || 'article'),
+      coverBg: cv.kind === 'preset' ? (PRESETS[cv.value] || PRESETS.nebula) : cv.kind === 'image' ? 'url("' + cv.value + '") center / cover no-repeat, #0C1720' : '#1A2633',
+      coverH: mode === 'card' ? '150px' : mode === 'hero' ? '300px' : '340px', scan: art.overlay === 'scan', duo: art.overlay === 'duo',
+      titleOnCover, titleBelow: !titleOnCover,
+      titleSize: mode === 'card' ? '19px' : art.template === 'bulletin' ? 'clamp(26px, 3.4vw, 38px)' : 'clamp(24px, 3vw, 34px)',
+      titleCase: art.template === 'bulletin' || notice ? 'uppercase' : 'none', titleTrack: notice ? '0.08em' : '0.01em',
+      titleFont: art.template === 'dispatch' ? "'Share Tech Mono', monospace" : "'Chakra Petch', sans-serif",
+      bodyFont: art.template === 'dispatch' ? "'Share Tech Mono', monospace" : "Verdana, Geneva, 'DejaVu Sans', sans-serif",
+      dekSize: mode === 'card' ? '14px' : '17px',
+      align: notice ? 'center' : 'left', justify: notice ? 'center' : 'flex-start',
+      padX: mode === 'card' ? '16px' : '24px', padY: mode === 'card' ? '14px' : '20px',
+      border: notice ? 'var(--j-gold)' : art.template === 'bulletin' ? '#C8442E' : 'var(--j-line)',
+      bg: notice ? 'repeating-linear-gradient(0deg, rgba(240,195,106,0.04) 0 1px, transparent 1px 3px), var(--j-panel)' : art.template === 'dispatch' ? 'repeating-linear-gradient(90deg, rgba(127,224,176,0.05) 0 1px, transparent 1px 28px), var(--j-panel)' : 'var(--j-panel)',
+      radius: '4px 20px 4px 20px', glow: big ? '0 0 28px color-mix(in srgb, ' + accent + ' 18%, transparent)' : 'none',
+      accentC: accent, isNotice: notice, excerpt: ex.length > 190 ? ex.slice(0, 187) + '…' : ex, blocks
+    };
+    return { a, isCard: mode !== 'full', isFull: mode === 'full', open: () => { if (this.props.onOpen) this.props.onOpen(art.id); } };
+  }
+}
+</script>
+</body>
+</html>

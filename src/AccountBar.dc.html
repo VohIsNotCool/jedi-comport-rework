@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEDI account bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+:root{--j-screen:#0C1720; --j-inset:#0A141C; --j-panel:#101E2A; --j-panel2:#12222F; --j-panel3:#0E1A25; --j-panel4:#0E1A24; --j-bar:#0F1D28; --j-deep:#070D12; --j-deep2:#0E1820; --j-comlinkbg:#14140E; --j-holobg:#0A1A24; --j-img1:#173248; --j-img2:#0E1F2D; --j-line:#22405A; --j-line2:#2E516E; --j-line3:#1A3247; --j-line4:#1E3546; --j-line5:#16293A; --j-line6:#2A3A4A; --j-line7:#3A4A5A; --j-line8:#4A3A3A; --j-goldline:#5A4A2A; --j-hi:#F4F8FB; --j-text:#DCE6EE; --j-text2:#C3D0DA; --j-text3:#A9B6C2; --j-muted:#8FA6B6; --j-muted2:#6F8798; --j-muted3:#6F7C8A; --j-muted4:#5F6B7A; --j-muted5:#4A5468; --j-muted6:#5A6B78; --j-muted7:#3A4A58; --j-onacc:#06202C; --j-ok:#7FE0B0; --j-gold:#F0C36A; --j-gold2:#F2C98A; --j-warn:#F2A07B; --j-warntext:#F6C3AA; --j-warn2:#C79A88; --j-info:#9CBDE3; --j-info2:#D3E2F2; --j-violet:#B9A6F2; --j-violet2:#C9B8F6; --j-violet3:#D9CEF8; --j-link:#7FD3F2; --j-linkhover:#B8E8FA; --j-action:#B9C7D2; --j-ooc:#7F93A3; --j-comtext:#F3E3BF; --j-comtext2:#C9B98F; --j-holotext:#BFE9F8;}
+[data-jtheme="light"]{--j-screen:#C3C9D0; --j-inset:#D3D8DD; --j-panel:#DADEE2; --j-panel2:#CFD4D9; --j-panel3:#D6DADF; --j-panel4:#D6DADF; --j-bar:#B2B9C1; --j-deep:#CCD1D6; --j-deep2:#CFD4D9; --j-comlinkbg:#E0D9C5; --j-holobg:#CCDAE2; --j-img1:#B7C1CB; --j-img2:#A7B2BD; --j-line:#A5AEB8; --j-line2:#8C97A3; --j-line3:#BAC1C8; --j-line4:#A7B0B9; --j-line5:#B3BAC2; --j-line6:#ABB3BC; --j-line7:#98A2AC; --j-line8:#C4A99E; --j-goldline:#AF904D; --j-hi:#11181F; --j-text:#1D2730; --j-text2:#2B3743; --j-text3:#374450; --j-muted:#3F4B57; --j-muted2:#47535F; --j-muted3:#4F5B67; --j-muted4:#55616C; --j-muted5:#727D88; --j-muted6:#6F7A85; --j-muted7:#9FA8B1; --j-onacc:#FFFFFF; --j-ok:#17613F; --j-gold:#704700; --j-gold2:#744B0A; --j-warn:#913812; --j-warntext:#742C0E; --j-warn2:#853A22; --j-info:#264E7A; --j-info2:#1F3B5C; --j-violet:#49358C; --j-violet2:#49358C; --j-violet3:#3A2D80; --j-link:#0A5679; --j-linkhover:#063A52; --j-action:#3A4856; --j-ooc:#4A5866; --j-comtext:#47360B; --j-comtext2:#62501A; --j-holotext:#0A4560;}
+[data-jtheme="light"] input,[data-jtheme="light"] textarea{color-scheme:light}
+body{margin:0}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--j-text); font-size: 14px; line-height: 1.45">
+
+<sc-if value="{{out}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center">
+<button type="button" onClick="{{toggleTheme}}" aria-label="{{themeAria}}" title="{{themeAria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-panel2); color: var(--j-text2); font: 500 11px 'Share Tech Mono', monospace; letter-spacing: 0.08em; cursor: pointer"><sc-if value="{{isDark}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if><sc-if value="{{isLight}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>{{themeLabel}}</button>
+<button type="button" onClick="{{toggle}}" aria-expanded="{{panel}}" style="clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding: 0 22px; min-height: 40px; border: 0; cursor: pointer; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; background: {{accent}}; color: var(--j-onacc)">Log in</button>
+<sc-if value="{{showRegister}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{register}}" style="clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding: 0 22px; min-height: 40px; border: 0; cursor: pointer; font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; background: linear-gradient(180deg, #E9ECF0, #B9C0C9); color: #1D252D">Register</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{inn}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" onClick="{{toggleTheme}}" aria-label="{{themeAria}}" title="{{themeAria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-panel2); color: var(--j-text2); font: 500 11px 'Share Tech Mono', monospace; letter-spacing: 0.08em; cursor: pointer"><sc-if value="{{isDark}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if><sc-if value="{{isLight}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>{{themeLabel}}</button>
+<button type="button" onClick="{{toggle}}" aria-expanded="{{panel}}" aria-label="Account menu" style="display: flex; align-items: center; gap: 10px; padding: 2px 4px; border: 0; background: none; cursor: pointer; color: inherit; text-align: right">
+<span style="line-height: 1.2"><span style="display: block; font-weight: 600; color: var(--j-hi)">{{name}}</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: {{roleColor}}">{{roleLabel}} ▾</span></span>
+<span style="width: 38px; height: 38px; border-radius: 50%; border: 2px solid {{roleColor}}; background: radial-gradient(circle at 35% 30%, #F2F4F7, #9AA2AC); display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: #1D252D">{{init}}</span>
+</button>
+<button type="button" onClick="{{logout}}" style="min-height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: transparent; color: var(--j-text2); font: 500 12px 'Share Tech Mono', monospace; cursor: pointer">LOG OUT</button>
+</div>
+</sc-if>
+
+<sc-if value="{{panel}}" hint-placeholder-val="{{false}}">
+<div role="dialog" aria-label="Account" style="width: 340px; max-width: 100%; box-sizing: border-box; padding: 14px; border-radius: 4px 16px 4px 16px; border: 1px solid {{accent}}; background: var(--j-inset); box-shadow: 0 12px 30px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 10px; text-align: left">
+<sc-if value="{{outLogin}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; color: var(--j-hi)">Log in with your Comport account</div>
+<div style="font-size: 12px; color: var(--j-muted)">One account for the HoloNet, the Comport, Classes &amp; XP and RPMod.</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Character name<input type="text" value="{{nameInput}}" onChange="{{setName}}" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; color-scheme: dark"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Password<input type="password" value="prototype" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif; color-scheme: dark"></label>
+<button type="button" onClick="{{login}}" style="min-height: 42px; border: 0; border-radius: 4px 12px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Log in</button>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><div role="alert" style="font-size: 12px; color: var(--j-warn)">{{err}}</div></sc-if>
+<button type="button" onClick="{{toRegister}}" style="padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-link)">No account? Create one »</button>
+</div>
+</sc-if>
+<sc-if value="{{outRegister}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; color: var(--j-hi)">Create your account</div>
+<div style="font-size: 12px; color: var(--j-muted)">One account for the whole site. Use your character's name: it's the name your application, journal and RPMod account will carry.</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Character name<input type="text" value="{{regName}}" onChange="{{setRegName}}" placeholder="e.g. Tavi Renn" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Email<input type="email" value="{{regEmail}}" onChange="{{setRegEmail}}" placeholder="you@example.com" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--j-muted)">Password<input type="password" placeholder="Not stored in this prototype" style="height: 38px; box-sizing: border-box; padding: 0 10px; border-radius: 4px; border: 1px solid var(--j-line2); background: var(--j-screen); color: var(--j-hi); font: 400 14px Verdana, Geneva, 'DejaVu Sans', sans-serif"></label>
+<label style="display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--j-text2); cursor: pointer"><input type="checkbox" checked="{{regAgree}}" onChange="{{toggleAgree}}" style="width: 16px; height: 16px; margin-top: 1px; accent-color: {{accent}}">I have read the Temple rules and will keep the role-play environment strict.</label>
+<button type="button" onClick="{{registerNow}}" style="min-height: 42px; border: 0; border-radius: 4px 12px 4px 4px; background: {{accent}}; color: var(--j-onacc); font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer">Create account</button>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><div role="alert" style="font-size: 12px; color: var(--j-warn)">{{err}}</div></sc-if>
+<button type="button" onClick="{{toLogin}}" style="padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--j-link)">Already registered? Log in »</button>
+</div>
+</sc-if>
+<sc-if value="{{inn}}" hint-placeholder-val="{{false}}">
+<div style="font-size: 13px; color: var(--j-text2)">Signed in site-wide as <span style="color: var(--j-hi); font-weight: 600">{{name}}</span>. Your access on every page comes from your Comport groups.</div>
+<sc-if value="{{hopeful}}" hint-placeholder-val="{{false}}"><div style="padding: 8px 10px; border-radius: 4px; border: 1px solid var(--j-violet); font-size: 12px; color: var(--j-text2)">{{hopefulTxt}} <a href="Temple.dc.html" onClick="{{goJoin}}" style="color: var(--j-link)">{{hopefulCta}} »</a></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{access}}" as="a" hint-placeholder-count="4"><span style="padding: 2px 8px; border-radius: 3px; border: 1px solid {{a.color}}; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: {{a.color}}">{{a.label}}</span></sc-for>
+</div>
+</sc-if>
+<div style="padding-top: 10px; border-top: 1px dashed var(--j-line); display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{isFounder}}" hint-placeholder-val="{{true}}">
+<div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--j-muted2); margin-bottom: 6px">PROTOTYPE · TEST THIS ACCOUNT AS</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="min-height: 30px; padding: 0 8px; border-radius: 4px; border: 1px solid {{r.color}}; background: {{r.bg}}; color: {{r.fg}}; font: 500 11px 'Share Tech Mono', monospace; letter-spacing: 0.06em; cursor: pointer">{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasOthers}}" hint-placeholder-val="{{false}}">
+<div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--j-muted2); margin-bottom: 6px">PROTOTYPE · SWITCH ACCOUNT</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{switchList}}" as="a" hint-placeholder-count="2">
+<button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-height: 30px; padding: 0 8px; border-radius: 4px; border: 1px solid {{a.color}}; background: {{a.bg}}; color: {{a.fg}}; font: 500 11px 'Share Tech Mono', monospace; cursor: pointer">{{a.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":null,"tsType":"string"},"onSession":{"editor":null,"tsType":"any"},"onRegister":{"editor":null,"tsType":"any"},"forceOpen":{"editor":null,"tsType":"boolean"},"forceMode":{"editor":null,"tsType":"string"},"onClose":{"editor":null,"tsType":"any"},"theme":{"editor":null,"tsType":"string"},"onTheme":{"editor":null,"tsType":"any"},"$preview":{"width":420,"height":420}}'>
+const SESSION_KEY = 'jedi.sso.v1';
+const ACCOUNT = 'Sivren Veyr';
+const ROLES = [
+  { id: 'admin', label: 'ADMINISTRATOR', color: 'var(--j-gold)', level: 5 },
+  { id: 'council', label: 'COUNCIL', color: 'var(--j-gold2)', level: 4 },
+  { id: 'master', label: 'MASTER', color: 'var(--j-info)', level: 3 },
+  { id: 'knight', label: 'KNIGHT', color: 'var(--j-ok)', level: 2 },
+  { id: 'padawan', label: 'PADAWAN', color: 'var(--j-text2)', level: 1 }
+];
+const EXTRA_ROLES = [
+  { id: 'initiate', label: 'INITIATE', color: 'var(--j-violet)', level: 1 },
+  { id: 'hopeful', label: 'HOPEFUL', color: 'var(--j-violet)', level: 0 }
+];
+const ACC_KEY = 'jedi.accounts.v1';
+const APP_KEY = 'jedi.apps.v1';
+const readList = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const writeList = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const RESERVED = ['council secretary droid', 'my-57'];
+const THEME_KEY = 'jedi.theme.v1';
+const themeRead = () => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const readSession = () => { try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); return s && s.name ? s : null; } catch (e) { return null; } };
+const writeSession = (s) => { try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch (e) {} };
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { session: readSession(), open: false, nameInput: ACCOUNT, err: '', mode: null, regName: '', regEmail: '', regAgree: false };
+    this.sync = () => { const t = themeRead(); if (this.props.onTheme && t !== this.props.theme) this.props.onTheme(t); let s = readSession();
+      if (s && s.name !== ACCOUNT) { const a = readList(ACC_KEY).find((x) => x.name === s.name); if (a && a.role !== s.role) { s = { name: s.name, role: a.role }; writeSession(s); } } if (JSON.stringify(s) !== JSON.stringify(this.state.session)) { this.setState({ session: s }); if (this.props.onSession) this.props.onSession(s); } };
+  }
+  componentDidMount() {
+    try { window.addEventListener('storage', this.sync); window.addEventListener('focus', this.sync); document.addEventListener('visibilitychange', this.sync); } catch (e) {}
+    if (this.props.onSession) this.props.onSession(this.state.session);
+  }
+  componentWillUnmount() {
+    try { window.removeEventListener('storage', this.sync); window.removeEventListener('focus', this.sync); document.removeEventListener('visibilitychange', this.sync); } catch (e) {}
+  }
+  apply(s, extra) {
+    writeSession(s);
+    this.setState({ session: s, ...(extra || {}) });
+    if (this.props.onSession) this.props.onSession(s);
+  }
+  renderVals() {
+    const A = this.props.accent || '#5CC8EE';
+    const S = this.state; const s = S.session;
+    const ALL_ROLES = ROLES.concat(EXTRA_ROLES);
+    const role = s ? (ALL_ROLES.find((r) => r.id === s.role) || EXTRA_ROLES[1]) : ROLES[0];
+    const panel = S.open || !!this.props.forceOpen;
+    const mode = S.mode || (this.props.forceOpen && this.props.forceMode === 'register' ? 'register' : 'login');
+    const close = () => { this.setState({ open: false, err: '', mode: null }); if (this.props.onClose) this.props.onClose(); };
+    const accounts = readList(ACC_KEY);
+    const myApp = s ? readList(APP_KEY).filter((a) => a.account === s.name).slice(-1)[0] : null;
+    const HOPE = { review: ['Your application is with the Council.', 'Check its status'], changes: ['The Council asked for changes to your application.', 'Update it'], declined: ['Your application was not accepted this time.', 'Read the Council\'s reply'] };
+    const lvl = role.level;
+    const access = s ? [
+      { label: 'COMPORT · POST', color: 'var(--j-ok)' },
+      { label: 'CLASSES & XP', color: 'var(--j-ok)' },
+      { label: 'KNIGHT TOOLS', color: lvl >= 2 ? 'var(--j-ok)' : 'var(--j-muted5)' },
+      { label: 'COUNCIL TOOLS', color: lvl >= 4 ? 'var(--j-ok)' : 'var(--j-muted5)' }
+    ] : [];
+    const theme = this.props.theme || themeRead();
+    return {
+      isDark: theme !== 'light', isLight: theme === 'light', themeLabel: theme === 'light' ? 'DARK' : 'LIGHT', themeAria: theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
+      toggleTheme: () => { const t = theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem(THEME_KEY, t); } catch (e) {} if (this.props.onTheme) this.props.onTheme(t); this.forceUpdate(); },
+      accent: A, out: !s, inn: !!s, panel, outLogin: !s && mode === 'login', outRegister: !s && mode === 'register',
+      toRegister: () => this.setState({ mode: 'register', err: '' }), toLogin: () => this.setState({ mode: 'login', err: '' }),
+      regName: S.regName, regEmail: S.regEmail, regAgree: S.regAgree,
+      setRegName: (ev) => this.setState({ regName: ev.target.value, err: '' }), setRegEmail: (ev) => this.setState({ regEmail: ev.target.value, err: '' }), toggleAgree: () => this.setState({ regAgree: !S.regAgree, err: '' }),
+      registerNow: () => {
+        const nm = S.regName.trim().replace(/\s+/g, ' ');
+        if (nm.length < 2) { this.setState({ err: 'Enter your character name.' }); return; }
+        if (nm.toLowerCase() === ACCOUNT.toLowerCase() || RESERVED.includes(nm.toLowerCase()) || accounts.some((a) => a.name.toLowerCase() === nm.toLowerCase())) { this.setState({ err: 'That name is already taken on the site.' }); return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.regEmail.trim())) { this.setState({ err: 'Enter a valid email address.' }); return; }
+        if (!S.regAgree) { this.setState({ err: 'Please confirm you have read the rules.' }); return; }
+        writeList(ACC_KEY, accounts.concat([{ name: nm, email: S.regEmail.trim(), role: 'hopeful', created: '473.21' }]));
+        this.apply({ name: nm, role: 'hopeful' }, { open: false, err: '', mode: null, regName: '', regEmail: '', regAgree: false }); if (this.props.onClose) this.props.onClose();
+      },
+      hopeful: !!s && s.role === 'hopeful', hopefulTxt: myApp && HOPE[myApp.status] ? HOPE[myApp.status][0] : 'You\'re registered as a Hopeful. The next step is your application to the Council.',
+      hopefulCta: myApp && HOPE[myApp.status] ? HOPE[myApp.status][1] : 'Apply on the Temple page', goJoin: () => { try { localStorage.setItem('jedi.temple.tab', 'joining'); } catch (e) {} close(); },
+      isFounder: !s || s.name === ACCOUNT, hasOthers: accounts.length > 0,
+      switchList: [{ name: ACCOUNT, role: (s && s.name === ACCOUNT ? s.role : 'admin') }].concat(accounts.map((a) => ({ name: a.name, role: a.role }))).map((a) => { const on = !!s && s.name === a.name; const r = ALL_ROLES.find((x) => x.id === a.role) || EXTRA_ROLES[1];
+        return { label: a.name + ' · ' + r.label, on, color: r.color, bg: on ? r.color : 'transparent', fg: on ? 'var(--j-onacc)' : r.color, pick: () => this.apply({ name: a.name, role: a.role }, { err: '', mode: null }) }; }),
+      name: s ? s.name : '', init: s ? s.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() : '',
+      roleLabel: role.label, roleColor: role.color, access,
+      toggle: () => { if (panel) close(); else this.setState({ open: true }); },
+      showRegister: true, register: () => this.setState({ open: true, mode: 'register', err: '' }),
+      nameInput: S.nameInput, setName: (ev) => this.setState({ nameInput: ev.target.value, err: '' }), err: S.err,
+      login: () => {
+        const acc = accounts.find((a) => a.name.toLowerCase() === S.nameInput.trim().toLowerCase());
+        if (acc) { this.apply({ name: acc.name, role: acc.role }, { open: false, err: '', mode: null }); if (this.props.onClose) this.props.onClose(); return; }
+        if (S.nameInput.trim().toLowerCase() !== ACCOUNT.toLowerCase()) { this.setState({ err: 'No account with that name. Create one, or log in as ' + ACCOUNT + '.' }); return; }
+        this.apply({ name: ACCOUNT, role: (s && s.role) || 'admin' }, { open: false, err: '' }); if (this.props.onClose) this.props.onClose();
+      },
+      logout: () => { this.apply(null, { open: false }); },
+      roles: ROLES.map((r) => { const on = !!s && s.role === r.id;
+        return { label: r.label, color: r.color, on, bg: on ? r.color : 'transparent', fg: on ? 'var(--j-onacc)' : r.color,
+          pick: () => this.apply({ name: ACCOUNT, role: r.id }, { err: '' }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
